@@ -1,0 +1,439 @@
+{
+  "meta": {
+    "title": "PhotoPattern – Convierte fotos en patrones de punto de cruz, pintura por números y diamond painting",
+    "description": "Convierte cualquier foto en un patrón imprimible de punto de cruz (DMC), pintura por números o diamond painting. 100 % en tu navegador: tu foto nunca sale de tu dispositivo."
+  },
+  "nav": {
+    "how": "Cómo funciona",
+    "pricing": "Precios",
+    "faq": "Preguntas",
+    "cta": "Crear mi patrón",
+    "language": "Idioma"
+  },
+  "hero": {
+    "eyebrow": "Punto de cruz · Pintura por números · Diamond painting",
+    "title": "Convierte tu foto favorita en un patrón para bordar o pintar",
+    "subtitle": "Mascotas, retratos familiares, recuerdos especiales: obtén en minutos un PDF imprimible de varias páginas con códigos reales de hilo DMC o una guía de pintura numerada.",
+    "privacy": "Tu foto nunca sale de tu dispositivo",
+    "points": [
+      "Colores reales de hilo DMC",
+      "Imprime en casa en Carta o A4",
+      "Pago único, sin suscripción"
+    ]
+  },
+  "steps": {
+    "upload": "Foto",
+    "background": "Fondo",
+    "settings": "Patrón",
+    "preview": "Vista previa y PDF",
+    "stepOf": "Paso {n} de 4"
+  },
+  "common": {
+    "back": "Atrás",
+    "next": "Siguiente",
+    "close": "Cerrar",
+    "loading": "Procesando…",
+    "startOver": "Empezar de nuevo con otra foto"
+  },
+  "upload": {
+    "dropTitle": "Arrastra y suelta tu foto aquí",
+    "dropActive": "¡Suéltala!",
+    "formats": "JPG, PNG o WebP",
+    "choose": "Elegir una foto",
+    "or": "o",
+    "sample": "Probar con foto de ejemplo",
+    "cropTitle": "Encuadra tu foto",
+    "cropHint": "Arrastra para mover; pellizca o usa el control para hacer zoom.",
+    "zoom": "Zoom",
+    "aspect": "Forma",
+    "square": "Cuadrada",
+    "portrait45": "4:5",
+    "portrait34": "3:4",
+    "change": "Usar otra foto",
+    "errorType": "Ese archivo no es una imagen JPG, PNG o WebP. Elige otro, por favor.",
+    "errorLoad": "No pudimos abrir esa imagen. Prueba con otra foto.",
+    "tip": "Consejo: las fotos con un sujeto claro y buena luz dan los mejores patrones.",
+    "round": "Redonda",
+    "oval": "Ovalada"
+  },
+  "bg": {
+    "title": "¿Y el fondo?",
+    "keepTitle": "Mantener el fondo original",
+    "keepDesc": "Usa la foto tal como la encuadraste.",
+    "removeTitle": "Quitar el fondo y elegir otro",
+    "removeDesc": "Recortamos tu sujeto automáticamente y lo colocamos sobre un fondo ideal para manualidades.",
+    "downloading": "Preparando el quitafondos… {pct} %",
+    "processing": "Recortando tu sujeto…",
+    "firstTime": "La primera vez, tu navegador descarga el modelo de IA (unos 40–90 MB). Funciona en tu dispositivo: tu foto nunca se sube.",
+    "error": "Lo sentimos, no se pudo quitar el fondo en este dispositivo ({reason}). Puedes intentarlo de nuevo o seguir con el fondo original.",
+    "retry": "Intentar de nuevo",
+    "continueOriginal": "Seguir con el fondo original",
+    "groups": {
+      "solid": "Colores lisos y pasteles suaves",
+      "texture": "Texturas artísticas",
+      "minimal": "Fondos minimalistas para manualidades"
+    },
+    "backdrops": {
+      "cream": "Crema cálido",
+      "sky": "Azul cielo",
+      "sage": "Verde salvia",
+      "terracotta": "Terracota suave",
+      "gray": "Gris cálido",
+      "linen": "Lino natural",
+      "watercolor": "Acuarela suave",
+      "canvas": "Lienzo cálido",
+      "gradient": "Degradado pastel",
+      "bokeh": "Bosque con bokeh suave",
+      "floral": "Halo floral minimalista",
+      "vignette": "Marco viñeta clásico"
+    },
+    "adjust": "Ajusta tu sujeto",
+    "scale": "Tamaño",
+    "posX": "Izquierda ↔ Derecha",
+    "posY": "Arriba ↕ Abajo",
+    "reset": "Restablecer",
+    "dragHint": "También puedes arrastrar el sujeto sobre la vista previa."
+  },
+  "settings": {
+    "typeTitle": "Tipo de patrón",
+    "types": {
+      "cross": {
+        "name": "Punto de cruz",
+        "desc": "Cuadrícula de símbolos con los colores reales de hilo DMC más parecidos."
+      },
+      "pbn": {
+        "name": "Pintura por números",
+        "desc": "Zonas numeradas y una paleta con guía sencilla de mezcla."
+      },
+      "diamond": {
+        "name": "Diamond painting",
+        "desc": "Cuadrícula de símbolos con códigos DMC de diamantes y cantidades."
+      }
+    },
+    "sizeTitle": "Tamaño",
+    "sizes": {
+      "small": {
+        "name": "Pequeño",
+        "grid": "60 × 60",
+        "pages": "1 página"
+      },
+      "medium": {
+        "name": "Mediano",
+        "grid": "100 × 100",
+        "pages": "4 páginas"
+      },
+      "large": {
+        "name": "Grande",
+        "grid": "150 × 150",
+        "pages": "9 páginas"
+      }
+    },
+    "pbnSizes": {
+      "small": "1 hoja",
+      "medium": "2 × 2 hojas",
+      "large": "3 × 3 hojas"
+    },
+    "colorsTitle": "Número de colores",
+    "colorsHint": "Menos colores = más sencillo y económico. Más colores = más detalle.",
+    "colorsN": "{n} colores",
+    "paperTitle": "Papel",
+    "letter": "Carta (EE. UU.)",
+    "a4": "A4",
+    "styleTitle": "Impresión de la cuadrícula",
+    "styleColor": "Color suave",
+    "styleBw": "Blanco y negro",
+    "livePreview": "Vista previa en vivo",
+    "summary": "{w} × {h} · {colors} colores · unas {pages} páginas de PDF",
+    "summaryPbn": "{colors} colores · {regions} zonas · unas {pages} páginas de PDF"
+  },
+  "preview": {
+    "processed": "Tu foto",
+    "pattern": "Tu patrón",
+    "symbols": "Símbolos",
+    "colors": "Colores",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "cellInfo": "Columna {c}, fila {r}: {label}",
+    "tapHint": "Toca o pasa el cursor sobre un cuadro para ver su color.",
+    "materialsTitle": "Materiales",
+    "materialsTitlePbn": "Paleta y guía de mezcla",
+    "col": {
+      "symbol": "Símbolo",
+      "dmc": "DMC",
+      "name": "Nombre",
+      "color": "Color",
+      "stitches": "Puntadas",
+      "skeins": "Madejas",
+      "drills": "Diamantes (+10 %)",
+      "number": "N.º",
+      "mix": "Cómo mezclarlo (aprox.)",
+      "area": "Superficie",
+      "buy": "Comprar"
+    },
+    "totals": "{n} colores · {count} en total",
+    "skeinNote": "Madejas estimadas para 2 hebras en Aida de 14 (unas 1.800 puntadas por madeja).",
+    "drillNote": "Las cantidades de diamantes incluyen un 10 % extra.",
+    "paintsNeeded": "Pinturas que necesitas",
+    "paintsNote": "Colores acrílicos básicos que encuentras en cualquier tienda de manualidades. Mezcla poca cantidad y prueba en un papel aparte.",
+    "copyList": "Copiar lista de compras",
+    "copied": "¡Copiada!",
+    "watermark": "VISTA PREVIA",
+    "generating": "Generando…"
+  },
+  "unlock": {
+    "title": "Descarga tu PDF imprimible",
+    "lockedDesc": "La vista previa lleva marca de agua. Desbloquea esta foto para descargar el PDF completo sin marca de agua; después aún puedes cambiar el tipo, el tamaño y los colores.",
+    "paidDesc": "Esta foto está desbloqueada. Descarga tu PDF todas las veces que quieras.",
+    "single": "Desbloquear – 4,99 USD",
+    "bundle": "3 patrones – 11,99 USD",
+    "credits": "Tienes {n} crédito(s) de patrón.",
+    "useCredit": "Usar 1 crédito para desbloquear",
+    "download": "Descargar PDF",
+    "downloadSample": "Descargar muestra con marca de agua",
+    "pagesInfo": "{pages} páginas · {paper}",
+    "unavailable": "El pago en línea aún no está abierto. Vuelve pronto o escríbenos a contact@photopattern.org.",
+    "demoBadge": "Modo demo",
+    "demoTitle": "Pago de demostración",
+    "demoDesc": "Es un pago simulado para pruebas. No se cobra ninguna tarjeta.",
+    "demoConfirm": "Simular pago exitoso",
+    "cancel": "Cancelar",
+    "secure": "Pago único · Pago seguro · Sin suscripción",
+    "error": "Algo salió mal al crear el PDF. Inténtalo de nuevo."
+  },
+  "how": {
+    "title": "Cómo funciona",
+    "subtitle": "Cuatro pasos sencillos, todo en tu navegador.",
+    "items": [
+      {
+        "title": "Sube y encuadra",
+        "text": "Suelta una foto y elige un encuadre cuadrado o vertical."
+      },
+      {
+        "title": "Elige un fondo",
+        "text": "Mantén el original o quita el fondo y elige uno suave."
+      },
+      {
+        "title": "Elige tu manualidad",
+        "text": "Punto de cruz, pintura por números o diamond painting, en tamaño pequeño, mediano o grande."
+      },
+      {
+        "title": "Imprime y crea",
+        "text": "Descarga un PDF de varias páginas con guía de colores y empieza a crear."
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Precios sencillos, pago único",
+    "subtitle": "Sin suscripciones. La vista previa es gratis: paga solo cuando te encante.",
+    "single": {
+      "name": "Patrón individual",
+      "price": "4,99 USD",
+      "unit": "pago único",
+      "features": [
+        "1 foto",
+        "Catálogo de fondos",
+        "PDF de varias páginas",
+        "Guía DMC / de colores"
+      ]
+    },
+    "bundle": {
+      "name": "Paquete de 3 patrones",
+      "price": "11,99 USD",
+      "unit": "pago único",
+      "badge": "Mejor precio",
+      "features": [
+        "3 patrones",
+        "Todo lo del individual",
+        "Nunca caduca",
+        "Ahorra un 20 %"
+      ]
+    },
+    "cta": "Empieza con tu foto"
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "items": [
+      {
+        "q": "¿Puedo imprimir el patrón en casa?",
+        "a": "Sí. Elige Carta o A4 e imprime en cualquier impresora doméstica. Los patrones grandes se dividen en varias páginas con zona de solapamiento y marcas de unión, y las filas y columnas están numeradas cada 10 cuadros para que sea fácil seguirlo."
+      },
+      {
+        "q": "¿Los códigos de hilo DMC son reales?",
+        "a": "Sí. Cada color se empareja con el color real de hilo mouliné DMC más parecido (490 tonos) usando la fórmula de diferencia de color CIELAB ΔE2000. Los diamantes de diamond painting usan los mismos códigos DMC."
+      },
+      {
+        "q": "¿Qué pasa con mis fotos?",
+        "a": "Nada sale de tu dispositivo. El recorte, la eliminación del fondo, el emparejamiento de colores y el PDF se hacen dentro de tu navegador. Nunca subimos, guardamos ni vemos tus fotos."
+      },
+      {
+        "q": "¿Qué necesito para pintar por números?",
+        "a": "Solo unos pocos colores acrílicos básicos (blanco, negro, amarillo, rojo, azul, ocre y marrón). Tu PDF explica cómo mezclar cada color numerado y la herramienta te da una lista de compras."
+      },
+      {
+        "q": "¿Puedo pedir un reembolso?",
+        "a": "Si tu PDF no se descarga o no funciona como se describe, escríbenos a contact@photopattern.org en un plazo de 14 días y lo arreglamos o te devolvemos el dinero. Como puedes ver la vista previa gratis antes de pagar, no podemos reembolsar solo por cambio de opinión."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Fotos convertidas en patrones, con privacidad.",
+    "contact": "Contacto",
+    "privacy": "Política de privacidad",
+    "terms": "Términos del servicio",
+    "refund": "Política de reembolsos",
+    "rights": "© {year} PhotoPattern. Todos los derechos reservados.",
+    "sampleCredit": "Foto de ejemplo «Chelsea» de Stefan van der Walt (CC0)."
+  },
+  "legal": {
+    "draft": "Borrador — revisar con un abogado antes del lanzamiento.",
+    "back": "Volver a PhotoPattern",
+    "updated": "Última actualización: {date}",
+    "privacy": {
+      "title": "Política de privacidad",
+      "sections": [
+        {
+          "h": "Resumen",
+          "p": "PhotoPattern procesa tus fotos únicamente dentro de tu propio navegador. Tus fotos nunca se suben a nuestros servidores ni se comparten con nadie."
+        },
+        {
+          "h": "Fotos",
+          "p": "El recorte, la eliminación del fondo, el emparejamiento de colores y la creación del PDF se ejecutan localmente en tu dispositivo. El modelo de IA para quitar el fondo se descarga desde nuestra web a tu navegador; tu imagen no se envía a ningún sitio."
+        },
+        {
+          "h": "Datos guardados en tu dispositivo",
+          "p": "Guardamos tu preferencia de idioma y, tras una compra, tus créditos de patrón en el almacenamiento local de tu navegador. Puedes borrarlos cuando quieras desde la configuración del navegador."
+        },
+        {
+          "h": "Pagos",
+          "p": "Cuando los pagos estén activos, los procesará Stripe. No veremos ni guardaremos los datos completos de tu tarjeta. A la información de pago que facilites a Stripe se aplica su propia política de privacidad."
+        },
+        {
+          "h": "Alojamiento",
+          "p": "Nuestra web está alojada en Cloudflare, que puede tratar datos técnicos como direcciones IP para servir y proteger el sitio."
+        },
+        {
+          "h": "Contacto",
+          "p": "¿Dudas? Escríbenos a contact@photopattern.org."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Términos del servicio",
+      "sections": [
+        {
+          "h": "El servicio",
+          "p": "PhotoPattern convierte las fotos que tú aportas en patrones imprimibles para manualidades (punto de cruz, pintura por números y diamond painting)."
+        },
+        {
+          "h": "Tus fotos",
+          "p": "Debes ser el propietario de las fotos que uses o tener permiso para usarlas. Conservas todos los derechos sobre tus fotos y sobre los patrones creados a partir de ellas, para uso personal."
+        },
+        {
+          "h": "Compras",
+          "p": "Los precios son pagos únicos en USD. Un Patrón individual desbloquea una foto; el Paquete de 3 patrones da tres créditos que nunca caducan. Los créditos se guardan en el navegador donde se compraron."
+        },
+        {
+          "h": "Precisión de los colores",
+          "p": "Los colores de hilo y pintura se emparejan automáticamente y pueden verse distintos en pantalla, impresos y en la realidad. Las recetas de mezcla son aproximadas."
+        },
+        {
+          "h": "Responsabilidad",
+          "p": "El servicio se ofrece «tal cual». En la medida en que lo permita la ley, nuestra responsabilidad se limita al importe que pagaste por el patrón afectado."
+        },
+        {
+          "h": "Contacto",
+          "p": "contact@photopattern.org"
+        }
+      ]
+    },
+    "refund": {
+      "title": "Política de reembolsos",
+      "sections": [
+        {
+          "h": "Mira antes de pagar",
+          "p": "Puedes ver gratis una vista previa completa con marca de agua de tu patrón, para saber exactamente lo que compras."
+        },
+        {
+          "h": "Cuándo reembolsamos",
+          "p": "Si el PDF no se descarga o no funciona como se describe, contáctanos en un plazo de 14 días desde la compra y resolveremos el problema o te devolveremos el importe completo."
+        },
+        {
+          "h": "Cambio de opinión",
+          "p": "Como los patrones son productos digitales que se entregan al instante, por lo general no podemos reembolsar por cambio de opinión una vez descargado el PDF, salvo cuando la ley lo exija."
+        },
+        {
+          "h": "Cómo solicitarlo",
+          "p": "Escribe a contact@photopattern.org con el correo de tu compra y una breve descripción del problema."
+        }
+      ]
+    }
+  },
+  "paints": {
+    "white": "Blanco titanio",
+    "black": "Negro marte",
+    "yellow": "Amarillo limón",
+    "red": "Rojo cadmio",
+    "blue": "Azul ultramar",
+    "ochre": "Ocre amarillo",
+    "umber": "Sombra tostada"
+  },
+  "pdf": {
+    "coverTitle": {
+      "cross": "Patrón de punto de cruz",
+      "pbn": "Patrón de pintura por números",
+      "diamond": "Patrón de diamond painting"
+    },
+    "coverSubtitle": "Creado con PhotoPattern – photopattern.org",
+    "dimensions": "Dimensiones",
+    "cells": "{w} × {h} {unit}",
+    "stitches": "puntadas",
+    "drills": "diamantes",
+    "finishedSize": "Tamaño final (Aida)",
+    "canvasSize": "Tamaño del lienzo (diamantes de 2,5 mm)",
+    "colors": "Colores",
+    "regions": "Zonas numeradas",
+    "totalStitches": "Total de puntadas",
+    "totalDrills": "Total de diamantes",
+    "pages": "Páginas",
+    "tips": {
+      "cross": "Usa 2 hebras en Aida de 14. Empieza por el centro (marcado con flechas en cada página de la cuadrícula) y avanza hacia fuera. Cada línea gruesa = 10 cuadros.",
+      "diamond": "Despega poco a poco una pequeña parte de la película. Busca el símbolo en la leyenda, toma el diamante DMC correspondiente y presiónalo sobre el cuadro.",
+      "pbn": "Empieza por las zonas más grandes y los colores más oscuros. Deja secar cada color antes de pintar el siguiente. Los números indican el color de cada zona."
+    },
+    "legendTitle": "Leyenda de colores",
+    "paletteTitle": "Paleta y guía de mezcla",
+    "continued": "(continuación)",
+    "col": {
+      "symbol": "Símbolo",
+      "dmc": "DMC",
+      "name": "Nombre",
+      "stitches": "Puntadas",
+      "skeins": "Madejas",
+      "drills": "Diamantes",
+      "color": "Color",
+      "mix": "Mezcla (aproximada)",
+      "area": "Superficie"
+    },
+    "parts": "{n} {paint}",
+    "skeinNote": "Madejas estimadas para 2 hebras en Aida de 14 (unas 1.800 puntadas por madeja). Las cantidades de puntadas son exactas para esta cuadrícula.",
+    "drillNote": "Las cantidades incluyen un 10 % extra. Los códigos DMC son el estándar que usan la mayoría de vendedores de diamantes.",
+    "shoppingPaints": "Pinturas que necesitas",
+    "mixNote": "Las recetas son aproximadas: mezcla poca cantidad y compárala con la muestra de color.",
+    "chart": "Cuadrícula",
+    "section": "Sección {name}",
+    "range": "Columnas {c0}–{c1} · Filas {r0}–{r1}",
+    "overlapNote": "Los cuadros sombreados repiten la página vecina (solapamiento)",
+    "joinPage": "p. {n}",
+    "pbnSheet": "Hoja para pintar",
+    "pbnHint": "Pinta cada zona con el color de su número.",
+    "pbnJoin": "Recorta y pega la franja sombreada debajo de la hoja siguiente.",
+    "glue": "solapar / pegar",
+    "pageOf": "Página {n} de {total}",
+    "watermark": "VISTA PREVIA · photopattern.org"
+  },
+  "lang": {
+    "en": "English",
+    "es": "Español",
+    "fr": "Français"
+  }
+}
