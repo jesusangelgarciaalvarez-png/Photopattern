@@ -739,5 +739,23 @@
       "transfer": "Papel de calcar",
       "brushes": "Pinceles finos"
     }
+  },
+  "shopAssist": {
+    "cta": "Comprar mis materiales en Amazon",
+    "title": "Compra tus materiales",
+    "how": "Cada producto se abre en {store}: agrégalo al carrito, regresa aquí y sigue con el siguiente. Al final pagas todo junto en Amazon.",
+    "progress": "{done} de {total} agregados",
+    "next": "Siguiente: {item}",
+    "finished": "¡Listo! Ahora abre tu carrito en {store} y paga.",
+    "open": "Abrir",
+    "again": "Abrir otra vez",
+    "added": "Agregado: {item}",
+    "drillsQty": "{n} diamantes (unas {bags} bolsitas)",
+    "skeinsQty": "{n} madeja(s)",
+    "setTitle": "Más barato con muchos colores: un set DMC completo",
+    "setCross": "Tu patrón usa {colors} colores. Un set de {n} colores DMC suele costar menos que comprarlos uno por uno (revisa que incluya tus códigos).",
+    "setDiamond": "Tu patrón usa {colors} colores. Un set de {n} colores de diamantes DMC suele costar menos que uno por uno (revisa que incluya tus códigos).",
+    "setCta": "Ver sets de {n} colores",
+    "note": "Tu avance se guarda en este dispositivo. Amazon no deja que otras páginas llenen tu carrito, por eso se abre producto por producto."
   }
 }

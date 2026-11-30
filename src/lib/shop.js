@@ -61,6 +61,9 @@ const Q = {
   cardstock: { en: 'heavy cardstock paper printer 250gsm', es: 'cartulina A4 250 g para impresora', fr: 'papier cartonné A4 250g imprimante' },
   transfer: { en: 'graphite transfer paper', es: 'papel de calcar grafito transferencia', fr: 'papier carbone graphite transfert' },
   brushes: { en: 'fine detail paint brushes set', es: 'pinceles finos para detalles', fr: 'pinceaux fins pour détails' },
+  threadSet: { en: 'DMC embroidery floss set {n} colors', es: 'set hilos DMC {n} colores', fr: 'lot fils DMC {n} couleurs' },
+  drillSet: { en: 'diamond painting drills set DMC {n} colors', es: 'set diamantes DMC {n} colores diamond painting', fr: 'lot diamants DMC {n} couleurs broderie diamant' },
+  paintSet: { en: 'acrylic paint set primary colors titanium white', es: 'set pintura acrílica colores primarios blanco', fr: 'set peinture acrylique couleurs primaires blanc' },
 };
 
 function q(kind, store, vars = {}) {
@@ -89,4 +92,14 @@ export function kitLinks(type, store = 'us', { fabric = 14 } = {}) {
       ? [['blankCanvas', q('blankCanvas', store)], ['drillTools', q('drillTools', store)]]
       : [['cardstock', q('cardstock', store)], ['canvas', q('canvas', store)], ['transfer', q('transfer', store)], ['brushes', q('brushes', store)]];
   return items.map(([id, query]) => ({ id, href: link(store, query) }));
+}
+
+const SET_SIZES = [36, 50, 100, 150, 200, 447];
+
+/** One link for a whole set (cheaper than color by color for many colors). */
+export function setLink(type, store, colors) {
+  if (!SHOP_ON) return null;
+  const n = SET_SIZES.find((x) => x >= colors) || 447;
+  const kind = type === 'cross' ? 'threadSet' : type === 'diamond' ? 'drillSet' : 'paintSet';
+  return { n, href: link(store, q(kind, store, { n })) };
 }

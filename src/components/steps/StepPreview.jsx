@@ -14,6 +14,7 @@ import { fabricToBuy, patternDifficulty } from '../../lib/materials.js';
 import { LevelDots } from '../DesignCatalog.jsx';
 import { usePayment, unlockPhoto, startCheckout, grantCredits, isDemoMode, PLANS } from '../../lib/payment.js';
 import { shopLink, kitLinks, pickStore, storeInfo, hasAffiliate, SHOP_ON } from '../../lib/shop.js';
+import ShoppingAssistant from '../ShoppingAssistant.jsx';
 import { track } from '../../lib/catalogStats.js';
 
 function drawWatermark(ctx, w, h, text) {
@@ -149,6 +150,7 @@ function PatternViewer({ pattern, type, paid, t, drill }) {
 
 function Materials({ pattern, type, materials, settings, t, lang, onEdit, editsCount, onUndo }) {
   const [copied, setCopied] = useState(false);
+  const [shopping, setShopping] = useState(false);
   const isPbn = type === 'pbn';
   const kind = type === 'diamond' ? 'drill' : 'dmc';
   const store = useMemo(() => pickStore(lang), [lang]);
@@ -217,7 +219,9 @@ function Materials({ pattern, type, materials, settings, t, lang, onEdit, editsC
       )}
       {SHOP_ON && (
         <div className="mb-4 rounded-2xl border border-line bg-paper p-4" data-testid="shop-kit">
-          <p className="text-sm font-semibold">🛒 {t('kit.title')}</p>
+          <Button className="mb-3 w-full sm:w-auto" onClick={() => setShopping(true)} data-testid="shop-open">🛒 {t('shopAssist.cta')}</Button>
+          {shopping && <ShoppingAssistant type={type} materials={materials} settings={settings} store={store} t={t} lang={lang} onClose={() => setShopping(false)} />}
+          <p className="text-sm font-semibold">{t('kit.title')}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {kitLinks(type, store, { fabric: settings.fabric }).map((k) => (
               <a key={k.id} href={k.href} target="_blank" rel="sponsored noopener" className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-sm font-medium hover:border-brand">
