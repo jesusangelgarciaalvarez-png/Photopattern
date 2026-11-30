@@ -710,5 +710,16 @@
     },
     "colorTitle": "Color",
     "tooLong": "Tu mensaje es largo para este tamaño: las letras quedarían muy chicas para bordarse o pintarse bien. Acórtalo (caben unas {n} letras) o elige un tamaño mayor."
+  },
+  "install": {
+    "button": "Instalar la app",
+    "short": "Instalar",
+    "title": "Instala PhotoPattern",
+    "desc": "Ábrela desde tu pantalla de inicio, a pantalla completa.",
+    "ios1": "Pulsa el botón Compartir de Safari",
+    "ios2": "Elige \"Agregar a inicio\"",
+    "ios3": "Pulsa \"Agregar\" y ¡listo!",
+    "ok": "Entendido",
+    "later": "Ahora no"
   }
 }
