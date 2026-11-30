@@ -316,7 +316,7 @@
       },
       {
         "q": "¿De dónde vienen los diseños listos?",
-        "a": "Son obras maestras de dominio público (CC0) del Art Institute de Chicago, el Museo de Arte de Cleveland y The Metropolitan Museum of Art (paisajes, animales, flores, estampas japonesas y más), con el color restaurado para que tu patrón luzca vivo. Cada una indica su nivel de dificultad, y cada semana llegan diseños nuevos."
+        "a": "De dos tipos: ilustraciones originales de PhotoPattern creadas especialmente para bordar y pintar, y obras maestras de dominio público (CC0) del Art Institute de Chicago, el Museo de Arte de Cleveland y The Metropolitan Museum of Art, con el color restaurado. Cada una indica su nivel de dificultad, y cada semana llegan diseños nuevos."
       },
       {
         "q": "¿Puedo ajustar el resultado?",
@@ -570,7 +570,7 @@
   },
   "catalog": {
     "title": "Diseños listos para usar",
-    "subtitle": "Obras maestras de colecciones de museos, con el color restaurado para patrones vivos, sin necesidad de foto. Filtra por tema y dificultad.",
+    "subtitle": "Ilustraciones originales y obras maestras de museos, listas para patrones llenos de color, sin necesidad de foto. Filtra por tema y dificultad.",
     "weekly": "Nuevos diseños cada semana",
     "banner": "✨ Nuevos diseños cada semana · Esta semana: {n} nuevos",
     "bannerCta": "Verlos",
@@ -652,7 +652,16 @@
     "monet-antibes": "Casa entre flores",
     "monet-pourville": "Marea baja junto al mar",
     "renoir-seascape": "Mar embravecido",
-    "capri": "Acantilados de Capri"
+    "capri": "Acantilados de Capri",
+    "fox-forest": "Zorro en el bosque encantado",
+    "mountain-cabin-river": "Cabaña en la montaña junto al río",
+    "swans-heart-sunset": "Cisnes enamorados al atardecer",
+    "christmas-angel": "Ángel navideño con estrella",
+    "christmas-wreath-door": "Corona navideña en la puerta",
+    "reindeer-wreath": "Reno en el bosque nevado",
+    "snowy-christmas-village": "Pueblo navideño nevado",
+    "fireplace-christmas-cat": "Navidad junto a la chimenea",
+    "christmas-tree-train": "Árbol de Navidad y trenecito"
   },
   "themes": {
     "popular": "Populares",
@@ -663,6 +672,7 @@
     "flowers": "Flores",
     "winter": "Navidad e invierno",
     "faith": "Fe",
-    "japan": "Japón y estilo anime"
+    "japan": "Japón y estilo anime",
+    "love": "Amor y San Valentín"
   }
 }

@@ -76,6 +76,6 @@ export function catalogList(designs, theme, stats, now = Date.now()) {
   const live = designs.filter((d) => !isRetired(d, stats, now));
   const list = theme === 'popular' ? live : live.filter((d) => d.theme === theme);
   // Popular first, then realistic masterpieces before illustrations, then newest.
-  const art = (d) => (d.kind === 'remote' ? 2 : d.kind === 'art' ? 1 : 0); // own designs first
+  const art = (d) => (d.kind === 'remote' || d.kind === 'original' ? 2 : d.kind === 'art' ? 1 : 0); // own designs first
   return [...list].sort((a, b) => score(stats?.[b.id]) - score(stats?.[a.id]) || art(b) - art(a) || (isNew(b, now) - isNew(a, now)));
 }

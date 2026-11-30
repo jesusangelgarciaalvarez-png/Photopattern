@@ -4,7 +4,7 @@
 // Names are translated in i18n under designs.<id>, themes under themes.<id>.
 import data from '../data/designs.json';
 
-export const THEMES = ['winter', 'muertos', 'faith', 'japan', 'landscapes', 'animals', 'flowers'];
+export const THEMES = ['winter', 'love', 'muertos', 'faith', 'japan', 'landscapes', 'animals', 'flowers'];
 export const LEVELS = ['easy', 'medium', 'hard'];
 
 /** Settings suggested for each difficulty (the user can still change them). */
@@ -17,7 +17,8 @@ export const LEVEL_SETTINGS = {
 
 export const DESIGNS = data.map((d) => ({
   ...d,
-  kind: 'art',
+  // 'original' = our own artwork (e.g. made with Gemini); 'art' = museum CC0.
+  kind: d.source === 'original' ? 'original' : 'art',
   src: `/designs/${d.id}.jpg`,
   thumb: `/designs/${d.id}-thumb.jpg`,
   credit: { artist: d.artist, title: d.title, date: d.date, museum: d.museum },
@@ -29,10 +30,11 @@ export const DESIGNS = data.map((d) => ({
  */
 export function seasonalThemes(date = new Date()) {
   const m = date.getMonth(); // 0 = Jan
-  if (m >= 7 && m <= 9) return ['muertos', 'winter', 'animals', 'japan', 'landscapes', 'flowers', 'faith'];
-  if (m >= 10 || m === 0) return ['winter', 'faith', 'animals', 'japan', 'landscapes', 'flowers', 'muertos'];
-  if (m <= 3) return ['flowers', 'animals', 'japan', 'landscapes', 'faith', 'winter', 'muertos'];
-  return ['landscapes', 'flowers', 'animals', 'japan', 'faith', 'muertos', 'winter'];
+  if (m >= 7 && m <= 9) return ['muertos', 'winter', 'animals', 'landscapes', 'japan', 'flowers', 'faith', 'love'];
+  if (m >= 10) return ['winter', 'love', 'animals', 'landscapes', 'faith', 'japan', 'flowers', 'muertos'];
+  if (m <= 1) return ['love', 'winter', 'animals', 'landscapes', 'flowers', 'faith', 'japan', 'muertos'];
+  if (m <= 3) return ['flowers', 'animals', 'love', 'landscapes', 'japan', 'faith', 'winter', 'muertos'];
+  return ['landscapes', 'flowers', 'animals', 'love', 'japan', 'faith', 'muertos', 'winter'];
 }
 
 /** Image Blob for a design. */
@@ -55,7 +57,7 @@ import { useEffect, useState } from 'react';
 const CATALOG_URL = (import.meta.env.VITE_CATALOG_URL || '').replace(/\/+$/, '');
 
 // R2 categories → the site's theme tabs (others become their own tab).
-const CATEGORY_TO_THEME = { christmas: 'winter', winter: 'winter', florals: 'flowers', flowers: 'flowers', 'dia-de-muertos': 'muertos' };
+const CATEGORY_TO_THEME = { christmas: 'winter', winter: 'winter', florals: 'flowers', flowers: 'flowers', 'dia-de-muertos': 'muertos', valentines: 'love' };
 
 let remote = { designs: [], labels: {} };
 let promise = null;

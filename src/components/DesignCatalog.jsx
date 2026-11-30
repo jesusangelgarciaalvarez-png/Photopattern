@@ -127,7 +127,7 @@ export default function DesignCatalog({ onPick, busyId, compact = false }) {
                     <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-semibold text-ink">
                       <LevelDots level={d.level} />{t(`catalog.levels.${d.level}`)}
                     </p>
-                    {d.kind === 'remote' ? (
+                    {d.kind === 'remote' || d.kind === 'original' ? (
                       <p className="truncate text-[11px] text-muted">{t('catalog.original')}</p>
                     ) : (
                       <p className="truncate text-[11px] text-muted" title={`${d.credit.artist} – ${d.credit.title} (${d.credit.museum})`}>

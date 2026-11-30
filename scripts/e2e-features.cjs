@@ -28,7 +28,7 @@ const OUT = process.argv[2];
   // pick a realistic design
   await p.locator('#catalog').scrollIntoViewIfNeeded();
   await p.getByTestId('theme-animals').click();
-  await p.getByTestId('design-steinlen-cat-cushion').click();
+  await p.getByTestId('design-fox-forest').click();
   await p.locator('.reactEasyCrop_Container').waitFor({ timeout: 20000 });
   await p.waitForTimeout(500);
   await p.screenshot({ path: OUT + '/f4-design-crop.png' });

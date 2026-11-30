@@ -316,7 +316,7 @@
       },
       {
         "q": "D’où viennent les modèles prêts à l’emploi ?",
-        "a": "Ce sont des chefs-d’œuvre du domaine public (CC0) de l’Art Institute of Chicago, du Cleveland Museum of Art et du Metropolitan Museum of Art (paysages, animaux, fleurs, estampes japonaises…), aux couleurs restaurées pour un modèle éclatant. Chacun indique son niveau de difficulté, et de nouveaux modèles arrivent chaque semaine."
+        "a": "De deux sortes : des illustrations originales PhotoPattern créées spécialement pour broder et peindre, et des chefs-d’œuvre du domaine public (CC0) de l’Art Institute of Chicago, du Cleveland Museum of Art et du Metropolitan Museum of Art, aux couleurs restaurées. Chacun indique son niveau de difficulté, et de nouveaux modèles arrivent chaque semaine."
       },
       {
         "q": "Puis-je ajuster le résultat ?",
@@ -570,7 +570,7 @@
   },
   "catalog": {
     "title": "Modèles prêts à l’emploi",
-    "subtitle": "Des chefs-d’œuvre issus de collections de musées, aux couleurs restaurées pour des modèles éclatants, sans photo. Filtrez par thème et difficulté.",
+    "subtitle": "Des illustrations originales et des chefs-d’œuvre de musées, prêts pour des modèles éclatants, sans photo. Filtrez par thème et difficulté.",
     "weekly": "De nouveaux modèles chaque semaine",
     "banner": "✨ De nouveaux modèles chaque semaine · Cette semaine : {n} nouveautés",
     "bannerCta": "Les voir",
@@ -652,7 +652,16 @@
     "monet-antibes": "Maison en fleurs",
     "monet-pourville": "Marée basse au bord de la mer",
     "renoir-seascape": "Mer agitée",
-    "capri": "Falaises de Capri"
+    "capri": "Falaises de Capri",
+    "fox-forest": "Renard dans la forêt enchantée",
+    "mountain-cabin-river": "Chalet de montagne au bord de la rivière",
+    "swans-heart-sunset": "Cygnes amoureux au coucher du soleil",
+    "christmas-angel": "Ange de Noël à l’étoile",
+    "christmas-wreath-door": "Couronne de Noël sur la porte",
+    "reindeer-wreath": "Renne dans la forêt enneigée",
+    "snowy-christmas-village": "Village de Noël enneigé",
+    "fireplace-christmas-cat": "Noël au coin du feu",
+    "christmas-tree-train": "Sapin de Noël et petit train"
   },
   "themes": {
     "popular": "Populaires",
@@ -663,6 +672,7 @@
     "flowers": "Fleurs",
     "winter": "Noël et hiver",
     "faith": "Foi",
-    "japan": "Japon et style manga"
+    "japan": "Japon et style manga",
+    "love": "Amour et Saint-Valentin"
   }
 }

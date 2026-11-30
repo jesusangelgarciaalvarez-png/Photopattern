@@ -316,7 +316,7 @@
       },
       {
         "q": "Where do the ready-made designs come from?",
-        "a": "They are public-domain masterpieces (CC0) from the Art Institute of Chicago, the Cleveland Museum of Art and The Metropolitan Museum of Art – landscapes, animals, flowers, Japanese prints and more – with their colors restored so your pattern looks vivid. Each one shows its difficulty level, and new designs arrive every week."
+        "a": "Two kinds: original PhotoPattern illustrations made exclusively for stitching and painting, and public-domain masterpieces (CC0) from the Art Institute of Chicago, the Cleveland Museum of Art and The Metropolitan Museum of Art, with their colors restored. Each one shows its difficulty level, and new designs arrive every week."
       },
       {
         "q": "Can I adjust the result?",
@@ -570,7 +570,7 @@
   },
   "catalog": {
     "title": "Ready-made designs",
-    "subtitle": "Masterpieces from museum collections, color-restored for vivid patterns – no photo needed. Filter by theme and difficulty.",
+    "subtitle": "Original illustrations and museum masterpieces, ready for vivid patterns – no photo needed. Filter by theme and difficulty.",
     "weekly": "New designs every week",
     "banner": "✨ New designs every week · This week: {n} new",
     "bannerCta": "See them",
@@ -652,7 +652,16 @@
     "monet-antibes": "House in Bloom",
     "monet-pourville": "Low Tide by the Sea",
     "renoir-seascape": "Stormy Sea",
-    "capri": "Cliffs of Capri"
+    "capri": "Cliffs of Capri",
+    "fox-forest": "Fox in the Enchanted Forest",
+    "mountain-cabin-river": "Mountain Cabin by the River",
+    "swans-heart-sunset": "Swans in Love at Sunset",
+    "christmas-angel": "Christmas Angel with a Star",
+    "christmas-wreath-door": "Christmas Wreath on the Door",
+    "reindeer-wreath": "Reindeer in the Snowy Forest",
+    "snowy-christmas-village": "Snowy Christmas Village",
+    "fireplace-christmas-cat": "Christmas by the Fireplace",
+    "christmas-tree-train": "Christmas Tree and Toy Train"
   },
   "themes": {
     "popular": "Popular",
@@ -663,6 +672,7 @@
     "flowers": "Flowers",
     "winter": "Christmas & winter",
     "faith": "Faith",
-    "japan": "Japan & anime style"
+    "japan": "Japan & anime style",
+    "love": "Love & Valentine’s"
   }
 }

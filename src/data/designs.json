@@ -1,5 +1,104 @@
 [
  {
+  "id": "fox-forest",
+  "theme": "animals",
+  "artist": "",
+  "title": "Fox in the Enchanted Forest",
+  "date": "",
+  "museum": "",
+  "level": "medium",
+  "added": "2026-11-30",
+  "source": "original"
+ },
+ {
+  "id": "mountain-cabin-river",
+  "theme": "landscapes",
+  "artist": "",
+  "title": "Mountain Cabin by the River",
+  "date": "",
+  "museum": "",
+  "level": "medium",
+  "added": "2026-11-30",
+  "source": "original"
+ },
+ {
+  "id": "swans-heart-sunset",
+  "theme": "love",
+  "artist": "",
+  "title": "Swans in Love at Sunset",
+  "date": "",
+  "museum": "",
+  "level": "medium",
+  "added": "2026-11-30",
+  "source": "original"
+ },
+ {
+  "id": "christmas-angel",
+  "theme": "winter",
+  "artist": "",
+  "title": "Christmas Angel with a Star",
+  "date": "",
+  "museum": "",
+  "level": "medium",
+  "added": "2026-11-30",
+  "source": "original"
+ },
+ {
+  "id": "christmas-wreath-door",
+  "theme": "winter",
+  "artist": "",
+  "title": "Christmas Wreath on the Door",
+  "date": "",
+  "museum": "",
+  "level": "easy",
+  "added": "2026-11-30",
+  "source": "original"
+ },
+ {
+  "id": "reindeer-wreath",
+  "theme": "winter",
+  "artist": "",
+  "title": "Reindeer in the Snowy Forest",
+  "date": "",
+  "museum": "",
+  "level": "hard",
+  "added": "2026-11-30",
+  "source": "original"
+ },
+ {
+  "id": "snowy-christmas-village",
+  "theme": "winter",
+  "artist": "",
+  "title": "Snowy Christmas Village",
+  "date": "",
+  "museum": "",
+  "level": "hard",
+  "added": "2026-11-30",
+  "source": "original"
+ },
+ {
+  "id": "fireplace-christmas-cat",
+  "theme": "winter",
+  "artist": "",
+  "title": "Christmas by the Fireplace",
+  "date": "",
+  "museum": "",
+  "level": "hard",
+  "added": "2026-11-30",
+  "source": "original"
+ },
+ {
+  "id": "christmas-tree-train",
+  "theme": "winter",
+  "artist": "",
+  "title": "Christmas Tree and Toy Train",
+  "date": "",
+  "museum": "",
+  "level": "easy",
+  "added": "2026-11-30",
+  "source": "original"
+ },
+ {
   "id": "monet-sandvika",
   "theme": "winter",
   "artist": "Claude Monet",

@@ -11,9 +11,9 @@ import { pickDesign } from './DesignCatalog.jsx';
 
 // Real output of the engine, generated in the visitor's browser.
 const EXAMPLES = [
-  { design: 'tiger-resting', type: 'cross' },
-  { design: 'monet-poppy-field', type: 'pbn' },
-  { design: 'steinlen-cat-cushion', type: 'diamond' },
+  { design: 'fox-forest', type: 'cross' },
+  { design: 'mountain-cabin-river', type: 'pbn' },
+  { design: 'snowy-christmas-village', type: 'diamond' },
 ];
 
 function squareCrop(c) {
