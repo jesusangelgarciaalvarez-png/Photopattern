@@ -12,6 +12,8 @@
 //   node generate-gemini.mjs                    weekly run (ideas + images + upload)
 //   node generate-gemini.mjs --count 3          how many designs to make
 //   node generate-gemini.mjs --from prompts.json   use your own list of ideas
+//   node generate-gemini.mjs --plan plans/launch-500.json --limit 100
+//                                               bulk: fill each category up to its target
 //   node generate-gemini.mjs --dry-run          generate + process, no upload
 // ---------------------------------------------------------------------------
 import fs from 'node:fs/promises';
@@ -32,6 +34,9 @@ const arg = (name, def) => {
 const DRY = argv.includes('--dry-run');
 const COUNT = Math.max(1, Math.min(20, Number(arg('--count', process.env.WEEKLY_COUNT || 5))));
 const FROM = arg('--from', null);
+const PLAN = arg('--plan', null);
+// Max approved images in one run (bulk plans run in several batches).
+const LIMIT = Math.max(1, Number(arg('--limit', process.env.BULK_LIMIT || 100)));
 const MIN_SCORE = Number(process.env.MIN_QA_SCORE || 8);
 const MAX_TRIES = 2; // attempts per idea before giving up on it
 
@@ -175,7 +180,53 @@ async function existingTitles() {
   }
 }
 
+// Per-category number of images still wanted in this run (plan mode).
+const QUOTA = new Map();
+
+async function planIdeas() {
+  const plan = JSON.parse(await fs.readFile(PLAN, 'utf8'));
+  let designs = [];
+  if (existsSync(CATALOG)) {
+    try { designs = JSON.parse(await fs.readFile(CATALOG, 'utf8')).designs || []; } catch { /* ignore */ }
+  }
+  const have = {};
+  for (const d of designs) have[d.category] = (have[d.category] || 0) + 1;
+  const titles = designs.map((d) => d.title?.en).filter(Boolean);
+  let budget = LIMIT;
+  const out = [];
+  for (const c of plan.categories) {
+    const category = slugify(c.category);
+    const missing = Math.max(0, c.count - (have[category] || 0));
+    const make = Math.min(budget, missing);
+    log.info(`${category}: ${have[category] || 0}/${c.count} in catalog${make ? `, making ${make} now` : ' – complete'}`);
+    if (make) QUOTA.set(category, make);
+    // Ask for ideas in chunks, ~30% extra because some images fail QA.
+    let want = Math.ceil(make * 1.3);
+    while (want > 0) {
+      const n = Math.min(20, want);
+      const ideas = await textJson(`You plan the catalog of PhotoPattern, a site that turns pictures into cross-stitch, diamond painting and paint-by-numbers patterns. Buyers are mostly women 35-70 in the US, Mexico, Spain and France.
+Propose exactly ${n} NEW, varied, best-selling picture ideas for the category "${category}".
+Inspiration: ${c.brief || category}.
+Each idea must be clearly different from the others (vary subject, setting, colors and composition). One clear main subject, filling most of the frame.
+Never: famous or licensed characters (Disney, Pixar, anime franchises, Pokémon…), brands, logos, celebrities, text or lettering.
+Do not repeat any of these existing titles: ${titles.slice(-300).join('; ') || 'none yet'}.
+Return JSON: an array of objects {"title": {"en": "...", "es": "...", "fr": "..."} (short, appealing, natural in each language), "prompt": "detailed English description of the image for an image generator: subject, pose, setting, colors, lighting"}.`);
+      if (!Array.isArray(ideas) || !ideas.length) break;
+      for (const i of ideas) {
+        if (!i?.title?.en || titles.includes(i.title.en)) continue;
+        titles.push(i.title.en);
+        out.push({ ...i, category });
+      }
+      want -= n;
+    }
+    budget -= make;
+    if (budget <= 0) break;
+  }
+  return out;
+}
+
 async function getIdeas() {
+  if (PLAN) return planIdeas();
   if (FROM) {
     const list = JSON.parse(await fs.readFile(FROM, 'utf8'));
     log.info(`Using ${list.length} ideas from ${FROM}`);
@@ -203,7 +254,7 @@ Return JSON {"score": number, "reason": "short reason in English"}.`, [b64], mim
 }
 
 async function main() {
-  console.log(`PhotoPattern – Gemini designs (${FROM ? `from ${FROM}` : `${COUNT} new ideas`})${DRY ? ' – dry run' : ''}`);
+  console.log(`PhotoPattern – Gemini designs (${PLAN ? `plan ${PLAN}, up to ${LIMIT}` : FROM ? `from ${FROM}` : `${COUNT} new ideas`})${DRY ? ' – dry run' : ''}`);
   if (!DRY && !existsSync(CATALOG)) await pullCatalog();
 
   log.step('Ideas');
@@ -217,7 +268,9 @@ async function main() {
     try { for (const d of JSON.parse(await fs.readFile(CATALOG, 'utf8')).designs || []) taken.add(d.id); } catch { /* ignore */ }
   }
   for (const idea of ideas) {
+    if (ok >= LIMIT) { log.info(`Reached the limit of ${LIMIT} images for this run.`); break; }
     const category = slugify(idea.category || 'misc');
+    if (QUOTA.has(category) && QUOTA.get(category) <= 0) continue; // category done for this run
     const name = slugify(idea.title?.en || idea.prompt || 'design');
     const dir = path.join(RAW, category);
     await fs.mkdir(dir, { recursive: true });
@@ -236,6 +289,7 @@ async function main() {
         log.ok(`${category}/${name}.png – score ${qa.score}/10`);
         saved = true;
         ok++;
+        if (QUOTA.has(category)) QUOTA.set(category, QUOTA.get(category) - 1);
       } catch (e) {
         log.err(`${name}: ${e.message}`);
         if (e.status && e.status < 500 && e.status !== 429) break; // bad request / safety block: next idea

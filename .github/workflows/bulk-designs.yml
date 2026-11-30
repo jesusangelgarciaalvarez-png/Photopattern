@@ -1,0 +1,62 @@
+# Bulk catalog: fills each category up to the target in a plan file
+# (tools/catalog-sync/plans/launch-500.json). Run it by hand from the
+# Actions tab; each run makes up to `limit` approved images, so run it again
+# until every category is complete. Same secrets as weekly-designs.yml.
+name: Bulk designs (Gemini)
+
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: 'Plan file (inside tools/catalog-sync)'
+        default: 'plans/launch-500.json'
+      limit:
+        description: 'Max approved images in this run'
+        default: '100'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-designs
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        working-directory: tools/catalog-sync
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/catalog-sync/package-lock.json
+      - run: npm ci
+      - name: Generate, rate and upload designs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_PREFIX: ${{ vars.R2_PREFIX || 'catalog' }}
+          PLAN: ${{ inputs.plan }}
+          LIMIT: ${{ inputs.limit }}
+          MIN_QA_SCORE: ${{ vars.MIN_QA_SCORE || '8' }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
+          GEMINI_TEXT_MODEL: ${{ vars.GEMINI_TEXT_MODEL }}
+        run: node generate-gemini.mjs --plan "$PLAN" --limit "$LIMIT"
+      - name: Keep a copy of this week's images (30 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bulk-designs-${{ github.run_number }}
+          path: |
+            tools/catalog-sync/raw
+            tools/catalog-sync/build/catalog/catalog.json
+          if-no-files-found: ignore
+          retention-days: 30
