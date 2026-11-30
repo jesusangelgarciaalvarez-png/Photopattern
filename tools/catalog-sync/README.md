@@ -36,6 +36,21 @@ Escribe tus ideas en un archivo como `prompts.example.json` y ejecuta
 
 ---
 
+## Buzón: sube imágenes y se publican solas
+
+Para tus imágenes (por ejemplo, las que generes a mano en Gemini):
+1. Abre https://github.com/jesusangelgarciaalvarez-png/Photopattern/upload/main/buzon
+   (desde el celular o la computadora).
+2. Arrastra las imágenes y pulsa **Commit changes**.
+3. En unos minutos GitHub: pone título en EN/ES/FR y tema con Gemini, optimiza, sube a R2,
+   actualiza el catálogo y **vacía el buzón**. Progreso: **Actions → Inbox designs**.
+
+Para elegir el tema tú mismo, súbelas dentro de una subcarpeta: `buzon/animals/`, `buzon/christmas/`…
+Usa los mismos secretos del modo automático. Mientras R2 no esté configurado, las imágenes se
+quedan guardadas en el buzón sin perderse.
+
+---
+
 ## Modo manual: tus propias imágenes desde Windows
 
 `sync-r2.mjs` toma tus imágenes de `raw\<categoria>\`, las convierte a WebP optimizado

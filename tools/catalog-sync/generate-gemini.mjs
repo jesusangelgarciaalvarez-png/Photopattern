@@ -19,9 +19,11 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import 'dotenv/config';
 import { sync, pullCatalog, slugify, log, RAW, CATALOG } from './sync-r2.mjs';
+import { fileURLToPath } from 'node:url';
 
 const API = (process.env.GEMINI_API_BASE || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/, '');
 const KEY = process.env.GEMINI_API_KEY;
+export const hasGemini = () => !!KEY && !KEY.startsWith('your_');
 const argv = process.argv.slice(2);
 const arg = (name, def) => {
   const i = argv.indexOf(name);
@@ -134,10 +136,10 @@ function partsOf(r) {
   return r?.candidates?.[0]?.content?.parts || [];
 }
 
-async function textJson(prompt, images = []) {
+export async function textJson(prompt, images = [], mime = 'image/png') {
   const model = await pickModel('text');
   const r = await api(`models/${model}:generateContent`, {
-    contents: [{ role: 'user', parts: [...images.map((b64) => ({ inlineData: { mimeType: 'image/png', data: b64 } })), { text: prompt }] }],
+    contents: [{ role: 'user', parts: [...images.map((b64) => ({ inlineData: { mimeType: mime, data: b64 } })), { text: prompt }] }],
     generationConfig: { responseMimeType: 'application/json', temperature: 0.9 },
   });
   const text = partsOf(r).map((p) => p.text || '').join('');
@@ -192,11 +194,11 @@ Return JSON: an array of objects {"category": one of [${themes.join(', ')}], "ti
   return ideas.slice(0, COUNT);
 }
 
-async function rate(b64) {
+export async function rate(b64, mime = 'image/png') {
   const r = await textJson(`Rate this picture from 1 to 10 as a product for a cross-stitch / diamond painting pattern kit buyer.
 10 = stunning, the subject is instantly recognizable even when reduced to 150x150 stitches, clean composition, rich colors.
 Penalize: blurry or muddy areas, cluttered background, tiny subject, text or watermark, deformed anatomy (extra legs, wrong eyes), recognizable brands or characters.
-Return JSON {"score": number, "reason": "short reason in English"}.`, [b64]);
+Return JSON {"score": number, "reason": "short reason in English"}.`, [b64], mime);
   return { score: Number(r.score) || 0, reason: String(r.reason || '').slice(0, 200) };
 }
 
@@ -248,7 +250,9 @@ async function main() {
   return res;
 }
 
-main().catch((e) => {
-  log.err(e.message);
-  process.exitCode = 1;
-});
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  main().catch((e) => {
+    log.err(e.message);
+    process.exitCode = 1;
+  });
+}

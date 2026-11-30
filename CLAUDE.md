@@ -99,7 +99,9 @@ exists.
   (affiliate links, off).
 - `tools/catalog-sync/` – `generate-gemini.mjs` (weekly, via
   `.github/workflows/weekly-designs.yml`: seasonal ideas → Gemini images → QA
-  score ≥8 → R2) and `sync-r2.mjs` (images → WebP → R2 + multilingual
+  score ≥8 → R2), `process-inbox.mjs` (images pushed to `buzon/` → titles
+  EN/ES/FR + category via Gemini → R2; `.github/workflows/inbox-designs.yml`
+  then empties `buzon/`) and `sync-r2.mjs` (images → WebP → R2 + multilingual
   `catalog.json`); the site merges it when `VITE_CATALOG_URL` is set
   (`loadRemoteCatalog` / `useDesigns` in `src/lib/designs.js`). R2 needs CORS
   (site uses COEP require-corp).
