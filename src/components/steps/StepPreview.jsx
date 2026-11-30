@@ -14,7 +14,7 @@ import { similarDmc, mergeTargets, colorKey } from '../../lib/edits.js';
 import { fabricToBuy, patternDifficulty } from '../../lib/materials.js';
 import { LevelDots } from '../DesignCatalog.jsx';
 import { usePayment, unlockPhoto, startCheckout, grantCredits, isDemoMode, PLANS } from '../../lib/payment.js';
-import { shopLink } from '../../lib/shop.js';
+import { shopLink, kitLinks, pickStore, storeInfo, hasAffiliate, SHOP_ON } from '../../lib/shop.js';
 import { track } from '../../lib/catalogStats.js';
 
 function drawWatermark(ctx, w, h, text) {
@@ -152,7 +152,8 @@ function Materials({ pattern, type, materials, settings, t, lang, onEdit, editsC
   const [copied, setCopied] = useState(false);
   const isPbn = type === 'pbn';
   const kind = type === 'diamond' ? 'drill' : 'dmc';
-  const anyShop = !isPbn && materials.rows.some((r) => shopLink(kind, r.code));
+  const store = useMemo(() => pickStore(lang), [lang]);
+  const anyShop = !isPbn && materials.rows.some((r) => shopLink(kind, r.code, store));
   const copy = async () => {
     let text;
     if (isPbn) text = materials.paints.map((p) => `- ${t(`paints.${p.id}`)}`).join('\n');
@@ -193,7 +194,7 @@ function Materials({ pattern, type, materials, settings, t, lang, onEdit, editsC
           <p className="text-sm font-semibold">{t('preview.paintsNeeded')}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {materials.paints.map((p) => {
-              const href = shopLink('paint', p.id);
+              const href = shopLink('paint', p.id, store);
               const chip = (
                 <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-sm">
                   <Swatch rgb={p.rgb} />{t(`paints.${p.id}`)}
@@ -203,6 +204,32 @@ function Materials({ pattern, type, materials, settings, t, lang, onEdit, editsC
             })}
           </div>
           <p className="mt-2 text-xs text-muted">{t('preview.paintsNote')}</p>
+        </div>
+      )}
+      {isPbn && (
+        <div className="mb-4 rounded-2xl border border-line bg-white p-4" data-testid="pbn-surface">
+          <p className="text-sm font-semibold">🖌️ {t('kit.surfaceTitle')}</p>
+          <ul className="mt-2 space-y-1.5 text-sm">
+            <li>✅ <b>{t('kit.surface1Title')}</b> {t('kit.surface1')}</li>
+            <li>⭐ <b>{t('kit.surface2Title')}</b> {t('kit.surface2')}</li>
+            <li>🏪 <b>{t('kit.surface3Title')}</b> {t('kit.surface3')}</li>
+          </ul>
+        </div>
+      )}
+      {SHOP_ON && (
+        <div className="mb-4 rounded-2xl border border-line bg-paper p-4" data-testid="shop-kit">
+          <p className="text-sm font-semibold">🛒 {t('kit.title')}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {kitLinks(type, store, { fabric: settings.fabric }).map((k) => (
+              <a key={k.id} href={k.href} target="_blank" rel="sponsored noopener" className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-sm font-medium hover:border-brand">
+                {t(`kit.items.${k.id}`)} <span aria-hidden="true" className="text-muted">↗</span>
+              </a>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-muted">
+            {t(isPbn ? 'kit.notePbn' : type === 'diamond' ? 'kit.noteDiamond' : 'kit.noteCross', { store: storeInfo(store).host.replace('www.', '') })}
+            {hasAffiliate(store) && ` ${t('kit.affiliate')}`}
+          </p>
         </div>
       )}
       {/* Phone: compact cards */}
@@ -223,6 +250,9 @@ function Materials({ pattern, type, materials, settings, t, lang, onEdit, editsC
                     : `${r.count.toLocaleString(lang)} ${t('pdf.stitches')} · ${r.skeins} ${t('preview.col.skeins').toLowerCase()}`}
               </span>
             </span>
+            {!isPbn && anyShop && (
+              <a className="shrink-0 rounded-full border border-line px-3 py-2 text-xs font-semibold" href={shopLink(kind, r.code, store)} target="_blank" rel="sponsored noopener" aria-label={`${t('preview.col.buy')} DMC ${r.code}`}>🛒</a>
+            )}
             <button type="button" className="shrink-0 rounded-full border border-line px-3 py-2 text-xs font-semibold" onClick={() => onEdit(r.index)}>✎ {t('preview.edit')}</button>
           </li>
         ))}
@@ -264,7 +294,7 @@ function Materials({ pattern, type, materials, settings, t, lang, onEdit, editsC
                     <td className="px-2 py-1.5"><Swatch rgb={r.rgb} /></td>
                     <td className="px-2 py-1.5 text-right tabular-nums">{(type === 'diamond' ? r.drills : r.count).toLocaleString(lang)}</td>
                     {type !== 'diamond' && <td className="px-2 py-1.5 text-right tabular-nums">{r.skeins}</td>}
-                    {anyShop && <td className="px-2 py-1.5">{shopLink(kind, r.code) && <a className="text-brand underline" href={shopLink(kind, r.code)} target="_blank" rel="sponsored noopener">{t('preview.col.buy')}</a>}</td>}
+                    {anyShop && <td className="px-2 py-1.5">{shopLink(kind, r.code, store) && <a className="text-brand underline" href={shopLink(kind, r.code, store)} target="_blank" rel="sponsored noopener">{t('preview.col.buy')}</a>}</td>}
                     <td className="px-2 py-1.5 text-right"><button type="button" className="rounded-full border border-line px-3 py-1.5 text-xs font-semibold hover:border-ink/40" onClick={() => onEdit(r.index)} data-testid={`edit-${r.index}`}>✎ {t('preview.edit')}</button></td>
                   </>
                 )}

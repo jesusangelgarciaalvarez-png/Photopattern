@@ -100,7 +100,8 @@ exists.
   `catalogStats.js` (anonymous stats, popular, retire after 90 days without
   purchases), `storage.js` (IndexedDB autosave – device only),
   `backgroundRemoval.js`, `payment.js`, `paint.js` (mixing guide), `shop.js`
-  (affiliate links, off).
+  (Amazon search links per country for threads/drills/paints + kit; affiliate
+  tags via `VITE_AMAZON_TAG_US|MX|ES|FR|UK`, `VITE_SHOP=off` hides).
 - `tools/catalog-sync/` – `generate-gemini.mjs` (weekly, via
   `.github/workflows/weekly-designs.yml`: seasonal ideas → Gemini images → QA
   score ≥8 → R2), `process-inbox.mjs` (images pushed to `buzon/` → titles

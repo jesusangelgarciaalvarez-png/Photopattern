@@ -110,12 +110,20 @@ Nota: los créditos se guardan en el navegador. Si más adelante quieres que el
 cliente recupere compras en otro dispositivo, hará falta guardar las compras
 por correo electrónico (Stripe lo permite).
 
-## Enlaces de compra (afiliados) — preparado, apagado
+## Enlaces de compra (Amazon) — encendido
 
-`src/lib/shop.js` permite poner un enlace "Comprar" por cada hilo DMC, diamante
-o pintura (por ejemplo, con tu código de afiliado). Mientras esté vacío, la
-interfaz no muestra esos botones.
+En la lista de materiales salen enlaces a Amazon del país del cliente (México,
+EE. UU., España, Francia o Reino Unido): cada hilo o diamante DMC, las
+pinturas base y el resto del material (tela Aida, agujas, bastidor, lienzo
+adhesivo, cartulina, lienzo, papel de calcar, pinceles). Solo se abre una
+búsqueda; nunca se envía la foto ni datos del cliente.
 
+Para ganar comisión: darse de alta en **Amazon Afiliados** de cada país y poner
+la etiqueta (tag) en Cloudflare Pages como variable de texto:
+`VITE_AMAZON_TAG_MX`, `VITE_AMAZON_TAG_US`, `VITE_AMAZON_TAG_ES`,
+`VITE_AMAZON_TAG_FR`, `VITE_AMAZON_TAG_UK`; luego *Retry deployment*. Con la
+etiqueta puesta aparece automáticamente el aviso de afiliado. `VITE_SHOP=off`
+oculta todos los enlaces.
 
 ## Datos y créditos
 

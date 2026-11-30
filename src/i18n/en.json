@@ -379,6 +379,10 @@
           "p": "We use Cloudflare Web Analytics to count visits (pages viewed, country, browser type). It uses no cookies, does not track you across sites and never sees your photos. Only the site owner can see these totals."
         },
         {
+          "h": "Links to shops",
+          "p": "The materials list links to searches on Amazon in your country. We only open the search (for example \"DMC 310\"); your photo and personal data are never shared. Once on Amazon, its own privacy policy applies. Some links may be affiliate links: we may earn a small commission at no extra cost to you."
+        },
+        {
           "h": "Hosting",
           "p": "Our website is hosted by Cloudflare, which may process technical data such as IP addresses to deliver and protect the site."
         },
@@ -469,7 +473,7 @@
     "tips": {
       "cross": "Use 2 strands on 14-count Aida. Start in the center (marked with arrows on every chart page) and work outwards. Each bold line = 10 squares.",
       "diamond": "Peel back a small part of the film at a time. Find the symbol in the legend, pick up the matching DMC drill and press it onto the square.",
-      "pbn": "Start with the largest areas and darker colors. Let each color dry before painting the next one. Numbers show the color to use in each area."
+      "pbn": "Start with the largest areas and darker colors. Let each color dry before painting the next one. Numbers show the color to use in each area. Paint on thick cardstock (200–250 gsm) or trace the outlines onto canvas with graphite transfer paper – regular paper wrinkles."
     },
     "legendTitle": "Color legend",
     "paletteTitle": "Palette & mixing guide",
@@ -710,6 +714,31 @@
     },
     "colorTitle": "Color",
     "tooLong": "Your message is long for this size: the letters would be too small to stitch or paint neatly. Shorten it (about {n} letters fit) or choose a bigger size."
+  },
+  "kit": {
+    "title": "Everything you need",
+    "surfaceTitle": "What should I paint on?",
+    "surface1Title": "Easiest:",
+    "surface1": "print the sheets on thick cardstock (200–250 gsm). Regular printer paper wrinkles with paint.",
+    "surface2Title": "Like a real kit:",
+    "surface2": "trace the outlines onto a canvas or canvas panel with graphite transfer paper, then paint.",
+    "surface3Title": "Print shop:",
+    "surface3": "many print shops can print the PDF directly on canvas.",
+    "noteCross": "Links to {store}: each DMC thread (\"Buy\"), Aida fabric, needles and a hoop.",
+    "noteDiamond": "Links to {store}: the drills by DMC code, a blank adhesive canvas and the tools.",
+    "notePbn": "Links to {store}: the base paints (tap a color above), paper or canvas and brushes.",
+    "affiliate": "As an Amazon Associate we may earn a small commission, at no extra cost to you.",
+    "items": {
+      "fabric": "Aida fabric",
+      "needles": "Needles",
+      "hoop": "Hoop",
+      "blankCanvas": "Blank adhesive canvas",
+      "drillTools": "Pen, tray & wax",
+      "cardstock": "Thick cardstock",
+      "canvas": "Canvas panel",
+      "transfer": "Transfer paper",
+      "brushes": "Fine brushes"
+    }
   },
   "install": {
     "button": "Install the app",
