@@ -27,6 +27,9 @@ const CHECKOUT_ENABLED = import.meta.env.VITE_CHECKOUT_ENABLED === 'true';
 
 export function isDemoMode() {
   if (import.meta.env.VITE_DEMO_MODE === 'true') return true;
+  // "?demo=1" only works while real checkout is off, so nobody can skip
+  // payment once Stripe is live.
+  if (CHECKOUT_ENABLED) return false;
   try {
     const p = new URLSearchParams(window.location.search);
     if (p.get('demo') === '1') sessionStorage.setItem('pp_demo', '1');
