@@ -371,6 +371,10 @@
           "p": "Lorsque les paiements seront activés, ils seront traités par Stripe. Nous ne verrons ni ne conserverons vos données de carte complètes. La politique de confidentialité de Stripe s'applique aux informations de paiement que vous lui fournissez."
         },
         {
+          "h": "Comptage des visites",
+          "p": "Nous utilisons Cloudflare Web Analytics pour compter les visites (pages vues, pays, type de navigateur). Il n’utilise aucun cookie, ne vous suit pas sur d’autres sites et ne voit jamais vos photos. Seul le propriétaire du site peut consulter ces totaux."
+        },
+        {
           "h": "Hébergement",
           "p": "Notre site est hébergé par Cloudflare, qui peut traiter des données techniques comme les adresses IP pour diffuser et protéger le site."
         },

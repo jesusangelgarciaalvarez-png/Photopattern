@@ -41,8 +41,9 @@ clearly, without jargon.
 1. **Privacy:** all photo processing (crop, background removal, quantization,
    PDF) happens in the browser. **No photo ever leaves the device.** Never add
    uploads, analytics that capture images, or server-side processing. The only
-   server calls allowed are anonymous catalog counters (design id + day) and,
-   later, payments.
+   server calls allowed are anonymous catalog counters (design id + day),
+   Cloudflare Web Analytics (cookieless visit counts, owner-approved
+   2026-11-30, disclosed on /privacy) and, later, payments.
 2. **i18n:** English is the default; Spanish and French are complete.
    Every new user-facing string is born in all three files at once:
    `src/i18n/en.json`, `es.json`, `fr.json` (UI, backdrop names, PDF texts,

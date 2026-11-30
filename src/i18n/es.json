@@ -371,6 +371,10 @@
           "p": "Cuando los pagos estén activos, los procesará Stripe. No veremos ni guardaremos los datos completos de tu tarjeta. A la información de pago que facilites a Stripe se aplica su propia política de privacidad."
         },
         {
+          "h": "Conteo de visitas",
+          "p": "Usamos Cloudflare Web Analytics para contar las visitas (páginas vistas, país y tipo de navegador). No usa cookies, no te sigue en otros sitios y nunca ve tus fotos. Solo el dueño del sitio puede ver estos totales."
+        },
+        {
           "h": "Alojamiento",
           "p": "Nuestra web está alojada en Cloudflare, que puede tratar datos técnicos como direcciones IP para servir y proteger el sitio."
         },
