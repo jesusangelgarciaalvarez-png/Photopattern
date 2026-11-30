@@ -8,6 +8,7 @@ import CatalogSection from './components/CatalogSection.jsx';
 import WhySection from './components/WhySection.jsx';
 import ExamplesSection from './components/ExamplesSection.jsx';
 import Footer from './components/Footer.jsx';
+import { InstallBanner } from './components/InstallApp.jsx';
 import LegalPage from './components/LegalPage.jsx';
 
 const LEGAL = ['privacy', 'terms', 'refund'];
@@ -57,6 +58,7 @@ export default function App() {
         )}
       </main>
       <Footer />
+      <InstallBanner />
     </div>
   );
 }

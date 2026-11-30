@@ -771,5 +771,16 @@
     "setDiamond": "Tu patrón usa {colors} colores. Un set de {n} colores de diamantes DMC suele costar menos que uno por uno (revisa que incluya tus códigos).",
     "setCta": "Ver sets de {n} colores",
     "note": "Tu avance se guarda en este dispositivo. Amazon no deja que otras páginas llenen tu carrito, por eso se abre producto por producto."
+  },
+  "install": {
+    "button": "Instalar la app",
+    "short": "Instalar",
+    "title": "Instala PhotoPattern",
+    "desc": "Ábrela desde tu pantalla de inicio, a pantalla completa.",
+    "ios1": "Pulsa el botón Compartir de Safari",
+    "ios2": "Elige \"Agregar a inicio\"",
+    "ios3": "Pulsa \"Agregar\" y ¡listo!",
+    "ok": "Entendido",
+    "later": "Ahora no"
   }
 }

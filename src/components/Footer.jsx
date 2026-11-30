@@ -1,6 +1,7 @@
 import { useI18n } from '../i18n/index.jsx';
 import Logo from './Logo.jsx';
 import { navigate } from '../App.jsx';
+import { InstallButton } from './InstallApp.jsx';
 
 export default function Footer() {
   const { t } = useI18n();
@@ -21,6 +22,7 @@ export default function Footer() {
           {link('/privacy', t('footer.privacy'))}
           {link('/terms', t('footer.terms'))}
           {link('/refund', t('footer.refund'))}
+          <InstallButton className="text-left font-medium text-ink hover:underline" />
         </nav>
       </div>
       <div className="mx-auto mt-8 max-w-6xl px-4 text-xs text-muted">

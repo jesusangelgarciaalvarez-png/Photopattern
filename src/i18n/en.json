@@ -771,5 +771,16 @@
     "setDiamond": "Your pattern uses {colors} colors. A set of {n} DMC drill colors usually costs less than one by one (check that it includes your codes).",
     "setCta": "See sets of {n} colors",
     "note": "Your progress is saved on this device. Amazon doesn’t let other sites fill your cart, so items open one by one."
+  },
+  "install": {
+    "button": "Install the app",
+    "short": "Install",
+    "title": "Install PhotoPattern",
+    "desc": "Open it from your home screen, full screen.",
+    "ios1": "Tap the Share button in Safari",
+    "ios2": "Choose \"Add to Home Screen\"",
+    "ios3": "Tap \"Add\" – done!",
+    "ok": "Got it",
+    "later": "Not now"
   }
 }

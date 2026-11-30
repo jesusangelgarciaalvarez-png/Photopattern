@@ -1,0 +1,22 @@
+{
+  "name": "PhotoPattern – photo to cross-stitch, paint by numbers & diamond painting",
+  "short_name": "PhotoPattern",
+  "description": "Turn your photos into printable cross-stitch, paint-by-numbers and diamond painting patterns. Your photo never leaves your device.",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FBF7F1",
+  "theme_color": "#FBF7F1",
+  "lang": "en",
+  "categories": ["lifestyle", "photo", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/og-image.jpg", "sizes": "1200x630", "type": "image/jpeg", "form_factor": "wide", "label": "PhotoPattern examples" }
+  ]
+}

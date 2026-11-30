@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../../i18n/index.jsx';
 import MessageEditor from '../MessageEditor.jsx';
 import { hasMessage } from '../../lib/text.js';
+import { DOWNLOADED } from '../InstallApp.jsx';
 import { Button, NavBar, Spinner, Segmented } from '../ui.jsx';
 import { drawGridPreview, renderPbnOutline, drawPbnNumbers } from '../../lib/render.js';
 import { drawSymbol, canvasAdapter } from '../../lib/symbols.js';
@@ -475,6 +476,7 @@ export default function StepPreview({ photoId, designId, source, settings, updat
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
+      window.dispatchEvent(new Event(DOWNLOADED));
     } catch (e) {
       console.error(e);
       setMsg(t('unlock.error'));

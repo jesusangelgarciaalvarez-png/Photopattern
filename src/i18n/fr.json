@@ -771,5 +771,16 @@
     "setDiamond": "Votre modèle utilise {colors} couleurs. Un lot de {n} couleurs de diamants DMC coûte souvent moins cher qu’à l’unité (vérifiez qu’il contient vos codes).",
     "setCta": "Voir les lots de {n} couleurs",
     "note": "Votre progression est enregistrée sur cet appareil. Amazon ne permet pas aux autres sites de remplir votre panier, les articles s’ouvrent donc un par un."
+  },
+  "install": {
+    "button": "Installer l’application",
+    "short": "Installer",
+    "title": "Installez PhotoPattern",
+    "desc": "Ouvrez-la depuis votre écran d’accueil, en plein écran.",
+    "ios1": "Touchez le bouton Partager de Safari",
+    "ios2": "Choisissez « Sur l’écran d’accueil »",
+    "ios3": "Touchez « Ajouter » – c’est fait !",
+    "ok": "Compris",
+    "later": "Plus tard"
   }
 }
