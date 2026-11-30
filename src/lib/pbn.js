@@ -2,23 +2,39 @@
 // find a good spot to print each region's number.
 import { resampleToGrid, quantizeFree, finalize, shapeMask, EMPTY, EASE, importanceWeights } from './quantize.js';
 
-function boxBlur(rgba, w, h) {
-  const out = new Uint8ClampedArray(rgba.length);
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      let r = 0, g = 0, b = 0, n = 0;
-      for (let dy = -1; dy <= 1; dy++) {
-        const yy = y + dy; if (yy < 0 || yy >= h) continue;
-        for (let dx = -1; dx <= 1; dx++) {
-          const xx = x + dx; if (xx < 0 || xx >= w) continue;
-          const i = (yy * w + xx) * 4; r += rgba[i]; g += rgba[i + 1]; b += rgba[i + 2]; n++;
-        }
-      }
-      const o = (y * w + x) * 4;
-      out[o] = r / n; out[o + 1] = g / n; out[o + 2] = b / n; out[o + 3] = 255;
-    }
+/**
+ * Edge-preserving smoothing (iterated bilateral filter). Flattens texture
+ * (grass, fur, water ripples) into paintable areas while keeping outlines
+ * crisp, like a hand-drawn paint-by-numbers kit.
+ */
+function bilateral(rgba, w, h, radius = 3, sigmaC = 18, iters = 3) {
+  const sC = -1 / (2 * sigmaC * sigmaC), sS = -1 / (2 * radius * radius);
+  const spatial = [];
+  for (let dy = -radius; dy <= radius; dy++) for (let dx = -radius; dx <= radius; dx++) {
+    if (dx * dx + dy * dy <= radius * radius) spatial.push([dx, dy, Math.exp((dx * dx + dy * dy) * sS)]);
   }
-  return out;
+  let src = rgba;
+  for (let it = 0; it < iters; it++) {
+    const out = new Uint8ClampedArray(src.length);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const o = (y * w + x) * 4;
+        const r0 = src[o], g0 = src[o + 1], b0 = src[o + 2];
+        let r = 0, g = 0, b = 0, n = 0;
+        for (const [dx, dy, ws] of spatial) {
+          const xx = x + dx, yy = y + dy;
+          if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+          const i = (yy * w + xx) * 4;
+          const dr = src[i] - r0, dg = src[i + 1] - g0, db = src[i + 2] - b0;
+          const wt = ws * Math.exp((dr * dr + dg * dg + db * db) * sC);
+          r += src[i] * wt; g += src[i + 1] * wt; b += src[i + 2] * wt; n += wt;
+        }
+        out[o] = r / n; out[o + 1] = g / n; out[o + 2] = b / n; out[o + 3] = 255;
+      }
+    }
+    src = out;
+  }
+  return src;
 }
 
 function majority(ind, w, h, k) {
@@ -153,7 +169,7 @@ function placeNumbers(labels, w, h, nLabels) {
 export function buildPbn(source, w, h, k, shape = 'rect', ease = 'balanced') {
   const E = EASE[ease] || EASE.balanced;
   let rgba = resampleToGrid(source, w, h);
-  rgba = boxBlur(rgba, w, h);
+  rgba = bilateral(rgba, w, h);
   const mask = shapeMask(shape, w, h);
   const q = quantizeFree(rgba, w, h, k, mask, importanceWeights(source, w, h));
   const OUT = q.palette.length; // temporary index for the blank outside

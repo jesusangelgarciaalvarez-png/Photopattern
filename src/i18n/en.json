@@ -371,6 +371,10 @@
           "p": "When payments are enabled, they will be processed by Stripe. We will not see or store your full card details. Stripe's privacy policy applies to the payment information you provide to them."
         },
         {
+          "h": "Visitor count",
+          "p": "We use Cloudflare Web Analytics to count visits (pages viewed, country, browser type). It uses no cookies, does not track you across sites and never sees your photos. Only the site owner can see these totals."
+        },
+        {
           "h": "Hosting",
           "p": "Our website is hosted by Cloudflare, which may process technical data such as IP addresses to deliver and protect the site."
         },
