@@ -1,0 +1,671 @@
+[
+ {
+  "id": "fox-forest",
+  "theme": "animals",
+  "artist": "",
+  "title": "Fox in the Enchanted Forest",
+  "date": "",
+  "museum": "",
+  "level": "medium",
+  "added": "2026-11-30",
+  "source": "original"
+ },
+ {
+  "id": "mountain-cabin-river",
+  "theme": "landscapes",
+  "artist": "",
+  "title": "Mountain Cabin by the River",
+  "date": "",
+  "museum": "",
+  "level": "medium",
+  "added": "2026-11-30",
+  "source": "original"
+ },
+ {
+  "id": "swans-heart-sunset",
+  "theme": "love",
+  "artist": "",
+  "title": "Swans in Love at Sunset",
+  "date": "",
+  "museum": "",
+  "level": "medium",
+  "added": "2026-11-30",
+  "source": "original"
+ },
+ {
+  "id": "christmas-angel",
+  "theme": "winter",
+  "artist": "",
+  "title": "Christmas Angel with a Star",
+  "date": "",
+  "museum": "",
+  "level": "medium",
+  "added": "2026-11-30",
+  "source": "original"
+ },
+ {
+  "id": "christmas-wreath-door",
+  "theme": "winter",
+  "artist": "",
+  "title": "Christmas Wreath on the Door",
+  "date": "",
+  "museum": "",
+  "level": "easy",
+  "added": "2026-11-30",
+  "source": "original"
+ },
+ {
+  "id": "reindeer-wreath",
+  "theme": "winter",
+  "artist": "",
+  "title": "Reindeer in the Snowy Forest",
+  "date": "",
+  "museum": "",
+  "level": "hard",
+  "added": "2026-11-30",
+  "source": "original"
+ },
+ {
+  "id": "snowy-christmas-village",
+  "theme": "winter",
+  "artist": "",
+  "title": "Snowy Christmas Village",
+  "date": "",
+  "museum": "",
+  "level": "hard",
+  "added": "2026-11-30",
+  "source": "original"
+ },
+ {
+  "id": "fireplace-christmas-cat",
+  "theme": "winter",
+  "artist": "",
+  "title": "Christmas by the Fireplace",
+  "date": "",
+  "museum": "",
+  "level": "hard",
+  "added": "2026-11-30",
+  "source": "original"
+ },
+ {
+  "id": "christmas-tree-train",
+  "theme": "winter",
+  "artist": "",
+  "title": "Christmas Tree and Toy Train",
+  "date": "",
+  "museum": "",
+  "level": "easy",
+  "added": "2026-11-30",
+  "source": "original"
+ },
+ {
+  "id": "monet-sandvika",
+  "theme": "winter",
+  "artist": "Claude Monet",
+  "title": "Sandvika, Norway",
+  "date": "1895",
+  "museum": "Art Institute of Chicago",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "hiroshige-snow-bridge",
+  "theme": "winter",
+  "artist": "Utagawa Hiroshige",
+  "title": "Snow at Akabane Bridge in Shiba",
+  "date": "c. 1843/47",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "kanbara-evening-snow",
+  "theme": "winter",
+  "artist": "Utagawa Hiroshige",
+  "title": "Kanbara: Evening Snow",
+  "date": "c. 1833/34",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "bellows-love-of-winter",
+  "theme": "winter",
+  "artist": "George Wesley Bellows",
+  "title": "Love of Winter",
+  "date": "1914",
+  "museum": "Art Institute of Chicago",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "cranes-snow-pine",
+  "theme": "winter",
+  "artist": "Katsushika Hokusai",
+  "title": "Cranes on snow-covered pine",
+  "date": "c. 1834",
+  "museum": "Art Institute of Chicago",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "sparrows-camellia-snow",
+  "theme": "winter",
+  "artist": "Utagawa Hiroshige",
+  "title": "Sparrows and Camellia in Snow",
+  "date": "c. 1831-33",
+  "museum": "Art Institute of Chicago",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "nativity-bartolommeo",
+  "theme": "winter",
+  "artist": "Fra Bartolommeo",
+  "title": "The Nativity",
+  "date": "1504–7",
+  "museum": "Art Institute of Chicago",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "nativity-master",
+  "theme": "winter",
+  "artist": "Master of the Historia Friderici et Maximiliani",
+  "title": "The Nativity",
+  "date": "1507–10",
+  "museum": "Art Institute of Chicago",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "calavera-madero",
+  "theme": "muertos",
+  "artist": "José Guadalupe Posada",
+  "title": "Calavera of Francisco Madero, from Calavera Maderista",
+  "date": "printed 1944",
+  "museum": "Art Institute of Chicago",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "cezanne-skulls",
+  "theme": "muertos",
+  "artist": "Paul Cezanne",
+  "title": "The Three Skulls",
+  "date": "1902/06",
+  "museum": "Art Institute of Chicago",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "virgen-guadalupe",
+  "theme": "faith",
+  "artist": "Nicolás Enríquez",
+  "title": "The Virgin of Guadalupe with the Four Apparitions",
+  "date": "1773",
+  "museum": "The Metropolitan Museum of Art",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "memling-virgin",
+  "theme": "faith",
+  "artist": "Hans Memling",
+  "title": "Virgin and Child",
+  "date": "c. 1485",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "correggio-madonna",
+  "theme": "faith",
+  "artist": "Antonio da Correggio",
+  "title": "Virgin and Child with the Young Saint John the Baptist",
+  "date": "c. 1515",
+  "museum": "Art Institute of Chicago",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "botticelli-madonna",
+  "theme": "faith",
+  "artist": "Sandro Botticelli",
+  "title": "Virgin and Child with an Angel",
+  "date": "1475–85",
+  "museum": "Art Institute of Chicago",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "great-wave",
+  "theme": "japan",
+  "artist": "Katsushika Hokusai",
+  "title": "Under the Wave off Kanagawa",
+  "date": "1830/33",
+  "museum": "Art Institute of Chicago",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "red-fuji",
+  "theme": "japan",
+  "artist": "Katsushika Hokusai",
+  "title": "Shower Below the Summit",
+  "date": "c. 1830/33",
+  "museum": "Art Institute of Chicago",
+  "level": "easy",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "yoro-waterfall",
+  "theme": "japan",
+  "artist": "Katsushika Hokusai",
+  "title": "Yoro Waterfall in Mino Province",
+  "date": "c. 1833",
+  "museum": "Art Institute of Chicago",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "hakone-lake",
+  "theme": "japan",
+  "artist": "Utagawa Hiroshige",
+  "title": "Lake in the Hakone Mountains",
+  "date": "1851/52",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "sharaku-actor",
+  "theme": "japan",
+  "artist": "Tōshūsai Sharaku",
+  "title": "The actor Bando Mitsugoro II as Ishii Genzo",
+  "date": "1794",
+  "museum": "Art Institute of Chicago",
+  "level": "easy",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "kabuki-actor",
+  "theme": "japan",
+  "artist": "Utagawa Kunisada I (Toyokuni III)",
+  "title": "The actor Morita Kan'ya, from the series \"Pictures and Calligraphy of Kabuki Actors-Poets",
+  "date": "c. 1847/50",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "samurai-servant",
+  "theme": "japan",
+  "artist": "Ippitsusai Buncho",
+  "title": "Sakata Sajūrō I as a Samurai’s Manservant",
+  "date": "c.1770",
+  "museum": "Art Institute of Chicago",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "utamaro-courtesan",
+  "theme": "japan",
+  "artist": "Kitagawa Utamaro",
+  "title": "The Courtesan Arihara of the Tsuruya, and Child Attendants Aoe and Sekiya",
+  "date": "c. 1797",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "red-carp",
+  "theme": "japan",
+  "artist": "Utagawa Toyokuni I",
+  "title": "The Red Carp",
+  "date": "c. 1804/18",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "carp-waterfall",
+  "theme": "japan",
+  "artist": "Katsushika Taito II",
+  "title": "Carp",
+  "date": "c. 1830/44",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "hiroshige-cat",
+  "theme": "animals",
+  "artist": "Utagawa Hiroshige",
+  "title": "Asakusa Rice Fields and Torinomachi Festival",
+  "date": "1857",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "steinlen-cat-cushion",
+  "theme": "animals",
+  "artist": "Théophile-Alexandre Pierre Steinlen",
+  "title": "Winter: Cat on a Cushion",
+  "date": "1909",
+  "museum": "Art Institute of Chicago",
+  "level": "easy",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "steinlen-cat-balustrade",
+  "theme": "animals",
+  "artist": "Théophile-Alexandre Pierre Steinlen",
+  "title": "Summer: Cat on a Balustrade",
+  "date": "1909",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "macaw-pine",
+  "theme": "animals",
+  "artist": "Utagawa Hiroshige",
+  "title": "Macaw on a pine branch",
+  "date": "c. 1835",
+  "museum": "Art Institute of Chicago",
+  "level": "easy",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "white-eye-blossom",
+  "theme": "animals",
+  "artist": "Utagawa Hiroshige",
+  "title": "Japanese white-eye on flowering branch",
+  "date": "1830s–1840s",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "owl-moon",
+  "theme": "animals",
+  "artist": "Utagawa Hiroshige",
+  "title": "Small-horned owl, pine, and crescent moon",
+  "date": "1830s",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "owl-pine",
+  "theme": "animals",
+  "artist": "Utagawa Hiroshige",
+  "title": "Owl on pine branch",
+  "date": "1830s",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "red-parrot",
+  "theme": "animals",
+  "artist": "Ito Jakuchu",
+  "title": "Red Parrot on the Branch of a Tree",
+  "date": "c. 1905",
+  "museum": "Art Institute of Chicago",
+  "level": "easy",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "peacock-peonies",
+  "theme": "animals",
+  "artist": "Utagawa Hiroshige",
+  "title": "Peacock and peonies",
+  "date": "early 1840s",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "florida-jay",
+  "theme": "animals",
+  "artist": "Robert Havell",
+  "title": "Florida Jay",
+  "date": "1830",
+  "museum": "Art Institute of Chicago",
+  "level": "easy",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "prancing-horse",
+  "theme": "animals",
+  "artist": "Follower of Jean Louis André Théodore Géricault",
+  "title": "Prancing Horse",
+  "date": "1808–12",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "tiger-resting",
+  "theme": "animals",
+  "artist": "Pierre Andrieu",
+  "title": "Tiger Resting",
+  "date": "c. 1845",
+  "museum": "Art Institute of Chicago",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "lion",
+  "theme": "animals",
+  "artist": "Jean-Léon Gérôme",
+  "title": "Lion on the Watch",
+  "date": "",
+  "museum": "Cleveland Museum of Art",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "brueghel-bouquet",
+  "theme": "flowers",
+  "artist": "Jan Brueghel, the elder",
+  "title": "Bouquet of Flowers in an Earthenware Vase",
+  "date": "c. 1610",
+  "museum": "Art Institute of Chicago",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "fantin-roses",
+  "theme": "flowers",
+  "artist": "Henri Fantin-Latour",
+  "title": "Roses in a Bowl",
+  "date": "1881",
+  "museum": "Art Institute of Chicago",
+  "level": "easy",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "heade-magnolias",
+  "theme": "flowers",
+  "artist": "Martin Johnson Heade",
+  "title": "Magnolias on Light Blue Velvet Cloth",
+  "date": "1885–95",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "redon-vase",
+  "theme": "flowers",
+  "artist": "Odilon Redon",
+  "title": "Vase of Flowers",
+  "date": "",
+  "museum": "Cleveland Museum of Art",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "renoir-chrysanthemums",
+  "theme": "flowers",
+  "artist": "Pierre-Auguste Renoir",
+  "title": "Chrysanthemums",
+  "date": "1881–82",
+  "museum": "Art Institute of Chicago",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "hokusai-iris",
+  "theme": "flowers",
+  "artist": "Katsushika Hokusai",
+  "title": "Iris and Grasshopper, from an untitled series of large flowers",
+  "date": "c. 1833/34",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "hokusai-chrysanthemum",
+  "theme": "flowers",
+  "artist": "Katsushika Hokusai",
+  "title": "Chrysanthemum and Horsefly, from an untitled series of Large Flowers",
+  "date": "c. 1831–33",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "tit-cherry-blossom",
+  "theme": "flowers",
+  "artist": "Utagawa Hiroshige",
+  "title": "Great tit and cherry blossoms",
+  "date": "c. 1847/52",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "redoute-fritillaria",
+  "theme": "flowers",
+  "artist": "Pierre Joseph Redouté",
+  "title": "Plate 131, Fritillaria Imperialis, from \"Les Liliacées\"",
+  "date": "1802–16",
+  "museum": "The Metropolitan Museum of Art",
+  "level": "easy",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "redoute-gloriosa",
+  "theme": "flowers",
+  "artist": "Pierre Joseph Redouté",
+  "title": "Gloriosa Superba (Climbing Lily)",
+  "date": "ca. 1810",
+  "museum": "The Metropolitan Museum of Art",
+  "level": "easy",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "bosschaert-flowers",
+  "theme": "flowers",
+  "artist": "Ambrosius Bosschaert",
+  "title": "Flowers in a Glass",
+  "date": "1606",
+  "museum": "Cleveland Museum of Art",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "verelst-rose",
+  "theme": "flowers",
+  "artist": "Simon Verelst",
+  "title": "Flowers in a Vase",
+  "date": "",
+  "museum": "Cleveland Museum of Art",
+  "level": "easy",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "monet-water-lilies",
+  "theme": "landscapes",
+  "artist": "Claude Monet",
+  "title": "Water Lilies",
+  "date": "1906",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "monet-lily-pond",
+  "theme": "landscapes",
+  "artist": "Claude Monet",
+  "title": "Water Lily Pond",
+  "date": "1900",
+  "museum": "Art Institute of Chicago",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "monet-poppy-field",
+  "theme": "landscapes",
+  "artist": "Claude Monet",
+  "title": "Poppy Field (Giverny)",
+  "date": "1890–91",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "monet-argenteuil",
+  "theme": "landscapes",
+  "artist": "Claude Monet",
+  "title": "The Artist's House at Argenteuil",
+  "date": "1873",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "monet-antibes",
+  "theme": "landscapes",
+  "artist": "Claude Monet",
+  "title": "Gardener's House at Antibes",
+  "date": "1888",
+  "museum": "Cleveland Museum of Art",
+  "level": "hard",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "monet-pourville",
+  "theme": "landscapes",
+  "artist": "Claude Monet",
+  "title": "Low Tide at Pourville, near Dieppe",
+  "date": "1882",
+  "museum": "Cleveland Museum of Art",
+  "level": "easy",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "renoir-seascape",
+  "theme": "landscapes",
+  "artist": "Pierre-Auguste Renoir",
+  "title": "Seascape",
+  "date": "1879",
+  "museum": "Art Institute of Chicago",
+  "level": "medium",
+  "added": "2026-11-30"
+ },
+ {
+  "id": "capri",
+  "theme": "landscapes",
+  "artist": "Jean Achille Benouville",
+  "title": "Capri",
+  "date": "",
+  "museum": "Cleveland Museum of Art",
+  "level": "easy",
+  "added": "2026-11-30"
+ }
+]

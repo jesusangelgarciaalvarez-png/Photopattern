@@ -1,0 +1,12 @@
+# Cloudflare Pages config (used for local testing and for the D1 binding).
+name = "photopattern"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+
+# Anonymous catalog statistics. Create the database once with:
+#   npx wrangler d1 create photopattern-stats
+# and paste the database_id it prints below (or bind it in the Pages dashboard).
+[[d1_databases]]
+binding = "DB"
+database_name = "photopattern-stats"
+database_id = "00000000-0000-0000-0000-000000000000"

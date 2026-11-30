@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #FBF7F1;
+  --color-card: #FFFFFF;
+  --color-ink: #1F2328;
+  --color-muted: #5F6670;
+  --color-line: #E7E0D6;
+  --color-brand: #C4543C;
+  --color-brand-dark: #A9432E;
+  --color-brand-soft: #F6E3DC;
+  --color-sage: #6E8B6B;
+  --color-sage-soft: #E5EDE2;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: ui-serif, Georgia, "Times New Roman", serif;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--color-brand) 60%, transparent); outline-offset: 2px; border-radius: 6px; }
+
+input[type="range"] { accent-color: var(--color-brand); height: 28px; }
+
+.checker {
+  background-color: #fff;
+  background-image: linear-gradient(45deg, #eee 25%, transparent 25%), linear-gradient(-45deg, #eee 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #eee 75%), linear-gradient(-45deg, transparent 75%, #eee 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.pixelated { image-rendering: pixelated; }

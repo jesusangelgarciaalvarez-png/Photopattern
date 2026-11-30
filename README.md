@@ -1,2 +1,119 @@
-# Photopattern
-Photo Pattern Turn photos into printable craft patterns (cross-stitch/DMC, paint by numbers, diamond painting) with background removal and multi-page PDFs
+# PhotoPattern (photopattern.org)
+
+Convierte fotos en patrones imprimibles: **punto de cruz (hilos DMC reales)**,
+**pintura por números** (con guía de mezcla) y **diamond painting**.
+Todo se procesa en el navegador: **la foto nunca sale del dispositivo**.
+Idiomas: inglés (por defecto), español y francés.
+
+## Probarlo en tu computadora
+
+Necesitas Node.js 20 o superior.
+
+```bash
+npm install        # instala todo (incluye el modelo para quitar fondos, ~220 MB)
+npm run dev        # abre http://localhost:5173
+npm run build      # genera la carpeta dist/ lista para publicar
+npm run preview    # sirve dist/ en http://localhost:4173
+npm run test:e2e   # prueba automática completa (escritorio + iPhone); antes: npm run build
+```
+
+Modo demo (simula el pago, sin cobrar): abre `http://localhost:5173/?demo=1`.
+
+## Publicar en Cloudflare Pages
+
+1. Entra a dash.cloudflare.com → **Workers & Pages** → **Create** → pestaña **Pages** →
+   **Connect to Git**, y elige este repositorio de GitHub.
+2. Configuración de build:
+   - Framework preset: **None** (o Vite)
+   - Build command: **`npm run build`**
+   - Build output directory: **`dist`**
+   - Variable de entorno: **`NODE_VERSION` = `22`**
+   - (Opcional, solo para pruebas) `VITE_DEMO_MODE` = `true` activa el pago simulado para todos.
+3. **Save and Deploy**. Cada cambio que se fusione en `main` se publica solo.
+4. Dominio: en el proyecto de Pages → **Custom domains** → `photopattern.org`
+   (y `www.photopattern.org`).
+
+`public/_headers` ya configura caché y aislamiento entre orígenes (hace más
+rápido el quitafondos). Las páginas `/privacy`, `/terms` y `/refund` funcionan
+sin configuración extra.
+
+## Catálogo de diseños listos
+
+57 obras maestras de **dominio público (CC0)** de museos (Art Institute of Chicago, Cleveland Museum of Art
+y The Metropolitan Museum of Art), con el **color restaurado** (se quita el barniz amarillento y se avivan
+los colores) para que los patrones salgan vistosos. Temas: Navidad e invierno, Día de Muertos, Fe,
+Japón y estilo anime, Paisajes, Animales y mascotas, y Flores.
+
+- Datos y créditos (artista, obra, fecha, museo): `src/data/designs.json`. Los créditos se ven en cada tarjeta.
+- **Dificultad** (Fácil / Intermedio / Avanzado) medida en cada imagen: colores realmente distintos,
+  puntadas sueltas y cambios de color a la escala del patrón. Al elegir un diseño se preseleccionan
+  tamaño, colores y facilidad acordes al nivel. Cada patrón generado muestra también su dificultad.
+- Imágenes en `public/designs/` (cada una con su miniatura).
+- **Agregar diseños nuevos:** ver `scripts/catalog/README.md`. Con la fecha `added`, aparecen 14 días
+  como "Nuevo" y cuentan para el aviso "Nuevos diseños cada semana".
+- Regla: solo dominio público CC0 o arte propio; nunca personajes con licencia (anime comercial, Disney, etc.).
+
+## Catálogo propio en Cloudflare R2
+
+Para tus imágenes propias (por ejemplo, generadas con IA) usa la herramienta de `tools/catalog-sync/`
+(instrucciones en su README): convierte, traduce y sube a R2. La web las muestra primero en el
+catálogo cuando en Cloudflare Pages existe la variable `VITE_CATALOG_URL`
+(por ejemplo `https://catalog.photopattern.org/catalog`). Sin esa variable, el sitio funciona igual
+con las obras de museo.
+
+## Licencia
+
+El sitio es software libre con licencia **GNU AGPL-3.0** (`LICENSE.md`), requisito del quitafondos.
+El repositorio de GitHub debe ser **público** y el pie de página enlaza al código.
+**Nunca subas llaves ni secretos al repositorio.**
+
+## Estadísticas del catálogo (calificación, populares y retiro automático) — preparado, apagado
+
+Cuenta de forma **anónima** cuántas veces cada diseño se elige, se compra o recibe "me gusta". Solo guarda el
+nombre del diseño y la fecha: nada de fotos, cookies ni IPs. Con eso:
+- la pestaña **Populares** y la etiqueta 🔥 muestran lo que más se compra;
+- un diseño con más de 90 días publicado y **sin compras en los últimos 90 días se oculta solo** (no se borra).
+
+Para activarlo en Cloudflare:
+1. `npx wrangler d1 create photopattern-stats` (crea la base de datos gratuita D1).
+2. `npx wrangler d1 execute photopattern-stats --remote --file=functions/schema.sql`
+3. En el proyecto de Pages → **Settings → Bindings → D1**: nombre de variable `DB` → base `photopattern-stats`.
+4. Variable de entorno de build `VITE_STATS_ENABLED` = `true` y volver a desplegar.
+
+Las funciones están en `functions/api/` (Cloudflare Pages Functions). Para probar en tu computadora:
+`cp wrangler.example.toml wrangler.toml`, `npm run build`, aplicar el esquema con `--local` y
+`npx wrangler pages dev dist`.
+
+## Activar los cobros (falta)
+
+Hoy solo existe el punto de integración (`src/lib/payment.js`): estado
+"pagado", créditos (1 o 3), botón de desbloqueo y modo demo. Para cobrar de verdad:
+
+1. Crear la cuenta de **Stripe** y dos productos: *Single Pattern* 4,99 USD y
+   *3-Pattern Bundle* 11,99 USD (pago único).
+2. Añadir dos **Cloudflare Pages Functions**:
+   - `functions/api/checkout.js`: crea una sesión de Stripe Checkout y devuelve su URL.
+   - `functions/api/verify.js`: al volver de Stripe (`?session_id=…`) confirma que
+     se pagó y devuelve los créditos; solo entonces se llama a `grantCredits()`.
+3. Guardar `STRIPE_SECRET_KEY` (y el webhook secret) como variables **secretas**
+   en Cloudflare Pages, y poner `VITE_CHECKOUT_ENABLED=true`.
+4. Revisar con un abogado las páginas legales (hoy son borradores).
+
+Nota: los créditos se guardan en el navegador. Si más adelante quieres que el
+cliente recupere compras en otro dispositivo, hará falta guardar las compras
+por correo electrónico (Stripe lo permite).
+
+## Enlaces de compra (afiliados) — preparado, apagado
+
+`src/lib/shop.js` permite poner un enlace "Comprar" por cada hilo DMC, diamante
+o pintura (por ejemplo, con tu código de afiliado). Mientras esté vacío, la
+interfaz no muestra esos botones.
+
+
+## Datos y créditos
+
+- Colores DMC: 490 colores reales de hilo mouliné (código, nombre, RGB), de la
+  tabla pública `palette/dmc.csv` de github.com/lindsaylandry/go-cross-stitch
+  (basada en github.com/adrianj/CrossStitchCreator). Emparejamiento por
+  CIEDE2000 (ΔE00) en CIELAB.
+- Foto de ejemplo: "Chelsea" de Stefan van der Walt, CC0 (datos de ejemplo de scikit-image).

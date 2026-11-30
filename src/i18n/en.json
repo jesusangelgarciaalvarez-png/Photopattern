@@ -1,0 +1,678 @@
+{
+  "meta": {
+    "title": "PhotoPattern – Turn photos into cross-stitch, paint by numbers & diamond painting patterns",
+    "description": "Turn any photo into a printable cross-stitch (DMC), paint-by-numbers or diamond painting pattern. 100% in your browser – your photo never leaves your device."
+  },
+  "nav": {
+    "how": "How it works",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "cta": "Create my pattern",
+    "language": "Language",
+    "catalog": "Designs"
+  },
+  "hero": {
+    "eyebrow": "Cross-stitch · Paint by numbers · Diamond painting",
+    "title": "Turn your favorite photo into a pattern you can stitch or paint",
+    "subtitle": "Pets, family portraits, special memories – get a printable multi-page PDF with real DMC thread codes or a numbered paint guide in minutes.",
+    "privacy": "Your photo never leaves your device",
+    "points": [
+      "Real DMC thread colors",
+      "Print at home on Letter or A4",
+      "One-time price, no subscription"
+    ]
+  },
+  "steps": {
+    "upload": "Photo",
+    "background": "Background",
+    "settings": "Pattern",
+    "preview": "Preview & PDF",
+    "stepOf": "Step {n} of 4"
+  },
+  "common": {
+    "back": "Back",
+    "next": "Next",
+    "close": "Close",
+    "loading": "Working…",
+    "startOver": "Start over with a new photo"
+  },
+  "upload": {
+    "dropTitle": "Drag & drop your photo here",
+    "dropActive": "Drop it!",
+    "formats": "JPG, PNG or WebP",
+    "choose": "Choose a photo",
+    "or": "or",
+    "sample": "Try with sample photo",
+    "cropTitle": "Frame your photo",
+    "cropHint": "Drag to move, pinch or use the slider to zoom.",
+    "zoom": "Zoom",
+    "aspect": "Shape",
+    "square": "Square",
+    "portrait45": "4:5",
+    "portrait34": "3:4",
+    "change": "Use a different photo",
+    "errorType": "That file isn't a JPG, PNG or WebP image. Please choose another one.",
+    "errorLoad": "We couldn't open that image. Please try another photo.",
+    "tip": "Tip: photos with a clear subject and good light make the best patterns.",
+    "round": "Round",
+    "oval": "Oval"
+  },
+  "bg": {
+    "title": "What about the background?",
+    "keepTitle": "Keep original background",
+    "keepDesc": "Use the photo exactly as you framed it.",
+    "removeTitle": "Remove background & choose backdrop",
+    "removeDesc": "We cut out your subject automatically and place it on a craft-friendly backdrop.",
+    "downloading": "Preparing the background remover… {pct}%",
+    "processing": "Cutting out your subject…",
+    "firstTime": "The first time, your browser downloads the AI model (about 40–90 MB). It runs on your device – your photo is never uploaded.",
+    "error": "Sorry, background removal didn't work on this device ({reason}). You can try again or continue with the original background.",
+    "retry": "Try again",
+    "continueOriginal": "Continue with original background",
+    "groups": {
+      "solid": "Solid & soft pastels",
+      "texture": "Artistic textures",
+      "minimal": "Craft-friendly minimal backdrops",
+      "seasonal": "Seasonal & celebrations"
+    },
+    "backdrops": {
+      "cream": "Warm Cream",
+      "sky": "Sky Blue",
+      "sage": "Sage Green",
+      "terracotta": "Soft Terracotta",
+      "gray": "Warm Gray",
+      "linen": "Natural Linen",
+      "watercolor": "Soft Watercolor",
+      "canvas": "Warm Canvas",
+      "gradient": "Pastel Gradient",
+      "bokeh": "Soft Bokeh Forest",
+      "floral": "Minimal Floral Halo",
+      "vignette": "Classic Vignette Frame",
+      "xmas": "Christmas Plaid",
+      "muertos": "Papel Picado",
+      "hearts": "Sweet Hearts",
+      "autumn": "Autumn Leaves"
+    },
+    "adjust": "Adjust your subject",
+    "scale": "Size",
+    "posX": "Left ↔ Right",
+    "posY": "Up ↕ Down",
+    "reset": "Reset",
+    "dragHint": "You can also drag the subject on the preview."
+  },
+  "settings": {
+    "typeTitle": "Pattern type",
+    "types": {
+      "cross": {
+        "name": "Cross-stitch",
+        "desc": "Symbol grid with the closest real DMC thread colors."
+      },
+      "pbn": {
+        "name": "Paint by numbers",
+        "desc": "Numbered regions plus a palette with a simple mixing guide."
+      },
+      "diamond": {
+        "name": "Diamond painting",
+        "desc": "Symbol grid with DMC drill codes and drill counts."
+      }
+    },
+    "sizeTitle": "Size",
+    "sizes": {
+      "small": {
+        "name": "Small",
+        "grid": "60 × 60",
+        "pages": "1 page"
+      },
+      "medium": {
+        "name": "Medium",
+        "grid": "100 × 100",
+        "pages": "4 pages"
+      },
+      "large": {
+        "name": "Large",
+        "grid": "150 × 150",
+        "pages": "9 pages"
+      },
+      "custom": {
+        "name": "Custom",
+        "grid": "40–250",
+        "pages": "you choose"
+      }
+    },
+    "pbnSizes": {
+      "small": "1 sheet",
+      "medium": "2 × 2 sheets",
+      "large": "3 × 3 sheets"
+    },
+    "colorsTitle": "Number of colors",
+    "colorsHint": "Fewer colors = simpler and cheaper. More colors = more detail.",
+    "colorsN": "{n} colors",
+    "paperTitle": "Paper",
+    "letter": "US Letter",
+    "a4": "A4",
+    "styleTitle": "Chart printing",
+    "styleColor": "Soft color",
+    "styleBw": "Black & white",
+    "livePreview": "Live preview",
+    "summary": "{w} × {h} · {colors} colors · about {pages} PDF pages",
+    "summaryPbn": "{colors} colors · {regions} regions · about {pages} PDF pages",
+    "customLabel": "Longest side: {n} squares",
+    "easeTitle": "Detail vs. ease",
+    "easeHint": "Easier = fewer isolated stitches and tiny areas, so it’s faster and more relaxing to make.",
+    "ease": {
+      "detail": "More detail",
+      "balanced": "Balanced",
+      "easy": "Easier",
+      "photo": "Photorealistic"
+    },
+    "fabricTitle": "Aida fabric",
+    "fabricN": "{n}-count",
+    "drillTitle": "Drill shape",
+    "drillSquare": "Square 2.5 mm",
+    "drillRound": "Round 2.8 mm",
+    "finished": "Finished size: {w} × {h} cm ({wi} × {hi} in)",
+    "largePrint": "Large print",
+    "largePrintHint": "Bigger squares and numbers, easier on the eyes (more pages).",
+    "subjectNote": "Colors are chosen to keep detail where it matters most – your subject.",
+    "patternLevel": "Pattern difficulty: {level}",
+    "vivid": "Vivid colors",
+    "vividHint": "Automatically brightens dull or yellowish colors before creating the pattern.",
+    "proTitle": "Professional kit quality",
+    "proDesc": "Like the best store-bought kits: 200 stitches wide, 70 DMC colors and blended shading for fur, skin and skies. Best with a close-up photo."
+  },
+  "preview": {
+    "processed": "Your photo",
+    "pattern": "Your pattern",
+    "symbols": "Symbols",
+    "colors": "Colors",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "cellInfo": "Column {c}, row {r}: {label}",
+    "tapHint": "Tap or hover a square to see its color.",
+    "materialsTitle": "Materials",
+    "materialsTitlePbn": "Palette & mixing guide",
+    "col": {
+      "symbol": "Symbol",
+      "dmc": "DMC",
+      "name": "Name",
+      "color": "Color",
+      "stitches": "Stitches",
+      "skeins": "Skeins",
+      "drills": "Drills (+10%)",
+      "number": "No.",
+      "mix": "How to mix (approx.)",
+      "area": "Area",
+      "buy": "Buy"
+    },
+    "totals": "{n} colors · {count} total",
+    "skeinNote": "Skeins are estimated for 2 strands on 14-count Aida (about 1,800 stitches per skein).",
+    "drillNote": "Drill counts include 10% spare.",
+    "paintsNeeded": "Paints to buy",
+    "paintsNote": "Basic acrylic colors you can find in any craft store. Mix small amounts and test on scrap paper.",
+    "copyList": "Copy shopping list",
+    "copied": "Copied!",
+    "watermark": "PREVIEW",
+    "generating": "Generating…",
+    "viewChart": "Chart",
+    "viewReal": "How it will look",
+    "edit": "Edit",
+    "editTitle": "Change color {label}",
+    "replaceWith": "Replace with a similar DMC color",
+    "mergeInto": "Merge into another color of this pattern",
+    "difference": "difference {d}",
+    "undoEdits": "Undo color changes",
+    "editsCount": "{n} color change(s)",
+    "share": "Download image to share",
+    "fabricBuy": "Fabric to buy: Aida {ct}-count, {w} × {h} cm ({wi} × {hi} in), including margins.",
+    "canvasBuy": "Canvas: {w} × {h} cm ({wi} × {hi} in) · about {bags} bags of 200 drills.",
+    "skeinsTotal": "{n} skeins in total"
+  },
+  "unlock": {
+    "title": "Download your printable PDF",
+    "lockedDesc": "The preview is watermarked. Unlock this photo to download the full PDF without watermark – you can still change the type, size and colors afterwards.",
+    "paidDesc": "This photo is unlocked. Download your PDF as many times as you like.",
+    "single": "Unlock – $4.99",
+    "bundle": "3 patterns – $11.99",
+    "credits": "You have {n} pattern credit(s).",
+    "useCredit": "Use 1 credit to unlock",
+    "download": "Download PDF",
+    "downloadSample": "Download watermarked sample",
+    "pagesInfo": "{pages} pages · {paper}",
+    "unavailable": "Online checkout isn't open yet. Please check back soon – or write to contact@photopattern.org.",
+    "demoBadge": "Demo mode",
+    "demoTitle": "Demo checkout",
+    "demoDesc": "This is a simulated payment for testing. No card is charged.",
+    "demoConfirm": "Simulate successful payment",
+    "cancel": "Cancel",
+    "secure": "One-time payment · Secure checkout · No subscription",
+    "error": "Something went wrong while creating the PDF. Please try again."
+  },
+  "how": {
+    "title": "How it works",
+    "subtitle": "Four simple steps, all in your browser.",
+    "items": [
+      {
+        "title": "Upload & frame",
+        "text": "Drop a photo and choose a square or portrait frame."
+      },
+      {
+        "title": "Pick a backdrop",
+        "text": "Keep the original or remove the background and choose a soft backdrop."
+      },
+      {
+        "title": "Choose your craft",
+        "text": "Cross-stitch, paint by numbers or diamond painting – small, medium or large."
+      },
+      {
+        "title": "Print & create",
+        "text": "Download a multi-page PDF with a color guide and start creating."
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Simple, one-time pricing",
+    "subtitle": "No subscriptions. Preview for free – pay only when you love it.",
+    "single": {
+      "name": "Single Pattern",
+      "price": "$4.99",
+      "unit": "USD · one time",
+      "features": [
+        "1 photo or design",
+        "Background catalog",
+        "Multi-page PDF",
+        "DMC / color guide",
+        "Realistic preview & color editing"
+      ]
+    },
+    "bundle": {
+      "name": "3-Pattern Bundle",
+      "price": "$11.99",
+      "unit": "USD · one time",
+      "badge": "Best value",
+      "features": [
+        "3 patterns",
+        "Mix any craft and design",
+        "Everything in Single",
+        "Never expires",
+        "Save 20%"
+      ]
+    },
+    "cta": "Start with your photo"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "q": "Can I print the pattern at home?",
+        "a": "Yes. Choose US Letter or A4 and print on any home printer. Larger patterns are split across several pages with overlap and join marks, and rows and columns are numbered every 10 squares so it's easy to follow."
+      },
+      {
+        "q": "Are the DMC thread codes real?",
+        "a": "Yes. Every color is matched to the closest real DMC stranded cotton color (490 shades) using the CIELAB ΔE2000 color-difference formula. Diamond painting drills use the same DMC codes."
+      },
+      {
+        "q": "What happens to my photos?",
+        "a": "Nothing leaves your device. Cropping, background removal, color matching and the PDF are all done inside your browser. We never upload, store or see your photos."
+      },
+      {
+        "q": "Where do the ready-made designs come from?",
+        "a": "Two kinds: original PhotoPattern illustrations made exclusively for stitching and painting, and public-domain masterpieces (CC0) from the Art Institute of Chicago, the Cleveland Museum of Art and The Metropolitan Museum of Art, with their colors restored. Each one shows its difficulty level, and new designs arrive every week."
+      },
+      {
+        "q": "Can I adjust the result?",
+        "a": "Yes. Choose more detail or an easier pattern, swap any thread for a similar DMC color, merge colors, pick a custom size, your fabric count and large print for easier reading. A realistic preview shows how it will look before you pay."
+      },
+      {
+        "q": "What do I need for paint by numbers?",
+        "a": "Just a few basic acrylic colors (white, black, yellow, red, blue, ochre and brown). Your PDF shows how to mix each numbered color, and the tool gives you a shopping list."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "If your PDF doesn't download or doesn't work as described, write to contact@photopattern.org within 14 days and we'll fix it or refund you. Since you can preview the pattern for free before paying, we can't refund simply for a change of mind."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Photos into patterns, privately.",
+    "contact": "Contact",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "refund": "Refund Policy",
+    "rights": "© {year} PhotoPattern. All rights reserved.",
+    "sampleCredit": "Sample photo “Chelsea” by Stefan van der Walt (CC0).",
+    "license": "This website is free software under the GNU AGPL-3.0 license.",
+    "source": "Source code"
+  },
+  "legal": {
+    "draft": "Draft — to be reviewed by a lawyer before launch.",
+    "back": "Back to PhotoPattern",
+    "updated": "Last updated: {date}",
+    "privacy": {
+      "title": "Privacy Policy",
+      "sections": [
+        {
+          "h": "Summary",
+          "p": "PhotoPattern processes your photos only inside your own browser. Your photos are never uploaded to our servers or shared with anyone."
+        },
+        {
+          "h": "Photos",
+          "p": "Cropping, background removal, color matching and PDF creation run locally on your device. The background-removal AI model is downloaded from our website to your browser; your image is not sent anywhere."
+        },
+        {
+          "h": "Data stored on your device",
+          "p": "We store your language, your liked designs and, after a purchase, your pattern credits in your browser. Your last project (photo and settings) is also saved only in this browser so you can continue later; “Start over” deletes it. You can clear all of it from your browser settings."
+        },
+        {
+          "h": "Anonymous design statistics",
+          "p": "To show popular designs and refresh the catalog, we count how many times each ready-made design is chosen, liked or bought. Only the design name and the date are recorded – no photos, no cookies, no IP addresses and nothing that identifies you."
+        },
+        {
+          "h": "Payments",
+          "p": "When payments are enabled, they will be processed by Stripe. We will not see or store your full card details. Stripe's privacy policy applies to the payment information you provide to them."
+        },
+        {
+          "h": "Hosting",
+          "p": "Our website is hosted by Cloudflare, which may process technical data such as IP addresses to deliver and protect the site."
+        },
+        {
+          "h": "Contact",
+          "p": "Questions? Write to contact@photopattern.org."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "sections": [
+        {
+          "h": "The service",
+          "p": "PhotoPattern turns photos you provide into printable craft patterns (cross-stitch, paint by numbers and diamond painting)."
+        },
+        {
+          "h": "Your photos",
+          "p": "You must own the photos you use or have permission to use them. You keep all rights to your photos and to the patterns created from them, for personal use."
+        },
+        {
+          "h": "Purchases",
+          "p": "Prices are one-time payments in USD. A Single Pattern unlocks one photo; a 3-Pattern Bundle gives three credits that never expire. Credits are stored in the browser where they were purchased."
+        },
+        {
+          "h": "Color accuracy",
+          "p": "Thread and paint colors are matched automatically and may look different on screen, in print and in real life. Mixing recipes are approximate."
+        },
+        {
+          "h": "Liability",
+          "p": "The service is provided “as is”. To the extent permitted by law, our liability is limited to the amount you paid for the affected pattern."
+        },
+        {
+          "h": "Contact",
+          "p": "contact@photopattern.org"
+        }
+      ]
+    },
+    "refund": {
+      "title": "Refund Policy",
+      "sections": [
+        {
+          "h": "Preview before you pay",
+          "p": "You can see a full watermarked preview of your pattern for free, so you know exactly what you are buying."
+        },
+        {
+          "h": "When we refund",
+          "p": "If the PDF fails to download or doesn't work as described, contact us within 14 days of purchase and we will fix the problem or give you a full refund."
+        },
+        {
+          "h": "Change of mind",
+          "p": "Because patterns are digital products delivered immediately, we generally can't refund a change of mind once the PDF has been downloaded, except where required by law."
+        },
+        {
+          "h": "How to ask",
+          "p": "Write to contact@photopattern.org with your purchase email and a short description of the problem."
+        }
+      ]
+    }
+  },
+  "paints": {
+    "white": "Titanium White",
+    "black": "Mars Black",
+    "yellow": "Lemon Yellow",
+    "red": "Cadmium Red",
+    "blue": "Ultramarine Blue",
+    "ochre": "Yellow Ochre",
+    "umber": "Burnt Umber"
+  },
+  "pdf": {
+    "coverTitle": {
+      "cross": "Cross-stitch pattern",
+      "pbn": "Paint by numbers pattern",
+      "diamond": "Diamond painting pattern"
+    },
+    "coverSubtitle": "Made with PhotoPattern – photopattern.org",
+    "dimensions": "Dimensions",
+    "cells": "{w} × {h} {unit}",
+    "stitches": "stitches",
+    "drills": "drills",
+    "finishedSize": "Finished size (Aida)",
+    "canvasSize": "Canvas size (2.5 mm drills)",
+    "colors": "Colors",
+    "regions": "Numbered regions",
+    "totalStitches": "Total stitches",
+    "totalDrills": "Total drills",
+    "pages": "Pages",
+    "tips": {
+      "cross": "Use 2 strands on 14-count Aida. Start in the center (marked with arrows on every chart page) and work outwards. Each bold line = 10 squares.",
+      "diamond": "Peel back a small part of the film at a time. Find the symbol in the legend, pick up the matching DMC drill and press it onto the square.",
+      "pbn": "Start with the largest areas and darker colors. Let each color dry before painting the next one. Numbers show the color to use in each area."
+    },
+    "legendTitle": "Color legend",
+    "paletteTitle": "Palette & mixing guide",
+    "continued": "(continued)",
+    "col": {
+      "symbol": "Symbol",
+      "dmc": "DMC",
+      "name": "Name",
+      "stitches": "Stitches",
+      "skeins": "Skeins",
+      "drills": "Drills",
+      "color": "Color",
+      "mix": "Mix (approximate)",
+      "area": "Area"
+    },
+    "parts": "{n} {paint}",
+    "skeinNote": "Skeins estimated for 2 strands on 14-count Aida (about 1,800 stitches per skein). Drill / stitch counts are exact for this chart.",
+    "drillNote": "Drill counts include 10% spare. DMC codes are the standard used by most diamond-painting drill sellers.",
+    "shoppingPaints": "Paints you need",
+    "mixNote": "Recipes are approximate: mix small amounts and compare with the color swatch.",
+    "chart": "Chart",
+    "section": "Section {name}",
+    "range": "Columns {c0}–{c1} · Rows {r0}–{r1}",
+    "overlapNote": "Shaded squares repeat the next page (overlap)",
+    "joinPage": "p. {n}",
+    "pbnSheet": "Painting sheet",
+    "pbnHint": "Paint each area with the color of its number.",
+    "pbnJoin": "Trim and glue the shaded strip under the next sheet.",
+    "glue": "overlap / glue",
+    "pageOf": "Page {n} of {total}",
+    "watermark": "PREVIEW · photopattern.org",
+    "giftTitle": "A handmade gift",
+    "giftFor": "For",
+    "giftFrom": "From",
+    "giftFooter": "Made with love · photopattern.org",
+    "finishedOn": "Finished size on {ct}-count Aida",
+    "otherCounts": "Other fabrics: {list}",
+    "fabricBuy": "Fabric to buy (with margins)",
+    "canvasBuy": "Canvas (with margins)",
+    "bags": "Drill bags (200 each)",
+    "totalSkeins": "Skeins in total"
+  },
+  "lang": {
+    "en": "English",
+    "es": "Español",
+    "fr": "Français"
+  },
+  "gift": {
+    "title": "Make it a gift",
+    "desc": "Adds a dedication page at the start of the PDF.",
+    "to": "For",
+    "from": "From",
+    "message": "Message",
+    "toPh": "e.g. Grandma Rosa",
+    "fromPh": "Your name",
+    "messagePh": "A few words for the person who will receive it…"
+  },
+  "resume": {
+    "title": "Continue your last pattern?",
+    "desc": "We saved it only on this device.",
+    "continue": "Continue",
+    "discard": "Start new"
+  },
+  "examples": {
+    "title": "Real examples",
+    "subtitle": "Made in seconds from designs in our catalog – no retouching. Tap one to try it.",
+    "generating": "Creating examples…"
+  },
+  "why": {
+    "title": "Why PhotoPattern",
+    "subtitle": "Everything you need to go from photo to finished piece.",
+    "items": [
+      {
+        "title": "Three crafts, one place",
+        "text": "Cross-stitch, paint by numbers and diamond painting, with real DMC thread and drill codes."
+      },
+      {
+        "title": "See it before you pay",
+        "text": "A free, realistic preview of the finished piece on fabric, canvas or drills."
+      },
+      {
+        "title": "Easy to stitch",
+        "text": "We clean up isolated stitches and tiny areas. You choose: more detail or easier."
+      },
+      {
+        "title": "Exact paint recipes",
+        "text": "Paint by numbers comes with a mixing guide using just 7 basic acrylic colors."
+      },
+      {
+        "title": "Edit your colors",
+        "text": "Swap any thread for a similar DMC shade or merge two colors in one tap."
+      },
+      {
+        "title": "Print-friendly charts",
+        "text": "Numbers every 10 squares, overlap and join marks, black & white and large-print options."
+      },
+      {
+        "title": "Perfect for gifts",
+        "text": "Round and oval shapes, soft backdrops and a dedication page in the PDF."
+      },
+      {
+        "title": "Private by design",
+        "text": "Your photo never leaves your device. No account needed."
+      }
+    ]
+  },
+  "catalog": {
+    "title": "Ready-made designs",
+    "subtitle": "Original illustrations and museum masterpieces, ready for vivid patterns – no photo needed. Filter by theme and difficulty.",
+    "weekly": "New designs every week",
+    "banner": "✨ New designs every week · This week: {n} new",
+    "bannerCta": "See them",
+    "choose": "Choose a ready-made design",
+    "use": "Use this design",
+    "like": "Like",
+    "liked": "Liked",
+    "newBadge": "New",
+    "popularBadge": "Popular",
+    "empty": "No designs here yet – new ones arrive every week.",
+    "close": "Close catalog",
+    "loading": "Loading design…",
+    "publicDomain": "Public domain · {museum}",
+    "artBadge": "Masterpiece",
+    "levels": {
+      "all": "All levels",
+      "easy": "Easy",
+      "medium": "Intermediate",
+      "hard": "Advanced"
+    },
+    "levelHint": "Difficulty",
+    "suggested": "We pre-selected settings for the “{level}” level. You can change them.",
+    "original": "Original PhotoPattern design"
+  },
+  "designs": {
+    "monet-sandvika": "Snowy Village in Norway",
+    "hiroshige-snow-bridge": "Snow at the Red Bridge",
+    "kanbara-evening-snow": "Evening Snow in the Village",
+    "bellows-love-of-winter": "Ice Skating Day",
+    "cranes-snow-pine": "Cranes on a Snowy Pine",
+    "sparrows-camellia-snow": "Sparrows and Camellias in Snow",
+    "nativity-bartolommeo": "The Nativity with Angels",
+    "nativity-master": "Nativity Scene",
+    "calavera-madero": "Dapper Calavera",
+    "cezanne-skulls": "Three Skulls",
+    "virgen-guadalupe": "Our Lady of Guadalupe",
+    "memling-virgin": "Virgin and Child",
+    "correggio-madonna": "Madonna with Saint John",
+    "botticelli-madonna": "Botticelli Madonna",
+    "great-wave": "The Great Wave",
+    "red-fuji": "Red Mount Fuji",
+    "yoro-waterfall": "Yoro Waterfall",
+    "hakone-lake": "Mountain Lake in Hakone",
+    "sharaku-actor": "Kabuki Actor Portrait",
+    "kabuki-actor": "Kabuki Hero",
+    "samurai-servant": "Samurai in the Rain",
+    "utamaro-courtesan": "Lady in Kimono",
+    "red-carp": "Red Koi Carp",
+    "carp-waterfall": "Koi Climbing the Waterfall",
+    "hiroshige-cat": "Cat at the Window",
+    "steinlen-cat-cushion": "Cat on a Pink Cushion",
+    "steinlen-cat-balustrade": "Tabby Cat Resting",
+    "macaw-pine": "Macaw on a Pine",
+    "white-eye-blossom": "Bird on a Flowering Branch",
+    "owl-moon": "Owl and Crescent Moon",
+    "owl-pine": "Owl on a Pine Branch",
+    "red-parrot": "Red Parrot",
+    "peacock-peonies": "Peacock and Peonies",
+    "florida-jay": "Blue Jays",
+    "prancing-horse": "White Horse",
+    "tiger-resting": "Resting Tiger",
+    "lion": "Lion on the Rocks",
+    "brueghel-bouquet": "Grand Flower Bouquet",
+    "fantin-roses": "Roses in a Bowl",
+    "heade-magnolias": "Magnolias on Blue Velvet",
+    "redon-vase": "Colorful Flower Vase",
+    "renoir-chrysanthemums": "Chrysanthemums",
+    "hokusai-iris": "Irises",
+    "hokusai-chrysanthemum": "Chrysanthemums and Bee",
+    "tit-cherry-blossom": "Bird and Cherry Blossoms",
+    "redoute-fritillaria": "Crown Imperial Lily",
+    "redoute-gloriosa": "Flame Lily",
+    "bosschaert-flowers": "Tulips and Roses Bouquet",
+    "verelst-rose": "Rose and Tulip Vase",
+    "monet-water-lilies": "Water Lilies",
+    "monet-lily-pond": "Japanese Bridge",
+    "monet-poppy-field": "Poppy Field",
+    "monet-argenteuil": "Garden House",
+    "monet-antibes": "House in Bloom",
+    "monet-pourville": "Low Tide by the Sea",
+    "renoir-seascape": "Stormy Sea",
+    "capri": "Cliffs of Capri",
+    "fox-forest": "Fox in the Enchanted Forest",
+    "mountain-cabin-river": "Mountain Cabin by the River",
+    "swans-heart-sunset": "Swans in Love at Sunset",
+    "christmas-angel": "Christmas Angel with a Star",
+    "christmas-wreath-door": "Christmas Wreath on the Door",
+    "reindeer-wreath": "Reindeer in the Snowy Forest",
+    "snowy-christmas-village": "Snowy Christmas Village",
+    "fireplace-christmas-cat": "Christmas by the Fireplace",
+    "christmas-tree-train": "Christmas Tree and Toy Train"
+  },
+  "themes": {
+    "popular": "Popular",
+    "new": "New",
+    "muertos": "Day of the Dead",
+    "landscapes": "Landscapes",
+    "animals": "Animals & pets",
+    "flowers": "Flowers",
+    "winter": "Christmas & winter",
+    "faith": "Faith",
+    "japan": "Japan & anime style",
+    "love": "Love & Valentine’s"
+  }
+}

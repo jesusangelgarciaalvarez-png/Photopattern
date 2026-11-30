@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "updated": "2026-11-30T12:00:00.000Z",
+  "categories": {
+    "christmas": { "en": "Christmas", "es": "Navidad", "fr": "Noël" },
+    "animals": { "en": "Animals & pets", "es": "Animales y mascotas", "fr": "Animaux" },
+    "landscapes": { "en": "Landscapes", "es": "Paisajes", "fr": "Paysages" },
+    "valentines": { "en": "Love & Valentine’s", "es": "Amor y San Valentín", "fr": "Amour et Saint-Valentin" }
+  },
+  "designs": [
+    {
+      "id": "christmas-cozy-cabin-at-night",
+      "category": "christmas",
+      "src": "christmas/cozy-cabin-at-night.webp",
+      "thumb": "christmas/cozy-cabin-at-night-thumb.webp",
+      "width": 1600, "height": 1600,
+      "title": { "en": "Cozy Cabin at Night", "es": "Cabaña acogedora de noche", "fr": "Chalet douillet la nuit" },
+      "level": "medium", "added": "2026-12-01", "source": "original"
+    },
+    {
+      "id": "animals-gray-wolf-portrait",
+      "category": "animals",
+      "src": "animals/gray-wolf-portrait.webp",
+      "thumb": "animals/gray-wolf-portrait-thumb.webp",
+      "width": 1600, "height": 1600,
+      "title": { "en": "Gray Wolf Portrait", "es": "Retrato de lobo gris", "fr": "Portrait de loup gris" },
+      "level": "hard", "levelLocked": true, "added": "2026-12-01", "source": "original"
+    },
+    {
+      "id": "landscapes-mountain-lake-sunrise",
+      "category": "landscapes",
+      "src": "landscapes/mountain-lake-sunrise.webp",
+      "thumb": "landscapes/mountain-lake-sunrise-thumb.webp",
+      "width": 1600, "height": 1067,
+      "title": { "en": "Mountain Lake at Sunrise", "es": "Lago de montaña al amanecer", "fr": "Lac de montagne au lever du soleil" },
+      "level": "medium", "added": "2026-12-01", "source": "original"
+    },
+    {
+      "id": "valentines-roses-and-hearts",
+      "category": "valentines",
+      "src": "valentines/roses-and-hearts.webp",
+      "thumb": "valentines/roses-and-hearts-thumb.webp",
+      "width": 1600, "height": 1600,
+      "title": { "en": "Roses and Hearts", "es": "Rosas y corazones", "fr": "Roses et cœurs" },
+      "level": "easy", "added": "2026-12-01", "source": "original"
+    }
+  ]
+}

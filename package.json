@@ -1,0 +1,30 @@
+{
+  "name": "photopattern",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/copy-bg-model.mjs",
+    "preview": "vite preview --port 4173",
+    "test:e2e": "node scripts/e2e.mjs",
+    "test:features": "node scripts/e2e-features.cjs e2e-output",
+    "check:i18n": "node scripts/check-i18n.mjs"
+  },
+  "dependencies": {
+    "@imgly/background-removal": "1.4.5",
+    "jspdf": "^4.2.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-easy-crop": "^6.2.5"
+  },
+  "devDependencies": {
+    "@imgly/background-removal-data": "1.4.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0",
+    "wrangler": "^4.169.1"
+  },
+  "license": "AGPL-3.0-only"
+}

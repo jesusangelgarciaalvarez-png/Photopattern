@@ -1,0 +1,12 @@
+[
+  {
+    "category": "animals",
+    "title": { "en": "Gray Wolf in Autumn", "es": "Lobo gris en otoño", "fr": "Loup gris en automne" },
+    "prompt": "Close-up portrait of a gray wolf looking at the viewer, golden autumn forest softly blurred behind, warm late-afternoon light, detailed fur"
+  },
+  {
+    "category": "christmas",
+    "title": { "en": "Cardinal on a Snowy Branch", "es": "Cardenal en rama nevada", "fr": "Cardinal sur une branche enneigée" },
+    "prompt": "A bright red cardinal perched on a snowy pine branch with red berries, soft falling snow, gentle blue winter background"
+  }
+]

@@ -1,0 +1,320 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useI18n } from '../i18n/index.jsx';
+import StepUpload from './steps/StepUpload.jsx';
+import StepBackground from './steps/StepBackground.jsx';
+import StepSettings from './steps/StepSettings.jsx';
+import StepPreview from './steps/StepPreview.jsx';
+import { Button } from './ui.jsx';
+import { composite } from '../lib/backdrops.js';
+import { buildGridPattern } from '../lib/quantize.js';
+import { buildPbn } from '../lib/pbn.js';
+import { gridDims, PBN_SCALE } from '../lib/render.js';
+import { baseSize } from '../lib/layout.js';
+import { buildMaterials } from '../lib/materials.js';
+import { applyEdits } from '../lib/edits.js';
+import { vivid } from '../lib/enhance.js';
+import { designToBlob, LEVEL_SETTINGS } from '../lib/designs.js';
+import { track } from '../lib/catalogStats.js';
+import { PICK_EVENT } from './DesignCatalog.jsx';
+import {
+  saveProject, loadProject, clearProject, canvasToBlob, blobToCanvas, loadImage, makeCropCanvas, photoFromBlob,
+} from '../lib/storage.js';
+
+const STEPS = ['upload', 'background', 'settings', 'preview'];
+
+const defaultBg = { mode: 'keep', cutout: null, backdrop: 'cream', scale: 1, offX: 0, offY: 0 };
+const defaultSettings = (lang) => ({
+  type: 'cross',
+  size: 'large',
+  customSize: 200,
+  colors: 50,
+  ease: 'photo',
+  fabric: 14,
+  drill: 'square',
+  largePrint: false,
+  vivid: true,
+  paper: lang === 'en' ? 'letter' : 'a4',
+  style: 'color',
+});
+const defaultGift = { to: '', from: '', message: '' };
+
+/** Compute the base pattern for the current composite + settings (debounced). */
+function usePattern(source, settings, enabled) {
+  const [state, setState] = useState({ pattern: null, busy: false, key: '' });
+  const job = useRef(0);
+  const shape = source?.__shape || 'rect';
+  const base = baseSize(settings);
+  const key = source ? `${source.__id}|${shape}|${settings.type}|${base}|${settings.colors}|${settings.ease}|${settings.vivid ? 'v' : ''}` : '';
+  useEffect(() => {
+    if (!enabled || !source || key === state.key) return;
+    const id = ++job.current;
+    setState((s) => ({ ...s, busy: true }));
+    const timer = setTimeout(() => {
+      if (id !== job.current) return;
+      const [gw, gh] = gridDims(base, source.width, source.height);
+      const src = settings.vivid ? vivid(source) : source;
+      const pattern = settings.type === 'pbn'
+        ? buildPbn(src, gw * PBN_SCALE, gh * PBN_SCALE, settings.colors, shape, settings.ease)
+        : buildGridPattern(src, gw, gh, settings.colors, shape, settings.ease);
+      if (id === job.current) setState({ pattern, busy: false, key });
+    }, 80);
+    return () => clearTimeout(timer);
+  }, [source, key, shape, base, enabled, settings.type, settings.colors, settings.ease, settings.vivid, state.key]);
+  return state.key === key ? state : { ...state, busy: !!source && enabled };
+}
+
+let compositeSeq = 0;
+
+export default function Tool() {
+  const { t, lang } = useI18n();
+  const [step, setStep] = useState(0);
+  const [photo, setPhoto] = useState(null); // { id, url, img, blob }
+  const [crop, setCrop] = useState(null); // { canvas, aspect, shapeId, shape, area, zoom, position }
+  const [bg, setBg] = useState(defaultBg);
+  const [settings, setSettings] = useState(() => defaultSettings(lang));
+  const [edits, setEdits] = useState([]);
+  const [gift, setGift] = useState(defaultGift);
+  const [saved, setSaved] = useState(null); // a previous project found on this device
+  const [restoring, setRestoring] = useState(false);
+  const top = useRef(null);
+
+  // Paper default follows language until the user picks one.
+  const paperTouched = useRef(false);
+  useEffect(() => {
+    if (!paperTouched.current) setSettings((s) => ({ ...s, paper: lang === 'en' ? 'letter' : 'a4' }));
+  }, [lang]);
+
+  // Look for an autosaved project once.
+  useEffect(() => {
+    loadProject().then((p) => { if (p?.photoBlob && p?.crop?.area) setSaved(p); });
+  }, []);
+
+  const source = useMemo(() => {
+    if (!crop?.canvas) return null;
+    const c = bg.mode === 'remove' && bg.cutout
+      ? composite(bg.cutout, bg.backdrop, bg)
+      : crop.canvas;
+    c.__shape = crop.shape || 'rect';
+    c.__id = `${crop.canvas.__id}-${bg.mode}-${bg.mode === 'remove' && bg.cutout ? `${bg.backdrop}-${bg.scale}-${bg.offX}-${bg.offY}` : ''}-${++compositeSeq}`;
+    return c;
+  }, [crop, bg]);
+
+  const pat = usePattern(source, settings, step >= 2);
+
+  // Edits belong to one generated pattern; a new pattern starts clean.
+  const editKey = useRef('');
+  useEffect(() => {
+    if (pat.key && editKey.current && pat.key !== editKey.current) setEdits([]);
+    if (pat.key) editKey.current = pat.key;
+  }, [pat.key]);
+
+  const finalPat = useMemo(() => {
+    if (!pat.pattern) return { ...pat, materials: null };
+    const pattern = applyEdits(pat.pattern, settings.type, edits);
+    return { ...pat, pattern, materials: buildMaterials(pattern, settings.type, settings) };
+  }, [pat, edits, settings]);
+
+  // Autosave (debounced) – only on this device.
+  const cutoutBlob = useRef({ canvas: null, blob: null });
+  useEffect(() => {
+    if (!photo?.blob || !crop?.area || restoring) return;
+    const timer = setTimeout(async () => {
+      let cb = null;
+      if (bg.cutout) {
+        if (cutoutBlob.current.canvas !== bg.cutout) {
+          cutoutBlob.current = { canvas: bg.cutout, blob: await canvasToBlob(bg.cutout) };
+        }
+        cb = cutoutBlob.current.blob;
+      }
+      const { canvas, ...cropData } = crop;
+      void canvas;
+      const { cutout, ...bgData } = bg;
+      void cutout;
+      saveProject({ photoBlob: photo.blob, photoId: photo.id, designId: photo.designId || null, crop: cropData, bg: bgData, cutoutBlob: cb, settings, edits, gift, step });
+    }, 700);
+    return () => clearTimeout(timer);
+  }, [photo, crop, bg, settings, edits, gift, step, restoring]);
+
+  const restore = async () => {
+    const p = saved;
+    if (!p) return;
+    setRestoring(true);
+    try {
+      const url = URL.createObjectURL(p.photoBlob);
+      const img = await loadImage(url);
+      const ph = { id: p.photoId, url, img, blob: p.photoBlob, designId: p.designId || undefined };
+      const canvas = makeCropCanvas(img, p.crop.area, p.photoId);
+      let cutout = null;
+      if (p.cutoutBlob) {
+        cutout = await blobToCanvas(p.cutoutBlob);
+        cutout.__id = canvas.__id + ':cut';
+      }
+      setPhoto(ph);
+      setCrop({ ...p.crop, canvas });
+      setBg({ ...defaultBg, ...p.bg, cutout, mode: p.bg?.mode === 'remove' && !cutout ? 'keep' : p.bg?.mode || 'keep' });
+      setSettings((s) => ({ ...s, ...p.settings }));
+      setGift({ ...defaultGift, ...(p.gift || {}) });
+      editKey.current = '';
+      setEdits(p.edits || []);
+      setSaved(null);
+      setStep(Math.min(3, p.step || 1));
+    } catch {
+      setSaved(null);
+    } finally {
+      setRestoring(false);
+    }
+  };
+
+  // A ready-made design was chosen (landing catalog or step 1 catalog).
+  const [designBusy, setDesignBusy] = useState(false);
+  const [suggested, setSuggested] = useState(null);
+  useEffect(() => {
+    const on = async (e) => {
+      const d = e.detail;
+      setDesignBusy(true);
+      top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try {
+        const p = await photoFromBlob(await designToBlob(d), { designId: d.id });
+        track(d.id, 'select');
+        setPhoto(p);
+        setCrop(null);
+        setBg(defaultBg);
+        setEdits([]);
+        setSaved(null);
+        // Pre-select settings that match the design's difficulty.
+        setSettings((s) => ({ ...s, ...(LEVEL_SETTINGS[d.level] || {}) }));
+        setSuggested(d.level || null);
+        setStep(0);
+      } catch (err) {
+        console.error('design load failed', err);
+      } finally {
+        setDesignBusy(false);
+      }
+    };
+    window.addEventListener(PICK_EVENT, on);
+    return () => window.removeEventListener(PICK_EVENT, on);
+  }, []);
+
+  const go = (n) => {
+    setStep(n);
+    requestAnimationFrame(() => {
+      const el = top.current;
+      if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
+
+  const reset = () => {
+    setPhoto(null);
+    setCrop(null);
+    setBg(defaultBg);
+    setEdits([]);
+    setGift(defaultGift);
+    clearProject();
+    go(0);
+  };
+
+  const updateSettings = (patch) => {
+    if ('paper' in patch) paperTouched.current = true;
+    setSettings((s) => {
+      const next = { ...s, ...patch };
+      // Paint by numbers stays practical: at most 35 paints, no photo blending.
+      if (next.type === 'pbn') {
+        if (next.colors > 35) next.colors = 35;
+        if (next.ease === 'photo') next.ease = 'detail';
+      }
+      return next;
+    });
+  };
+
+  return (
+    <div ref={top} className="scroll-mt-28 overflow-hidden rounded-3xl border border-line bg-card shadow-[0_10px_40px_-20px_rgba(60,40,20,0.35)]">
+      {/* Stepper */}
+      <ol className="grid grid-cols-4 border-b border-line bg-paper/60 text-xs sm:text-sm">
+        {STEPS.map((s, i) => {
+          const reachable = i < step || (i >= 1 && crop);
+          const active = i === step;
+          return (
+            <li key={s} className="min-w-0">
+              <button
+                type="button"
+                disabled={!reachable || active}
+                onClick={() => go(i)}
+                aria-current={active ? 'step' : undefined}
+                className={`flex w-full flex-col items-center gap-1 px-1 py-2.5 sm:flex-row sm:py-3 sm:justify-center sm:gap-2 ${active ? 'text-ink' : reachable ? 'text-muted hover:text-ink' : 'text-muted/50'}`}
+              >
+                <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold ${active ? 'bg-brand text-white' : i < step ? 'bg-sage text-white' : 'bg-line text-muted'}`}>
+                  {i < step ? '✓' : i + 1}
+                </span>
+                <span className="hidden truncate font-medium sm:inline">{t(`steps.${s}`)}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+
+      <div className="p-4 sm:p-6">
+        <p className="-mt-1 mb-3 text-xs font-semibold uppercase tracking-wide text-muted sm:sr-only" aria-live="polite">
+          {t('steps.stepOf', { n: step + 1 })} · {t(`steps.${STEPS[step]}`)}
+        </p>
+        {saved && step === 0 && !photo && (
+          <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-sage/40 bg-sage-soft/60 p-4 sm:flex-row sm:items-center sm:justify-between" data-testid="resume">
+            <div>
+              <p className="font-semibold">{t('resume.title')}</p>
+              <p className="text-sm text-muted">{t('resume.desc')}</p>
+            </div>
+            <div className="flex gap-2">
+              <Button variant="ghost" onClick={() => { clearProject(); setSaved(null); }}>{t('resume.discard')}</Button>
+              <Button variant="dark" onClick={restore} disabled={restoring} data-testid="resume-continue">{t('resume.continue')}</Button>
+            </div>
+          </div>
+        )}
+        {designBusy && (
+          <p className="mb-3 flex items-center gap-2 rounded-xl bg-paper px-3 py-2 text-sm text-muted" aria-live="polite">⏳ {t('catalog.loading')}</p>
+        )}
+        {step === 0 && (
+          <StepUpload
+            key={photo?.id || 'empty'}
+            photo={photo}
+            setPhoto={(p) => { setPhoto(p); setCrop(null); setBg(defaultBg); setEdits([]); setSuggested(null); }}
+            crop={crop}
+            onDone={(c) => {
+              setCrop(c);
+              // New crop invalidates a previous cutout.
+              setBg((b) => ({ ...b, cutout: null, mode: b.mode === 'remove' ? 'remove' : 'keep' }));
+              go(1);
+            }}
+          />
+        )}
+        {step === 1 && crop && (
+          <StepBackground photo={photo} crop={crop} bg={bg} setBg={setBg} preview={source} onBack={() => go(0)} onNext={() => go(2)} />
+        )}
+        {step === 2 && crop && (
+          <StepSettings
+            suggested={suggested}
+            settings={settings}
+            update={updateSettings}
+            pat={finalPat}
+            onBack={() => go(1)}
+            onNext={() => go(3)}
+          />
+        )}
+        {step === 3 && crop && (
+          <StepPreview
+            photoId={photo?.id}
+            designId={photo?.designId}
+            source={source}
+            settings={settings}
+            update={updateSettings}
+            pat={finalPat}
+            edits={edits}
+            setEdits={setEdits}
+            gift={gift}
+            setGift={setGift}
+            onBack={() => go(2)}
+            onReset={reset}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
