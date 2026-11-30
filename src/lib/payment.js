@@ -5,14 +5,10 @@
 //  - Unlocking a photo's pattern consumes 1 credit; that photo stays unlocked
 //    (the user can change type/size/colors for the same photo freely).
 //  - Demo mode (VITE_DEMO_MODE=true or ?demo=1) simulates a successful checkout.
-//
-// To go live (see README "Activating payments"):
-//  1. Add a Cloudflare Pages Function `functions/api/checkout.js` that creates a
-//     Stripe Checkout Session (price IDs for single/bundle) and returns its URL.
-//  2. Add `functions/api/verify.js` that, given `session_id`, confirms the
-//     session is paid (Stripe API, secret key in Pages env vars) and returns
-//     the number of credits. Only then call `grantCredits()`.
-//  3. Set CHECKOUT_ENABLED below via VITE_CHECKOUT_ENABLED=true.
+//  - Real checkout (VITE_CHECKOUT_ENABLED=true + STRIPE_SECRET_KEY in the
+//    Pages env): startCheckout() -> functions/api/checkout.js -> Stripe;
+//    back on the site completeCheckout() -> functions/api/verify.js -> credits.
+//    Prices live in functions/api/*.js (PLANS) and below; keep them equal.
 import { useEffect, useState } from 'react';
 
 export const PLANS = {
@@ -66,23 +62,77 @@ export function unlockPhoto(photoId) {
   return true;
 }
 
+const PENDING = 'pp_checkout_v1';
+const REDEEMED = 'pp_redeemed_v1';
+
+function randomNonce() {
+  const a = new Uint8Array(16);
+  crypto.getRandomValues(a);
+  return [...a].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 /**
  * Start checkout for a plan.
+ * @param {{lang?: string, photoId?: string, designId?: string}} ctx
  * @returns {Promise<'demo'|'redirect'|'unavailable'>}
  */
-export async function startCheckout(planId) {
+export async function startCheckout(planId, ctx = {}) {
   if (isDemoMode()) return 'demo';
   if (!CHECKOUT_ENABLED) return 'unavailable';
-  // Real flow (to implement server-side, see header comment):
+  const nonce = randomNonce();
+  try {
+    localStorage.setItem(PENDING, JSON.stringify({ nonce, plan: planId, photoId: ctx.photoId || null, designId: ctx.designId || null, at: Date.now() }));
+  } catch { /* private mode: verification will still work in this tab */ }
   const res = await fetch('/api/checkout', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ plan: planId }),
+    body: JSON.stringify({ plan: planId, nonce, lang: ctx.lang }),
   });
+  if (res.status === 503) return 'unavailable';
   if (!res.ok) throw new Error('checkout_failed');
   const { url } = await res.json();
   window.location.href = url;
   return 'redirect';
+}
+
+function cleanUrl() {
+  const u = new URL(window.location.href);
+  u.searchParams.delete('session_id');
+  u.searchParams.delete('checkout');
+  window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+}
+
+/**
+ * Call once on page load. Handles the return from Stripe Checkout.
+ * @returns {Promise<null|{status:'paid'|'cancel'|'error', photoId?:string, designId?:string}>}
+ */
+export async function completeCheckout() {
+  let params;
+  try { params = new URLSearchParams(window.location.search); } catch { return null; }
+  const sessionId = params.get('session_id');
+  const cancelled = params.get('checkout') === 'cancel';
+  if (!sessionId && !cancelled) return null;
+  let pending = null;
+  try { pending = JSON.parse(localStorage.getItem(PENDING)); } catch { /* ignore */ }
+  cleanUrl();
+  if (cancelled) return { status: 'cancel', photoId: pending?.photoId, designId: pending?.designId };
+  let redeemed = [];
+  try { redeemed = JSON.parse(localStorage.getItem(REDEEMED)) || []; } catch { /* ignore */ }
+  if (redeemed.includes(sessionId)) return { status: 'paid', photoId: pending?.photoId, designId: pending?.designId };
+  if (!pending?.nonce) return { status: 'error' };
+  try {
+    const res = await fetch(`/api/verify?session_id=${encodeURIComponent(sessionId)}&nonce=${pending.nonce}`);
+    if (!res.ok) return { status: 'error' };
+    const { credits } = await res.json();
+    if (!credits) return { status: 'error' };
+    try { localStorage.setItem(REDEEMED, JSON.stringify([...redeemed, sessionId].slice(-50))); } catch { /* ignore */ }
+    grantCredits(credits);
+    if (pending.photoId) unlockPhoto(pending.photoId);
+    try { localStorage.removeItem(PENDING); } catch { /* ignore */ }
+    return { status: 'paid', photoId: pending.photoId, designId: pending.designId };
+  } catch {
+    return { status: 'error' };
+  }
 }
 
 /** React hook: { credits, isPaid(photoId) } kept in sync across components. */

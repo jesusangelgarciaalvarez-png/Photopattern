@@ -54,13 +54,16 @@ clearly, without jargon.
    download the PDF and check its pages. Send screenshots to the owner.
 4. Work on a branch and open a Pull Request; never commit straight to `main`.
 
-## Payments (not live yet)
+## Payments (Stripe, code ready – off until keys are set)
 
-`src/lib/payment.js` is the only integration point (`isPaid`, credits,
-`startCheckout`). Demo mode: `VITE_DEMO_MODE=true` at build time or `?demo=1`
-in the URL simulates a successful checkout. Real Stripe is **not** connected;
-see README "Activating payments" for what's missing (a Cloudflare Pages
-Function to create Checkout Sessions + verify them, Stripe keys as env vars).
+`src/lib/payment.js` (`startCheckout`, `completeCheckout`, credits, `isPaid`) +
+`functions/api/checkout.js` / `verify.js` (Stripe REST, no SDK; helper inlined
+in each file because every file under `functions/` becomes a route). Turned on
+by `STRIPE_SECRET_KEY` (Pages secret) + `VITE_CHECKOUT_ENABLED=true` (build
+var). Verify checks the device nonce and redeems each PaymentIntent once
+(metadata `pp_redeemed_at`, 30-min same-device retry window). Prices must match
+in both function files and `PLANS`. Demo: `VITE_DEMO_MODE=true` or `?demo=1`
+(ignored once checkout is enabled). Never commit keys.
 
 ## Commands
 

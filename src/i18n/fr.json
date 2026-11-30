@@ -245,7 +245,11 @@
     "demoConfirm": "Simuler un paiement réussi",
     "cancel": "Annuler",
     "secure": "Paiement unique · Paiement sécurisé · Sans abonnement",
-    "error": "Un problème est survenu lors de la création du PDF. Veuillez réessayer."
+    "error": "Un problème est survenu lors de la création du PDF. Veuillez réessayer.",
+    "verifying": "Confirmation de votre paiement…",
+    "paidOk": "Paiement reçu, merci ! Votre modèle est débloqué. Téléchargez votre PDF ci-dessous.",
+    "cancelled": "Paiement annulé. Vous n'avez pas été débité.",
+    "verifyFailed": "Nous n'avons pas pu confirmer votre paiement. Si vous avez été débité, écrivez à contact@photopattern.org avec l'e-mail de votre achat et nous réglerons cela rapidement."
   },
   "how": {
     "title": "Comment ça marche",

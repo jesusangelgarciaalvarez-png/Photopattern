@@ -84,20 +84,27 @@ Las funciones están en `functions/api/` (Cloudflare Pages Functions). Para prob
 `cp wrangler.example.toml wrangler.toml`, `npm run build`, aplicar el esquema con `--local` y
 `npx wrangler pages dev dist`.
 
-## Activar los cobros (falta)
+## Activar los cobros (Stripe) — programado, falta la llave
 
-Hoy solo existe el punto de integración (`src/lib/payment.js`): estado
-"pagado", créditos (1 o 3), botón de desbloqueo y modo demo. Para cobrar de verdad:
+Ya está todo el código: `functions/api/checkout.js` crea el pago en Stripe
+Checkout (4,99 USD o 11,99 USD, acepta cupones de descuento) y
+`functions/api/verify.js` confirma con Stripe que se pagó antes de desbloquear.
+Cada pago solo se puede canjear una vez. Los precios están en esos dos archivos
+y en `src/lib/payment.js` (deben coincidir). Para encenderlo:
 
-1. Crear la cuenta de **Stripe** y dos productos: *Single Pattern* 4,99 USD y
-   *3-Pattern Bundle* 11,99 USD (pago único).
-2. Añadir dos **Cloudflare Pages Functions**:
-   - `functions/api/checkout.js`: crea una sesión de Stripe Checkout y devuelve su URL.
-   - `functions/api/verify.js`: al volver de Stripe (`?session_id=…`) confirma que
-     se pagó y devuelve los créditos; solo entonces se llama a `grantCredits()`.
-3. Guardar `STRIPE_SECRET_KEY` (y el webhook secret) como variables **secretas**
-   en Cloudflare Pages, y poner `VITE_CHECKOUT_ENABLED=true`.
-4. Revisar con un abogado las páginas legales (hoy son borradores).
+1. Crear la cuenta de **Stripe** y activarla (datos del negocio y cuenta bancaria).
+2. En Stripe → *Developers → API keys*, copiar la **Secret key** (`sk_live_…`).
+   Nunca pegarla en el chat ni en GitHub.
+3. En Cloudflare → *Workers & Pages → photopattern → Settings → Variables and
+   Secrets* (Production):
+   - `STRIPE_SECRET_KEY` = la llave, tipo **Secret** (encriptada).
+   - `VITE_CHECKOUT_ENABLED` = `true` (tipo texto).
+4. *Deployments → Retry deployment* (o hacer merge de cualquier cambio) para que
+   se publique con los cobros encendidos. Desde ese momento `?demo=1` deja de
+   funcionar.
+5. Probar primero con la llave de prueba (`sk_test_…`) y la tarjeta
+   `4242 4242 4242 4242`; luego cambiar a la llave real.
+6. Revisar con un abogado las páginas legales (hoy son borradores).
 
 Nota: los créditos se guardan en el navegador. Si más adelante quieres que el
 cliente recupere compras en otro dispositivo, hará falta guardar las compras

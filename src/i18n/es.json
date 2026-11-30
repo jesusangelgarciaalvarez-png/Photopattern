@@ -245,7 +245,11 @@
     "demoConfirm": "Simular pago exitoso",
     "cancel": "Cancelar",
     "secure": "Pago único · Pago seguro · Sin suscripción",
-    "error": "Algo salió mal al crear el PDF. Inténtalo de nuevo."
+    "error": "Algo salió mal al crear el PDF. Inténtalo de nuevo.",
+    "verifying": "Confirmando tu pago…",
+    "paidOk": "¡Pago recibido, gracias! Tu patrón está desbloqueado. Descarga tu PDF abajo.",
+    "cancelled": "Pago cancelado. No se te cobró nada.",
+    "verifyFailed": "No pudimos confirmar tu pago. Si se te cobró, escríbenos a contact@photopattern.org con el correo de tu compra y lo resolvemos de inmediato."
   },
   "how": {
     "title": "Cómo funciona",

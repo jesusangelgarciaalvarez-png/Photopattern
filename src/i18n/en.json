@@ -245,7 +245,11 @@
     "demoConfirm": "Simulate successful payment",
     "cancel": "Cancel",
     "secure": "One-time payment · Secure checkout · No subscription",
-    "error": "Something went wrong while creating the PDF. Please try again."
+    "error": "Something went wrong while creating the PDF. Please try again.",
+    "verifying": "Confirming your payment…",
+    "paidOk": "Payment received – thank you! Your pattern is unlocked. Download your PDF below.",
+    "cancelled": "Payment cancelled. You were not charged.",
+    "verifyFailed": "We couldn't confirm your payment. If you were charged, write to contact@photopattern.org with your purchase email and we'll fix it right away."
   },
   "how": {
     "title": "How it works",
