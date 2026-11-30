@@ -4,7 +4,8 @@
 // Quick check of the new features in a real browser.
 const { chromium, devices } = require('playwright');
 const { spawn } = require('child_process');
-const OUT = process.argv[2];
+const OUT = require('path').resolve(process.argv[2] || 'e2e-output/features');
+require('fs').mkdirSync(OUT, { recursive: true });
 (async () => {
   const srv = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', '4176', '--strictPort'], { cwd: process.cwd(), stdio: 'ignore' });
   await new Promise(r => setTimeout(r, 3000));

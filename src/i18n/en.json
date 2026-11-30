@@ -547,6 +547,10 @@
         "text": "Cross-stitch, paint by numbers and diamond painting, with real DMC thread and drill codes."
       },
       {
+        "title": "Your own message",
+        "text": "Add names, a date or a wish – it's stitched or painted right into the pattern, in a real DMC color."
+      },
+      {
         "title": "See it before you pay",
         "text": "A free, realistic preview of the finished piece on fabric, canvas or drills."
       },
@@ -682,5 +686,29 @@
     "faith": "Faith",
     "japan": "Japan & anime style",
     "love": "Love & Valentine’s"
+  },
+  "message": {
+    "title": "Add a personal message",
+    "short": "names, a date, a wish",
+    "hint": "It becomes part of the pattern: stitched or painted like the rest, with a real DMC color.",
+    "placeholder": "e.g. Merry Christmas, The Garcias 2026",
+    "idea1": "Merry Christmas",
+    "idea2": "Love you, Mom",
+    "idea3": "Home Sweet Home",
+    "clear": "Remove message",
+    "posTitle": "Where",
+    "pos": {
+      "bottom": "Below",
+      "top": "Above",
+      "over": "On the picture"
+    },
+    "styleTitle": "Lettering",
+    "style": {
+      "serif": "Classic",
+      "sans": "Bold",
+      "script": "Handwritten"
+    },
+    "colorTitle": "Color",
+    "tooLong": "Your message is long for this size: the letters would be too small to stitch or paint neatly. Shorten it (about {n} letters fit) or choose a bigger size."
   }
 }

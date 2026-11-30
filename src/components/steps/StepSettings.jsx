@@ -6,6 +6,7 @@ import { renderRealistic } from '../../lib/realistic.js';
 import { estimatePages, baseSize, CUSTOM_MIN, CUSTOM_MAX } from '../../lib/layout.js';
 import { finishedSize, FABRICS, patternDifficulty } from '../../lib/materials.js';
 import { LevelDots } from '../DesignCatalog.jsx';
+import MessageEditor from '../MessageEditor.jsx';
 
 /** Static preview: chart colors or the realistic "how it will look" render. */
 export function PatternThumb({ pattern, type, mode = 'real', drill, className = '' }) {
@@ -134,6 +135,8 @@ export default function StepSettings({ settings, update, pat, onBack, onNext, su
               options={(type === 'pbn' ? ['detail', 'balanced', 'easy'] : ['photo', 'detail', 'balanced', 'easy']).map((v) => ({ value: v, label: t(`settings.ease.${v}`) }))}
             />
           </section>
+
+          <MessageEditor settings={settings} update={update} t={t} pattern={pat.pattern} />
 
           <div className="flex flex-wrap gap-x-8 gap-y-5">
             {type === 'cross' && (

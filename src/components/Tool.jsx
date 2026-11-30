@@ -12,6 +12,7 @@ import { gridDims, PBN_SCALE } from '../lib/render.js';
 import { baseSize } from '../lib/layout.js';
 import { buildMaterials } from '../lib/materials.js';
 import { applyEdits } from '../lib/edits.js';
+import { addMessage, defaultMessage } from '../lib/text.js';
 import { vivid } from '../lib/enhance.js';
 import { designToBlob, LEVEL_SETTINGS } from '../lib/designs.js';
 import { track } from '../lib/catalogStats.js';
@@ -36,6 +37,7 @@ const defaultSettings = (lang) => ({
   vivid: true,
   paper: lang === 'en' ? 'letter' : 'a4',
   style: 'color',
+  message: { ...defaultMessage },
 });
 const defaultGift = { to: '', from: '', message: '' };
 
@@ -130,7 +132,7 @@ export default function Tool() {
 
   const finalPat = useMemo(() => {
     if (!pat.pattern) return { ...pat, materials: null };
-    const pattern = applyEdits(pat.pattern, settings.type, edits);
+    const pattern = addMessage(applyEdits(pat.pattern, settings.type, edits), settings.type, settings.message);
     return { ...pat, pattern, materials: buildMaterials(pattern, settings.type, settings) };
   }, [pat, edits, settings]);
 
