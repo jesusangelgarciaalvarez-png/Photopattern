@@ -379,6 +379,10 @@
           "p": "Usamos Cloudflare Web Analytics para contar las visitas (páginas vistas, país y tipo de navegador). No usa cookies, no te sigue en otros sitios y nunca ve tus fotos. Solo el dueño del sitio puede ver estos totales."
         },
         {
+          "h": "Enlaces a tiendas",
+          "p": "La lista de materiales enlaza a búsquedas en Amazon de tu país. Solo abrimos la búsqueda (por ejemplo «DMC 310»); nunca compartimos tu foto ni tus datos personales. Ya en Amazon, se aplica su propia política de privacidad. Algunos enlaces pueden ser de afiliado: podemos recibir una pequeña comisión sin costo extra para ti."
+        },
+        {
           "h": "Alojamiento",
           "p": "Nuestra web está alojada en Cloudflare, que puede tratar datos técnicos como direcciones IP para servir y proteger el sitio."
         },
@@ -469,7 +473,7 @@
     "tips": {
       "cross": "Usa 2 hebras en Aida de 14. Empieza por el centro (marcado con flechas en cada página de la cuadrícula) y avanza hacia fuera. Cada línea gruesa = 10 cuadros.",
       "diamond": "Despega poco a poco una pequeña parte de la película. Busca el símbolo en la leyenda, toma el diamante DMC correspondiente y presiónalo sobre el cuadro.",
-      "pbn": "Empieza por las zonas más grandes y los colores más oscuros. Deja secar cada color antes de pintar el siguiente. Los números indican el color de cada zona."
+      "pbn": "Empieza por las zonas más grandes y los colores más oscuros. Deja secar cada color antes de pintar el siguiente. Los números indican el color de cada zona. Pinta sobre cartulina gruesa (200–250 g) o calca el dibujo a un lienzo con papel de calcar de grafito: el papel normal se arruga."
     },
     "legendTitle": "Leyenda de colores",
     "paletteTitle": "Paleta y guía de mezcla",
@@ -710,5 +714,30 @@
     },
     "colorTitle": "Color",
     "tooLong": "Tu mensaje es largo para este tamaño: las letras quedarían muy chicas para bordarse o pintarse bien. Acórtalo (caben unas {n} letras) o elige un tamaño mayor."
+  },
+  "kit": {
+    "title": "Todo lo que necesitas",
+    "surfaceTitle": "¿En qué lo pinto?",
+    "surface1Title": "Lo más fácil:",
+    "surface1": "imprime las hojas en cartulina gruesa (200–250 g). El papel normal de impresora se arruga con la pintura.",
+    "surface2Title": "Como un kit de tienda:",
+    "surface2": "calca el dibujo sobre un lienzo o una tabla con papel de calcar de grafito y luego pinta.",
+    "surface3Title": "Imprenta:",
+    "surface3": "en muchas imprentas o copisterías pueden imprimir el PDF directo en lienzo.",
+    "noteCross": "Enlaces a {store}: cada hilo DMC («Comprar»), la tela Aida, agujas y bastidor.",
+    "noteDiamond": "Enlaces a {store}: los diamantes por código DMC, el lienzo adhesivo en blanco y las herramientas.",
+    "notePbn": "Enlaces a {store}: las pinturas base (toca un color de arriba), papel o lienzo y pinceles.",
+    "affiliate": "Como afiliados de Amazon podemos recibir una pequeña comisión, sin costo extra para ti.",
+    "items": {
+      "fabric": "Tela Aida",
+      "needles": "Agujas",
+      "hoop": "Bastidor",
+      "blankCanvas": "Lienzo adhesivo en blanco",
+      "drillTools": "Lápiz, bandeja y cera",
+      "cardstock": "Cartulina gruesa",
+      "canvas": "Lienzo",
+      "transfer": "Papel de calcar",
+      "brushes": "Pinceles finos"
+    }
   }
 }
