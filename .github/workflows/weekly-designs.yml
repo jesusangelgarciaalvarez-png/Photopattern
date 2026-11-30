@@ -1,0 +1,63 @@
+# Every Monday: Gemini proposes seasonal designs, generates and rates the
+# images, and the approved ones are uploaded to Cloudflare R2 with the updated
+# multilingual catalog.json. The website shows them automatically.
+# Needs repository secrets (Settings → Secrets and variables → Actions):
+#   GEMINI_API_KEY, R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET
+# Optional repository variables: WEEKLY_COUNT (default 5), MIN_QA_SCORE (default 8),
+#   GEMINI_IMAGE_MODEL / GEMINI_TEXT_MODEL (auto-detected if empty), R2_PREFIX.
+name: Weekly designs
+
+on:
+  schedule:
+    - cron: '17 14 * * 1' # Mondays 14:17 UTC (8:17 Mexico City)
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'How many designs to create'
+        default: '5'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-designs
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: tools/catalog-sync
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/catalog-sync/package-lock.json
+      - run: npm ci
+      - name: Generate, rate and upload designs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_PREFIX: ${{ vars.R2_PREFIX || 'catalog' }}
+          WEEKLY_COUNT: ${{ inputs.count || vars.WEEKLY_COUNT || '5' }}
+          MIN_QA_SCORE: ${{ vars.MIN_QA_SCORE || '8' }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
+          GEMINI_TEXT_MODEL: ${{ vars.GEMINI_TEXT_MODEL }}
+        run: node generate-gemini.mjs
+      - name: Keep a copy of this week's images (30 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: designs-${{ github.run_number }}
+          path: |
+            tools/catalog-sync/raw
+            tools/catalog-sync/build/catalog/catalog.json
+          if-no-files-found: ignore
+          retention-days: 30

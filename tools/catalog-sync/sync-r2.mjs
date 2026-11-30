@@ -16,16 +16,18 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import 'dotenv/config';
 import sharp from 'sharp';
-import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
+import { S3Client, PutObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
+import { fileURLToPath } from 'node:url';
 
 const ROOT = process.cwd();
-const RAW = path.join(ROOT, 'raw');
+export const RAW = path.join(ROOT, 'raw');
 const OUT = path.join(ROOT, 'build', 'catalog');
-const CATALOG = path.join(OUT, 'catalog.json');
+export const CATALOG = path.join(OUT, 'catalog.json');
 const STATE = path.join(ROOT, 'build', '.sync-state.json');
 const ARGS = new Set(process.argv.slice(2));
-const DRY = ARGS.has('--dry-run');
-const FORCE = ARGS.has('--force');
+let DRY = ARGS.has('--dry-run');
+let FORCE = ARGS.has('--force');
+const PULL = ARGS.has('--pull');
 
 const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.tif', '.tiff']);
 // Big enough for a 250-stitch pattern; quality high to keep edges crisp.
@@ -51,7 +53,7 @@ const DEFAULT_LABELS = {
   baby: { en: 'Baby & birth', es: 'Bebés y nacimientos', fr: 'Bébé et naissance' },
 };
 
-const log = {
+export const log = {
   info: (m) => console.log(`  ${m}`),
   ok: (m) => console.log(`  ✔ ${m}`),
   warn: (m) => console.warn(`  ⚠ ${m}`),
@@ -162,10 +164,43 @@ async function upload(client, localFile, key, contentType, cacheControl) {
   }
 }
 
-async function main() {
+const prefixKey = (p) => {
+  const prefix = (process.env.R2_PREFIX ?? 'catalog').replace(/^\/+|\/+$/g, '');
+  return prefix ? `${prefix}/${p}` : p;
+};
+
+/**
+ * Download the current catalog.json from R2 (used on a fresh machine or in
+ * GitHub Actions, where build/ starts empty) so existing designs, titles and
+ * edits are kept.
+ */
+export async function pullCatalog() {
+  if (existsSync(CATALOG)) return;
+  try {
+    const res = await r2Client().send(new GetObjectCommand({ Bucket: process.env.R2_BUCKET, Key: prefixKey('catalog.json') }));
+    const text = await res.Body.transformToString('utf-8');
+    const parsed = JSON.parse(text); // refuse to continue with a broken catalog
+    if (!Array.isArray(parsed.designs)) throw new Error('catalog.json in R2 has no "designs" list');
+    await fs.mkdir(OUT, { recursive: true });
+    await fs.writeFile(CATALOG, text, 'utf8');
+    log.ok(`Downloaded the current catalog.json from R2 (${parsed.designs.length} designs)`);
+  } catch (e) {
+    if (e.name === 'NoSuchKey' || e.$metadata?.httpStatusCode === 404) log.info('No catalog.json in R2 yet – starting a new one.');
+    else throw new Error(`Could not download catalog.json from R2: ${e.name || ''} ${e.message}`);
+  }
+}
+
+/**
+ * Process + upload. Options: { dryRun, force, pull, markNew(entry) }.
+ * markNew lets callers add fields (title, source…) to brand-new entries.
+ */
+export async function sync(opts = {}) {
+  if (opts.dryRun !== undefined) DRY = opts.dryRun;
+  if (opts.force !== undefined) FORCE = opts.force;
   console.log(`PhotoPattern catalog sync${DRY ? ' (dry run – nothing is uploaded)' : ''}`);
   console.log(`Folder: ${ROOT}`);
   await fs.mkdir(OUT, { recursive: true });
+  if ((opts.pull ?? PULL) && !DRY) await pullCatalog();
 
   const state = await readJson(STATE, { files: {}, uploaded: {} });
   const catalog = await readJson(CATALOG, { version: 1, updated: null, categories: {}, designs: [] });
@@ -220,7 +255,20 @@ async function main() {
         source: prev?.source || 'original',
         hash,
       };
-      for (const k of ['levelLocked', 'credit', 'hidden', 'tags']) if (prev && k in prev) entry[k] = prev[k];
+      for (const k of ['levelLocked', 'credit', 'hidden', 'tags', 'prompt', 'qa']) if (prev && k in prev) entry[k] = prev[k];
+      if (!prev) {
+        // Optional sidecar "<image name>.json" (written by generate-gemini.mjs):
+        // { "title": {en,es,fr}, "source": "gemini", "prompt": "..." }
+        const side = r.file.replace(/\.[^.]+$/, '.json');
+        if (existsSync(side)) {
+          const meta = await readJson(side, {});
+          if (meta.title?.en) entry.title = { en: meta.title.en, es: meta.title.es || meta.title.en, fr: meta.title.fr || meta.title.en };
+          if (meta.source) entry.source = meta.source;
+          if (meta.prompt) entry.prompt = meta.prompt;
+          if (meta.qa) entry.qa = meta.qa;
+        }
+        if (opts.markNew) Object.assign(entry, opts.markNew(entry, r) || {});
+      }
       byId.set(id, entry);
       state.files[rel] = { hash, id };
       processed++;
@@ -233,7 +281,8 @@ async function main() {
 
   // Entries whose raw file disappeared are kept (so nothing breaks) but reported.
   for (const d of byId.values()) {
-    if (!usedIds.has(d.id)) log.warn(`${d.id} is in catalog.json but its image is no longer in raw/ (kept; add "hidden": true to hide it).`);
+    const knownHere = Object.values(state.files).some((f) => f.id === d.id);
+    if (!usedIds.has(d.id) && knownHere) log.warn(`${d.id} is in catalog.json but its image is no longer in raw/ (kept; add "hidden": true to hide it).`);
   }
 
   // ---- 2. catalog.json (categories keep your edited labels)
@@ -258,10 +307,11 @@ async function main() {
   let uploaded = 0;
   if (!DRY) {
     const client = r2Client();
-    const prefix = (process.env.R2_PREFIX ?? 'catalog').replace(/^\/+|\/+$/g, '');
-    const key = (p) => (prefix ? `${prefix}/${p}` : p);
+    const key = prefixKey;
     for (const d of catalog.designs) {
       if (state.uploaded[d.id] === d.hash && !FORCE) continue;
+      // Designs already in R2 whose image isn't on this machine (e.g. pulled catalog).
+      if (!existsSync(path.join(OUT, d.src))) continue;
       await upload(client, path.join(OUT, d.src), key(d.src), 'image/webp', 'public, max-age=604800');
       await upload(client, path.join(OUT, d.thumb), key(d.thumb), 'image/webp', 'public, max-age=604800');
       state.uploaded[d.id] = d.hash;
@@ -279,9 +329,13 @@ async function main() {
 
   console.log(`\nDone: ${processed} processed, ${skipped} unchanged, ${failed} failed, ${uploaded} uploaded.`);
   if (failed) process.exitCode = 1;
+  return { processed, skipped, failed, uploaded, catalog };
 }
 
-main().catch((e) => {
-  log.err(e.message);
-  process.exitCode = 1;
-});
+// Run directly: node sync-r2.mjs [--dry-run] [--force] [--pull]
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  sync().catch((e) => {
+    log.err(e.message);
+    process.exitCode = 1;
+  });
+}

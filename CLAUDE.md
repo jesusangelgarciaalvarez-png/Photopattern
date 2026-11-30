@@ -97,8 +97,10 @@ exists.
   purchases), `storage.js` (IndexedDB autosave – device only),
   `backgroundRemoval.js`, `payment.js`, `paint.js` (mixing guide), `shop.js`
   (affiliate links, off).
-- `tools/catalog-sync/` – owner's Windows tool: images → WebP → R2 + multilingual
-  `catalog.json`; the site merges it when `VITE_CATALOG_URL` is set
+- `tools/catalog-sync/` – `generate-gemini.mjs` (weekly, via
+  `.github/workflows/weekly-designs.yml`: seasonal ideas → Gemini images → QA
+  score ≥8 → R2) and `sync-r2.mjs` (images → WebP → R2 + multilingual
+  `catalog.json`); the site merges it when `VITE_CATALOG_URL` is set
   (`loadRemoteCatalog` / `useDesigns` in `src/lib/designs.js`). R2 needs CORS
   (site uses COEP require-corp).
 - `functions/api/` – Cloudflare Pages Functions for catalog stats (D1 binding
