@@ -12,6 +12,13 @@ export function pickDesign(design) {
   window.dispatchEvent(new CustomEvent(PICK_EVENT, { detail: design }));
 }
 
+// Visible "photopattern.org" mark on gallery thumbnails (the full image is only
+// used internally to build the pattern; the gallery shows a small, marked copy).
+const WM = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="220" height="140"><text x="110" y="76" text-anchor="middle" transform="rotate(-28 110 70)" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="white" fill-opacity="0.42" stroke="black" stroke-opacity="0.12" stroke-width="0.6">photopattern.org</text></svg>')}")`;
+function Watermark() {
+  return <span aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ backgroundImage: WM, backgroundSize: '220px 140px' }} data-testid="watermark" />;
+}
+
 export const newCount = (list = DESIGNS) => list.filter((d) => isNew(d)).length;
 
 const LEVEL_COLOR = { easy: '#2F9E44', medium: '#F59F00', hard: '#E03131' };
@@ -113,7 +120,8 @@ export default function DesignCatalog({ onPick, busyId, compact = false }) {
                   aria-label={`${t('catalog.use')}: ${title}`}
                 >
                   <div className="relative aspect-square overflow-hidden bg-paper">
-                     <img src={designThumb(d)} alt="" loading="lazy" crossOrigin={d.kind === 'remote' ? 'anonymous' : undefined} className="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                     <img src={designThumb(d)} alt="" loading="lazy" draggable={false} onContextMenu={(e) => e.preventDefault()} crossOrigin={d.kind === 'remote' ? 'anonymous' : undefined} className="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                    <Watermark />
                     <div className="absolute top-2 left-2 flex flex-wrap gap-1">
                       {isNew(d) && <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-bold text-white">{t('catalog.newBadge')}</span>}
                       {topIds.has(d.id) && <span className="rounded-full bg-ink px-2 py-0.5 text-[11px] font-bold text-white">🔥 {t('catalog.popularBadge')}</span>}
