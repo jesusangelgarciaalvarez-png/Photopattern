@@ -1,6 +1,6 @@
 import { useI18n } from '../i18n/index.jsx';
 
-const ICONS = ['🧵', '👀', '✨', '🎨', '✏️', '🖨️', '🎁', '🔒'];
+const ICONS = ['🧵', '💬', '👀', '✨', '🎨', '✏️', '🖨️', '🎁', '🔒'];
 
 export default function WhySection() {
   const { t } = useI18n();

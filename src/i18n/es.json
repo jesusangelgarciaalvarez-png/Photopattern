@@ -547,6 +547,10 @@
         "text": "Punto de cruz, pintura por números y diamond painting, con códigos reales de hilo y diamante DMC."
       },
       {
+        "title": "Tu propio mensaje",
+        "text": "Agrega nombres, una fecha o un deseo: se borda o se pinta dentro del patrón, con un color DMC real."
+      },
+      {
         "title": "Míralo antes de pagar",
         "text": "Una vista previa gratis y realista de la pieza terminada sobre tela, lienzo o diamantes."
       },
@@ -682,5 +686,28 @@
     "faith": "Fe",
     "japan": "Japón y estilo anime",
     "love": "Amor y San Valentín"
+  },
+  "message": {
+    "title": "Añade un mensaje personal",
+    "short": "nombres, una fecha, un deseo",
+    "hint": "Se vuelve parte del patrón: se borda o se pinta como el resto, con un color DMC real.",
+    "placeholder": "Ej.: Feliz Navidad, Familia García 2026",
+    "idea1": "Feliz Navidad",
+    "idea2": "Te quiero, mamá",
+    "idea3": "Hogar, dulce hogar",
+    "clear": "Quitar mensaje",
+    "posTitle": "Dónde",
+    "pos": {
+      "bottom": "Abajo",
+      "top": "Arriba",
+      "over": "Sobre la imagen"
+    },
+    "styleTitle": "Letra",
+    "style": {
+      "serif": "Clásica",
+      "sans": "Gruesa",
+      "script": "Manuscrita"
+    },
+    "colorTitle": "Color"
   }
 }

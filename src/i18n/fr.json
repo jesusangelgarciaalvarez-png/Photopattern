@@ -547,6 +547,10 @@
         "text": "Point de croix, peinture par numéros et broderie diamant, avec de vrais codes DMC de fils et de strass."
       },
       {
+        "title": "Votre propre message",
+        "text": "Ajoutez des prénoms, une date ou un vœu : il est brodé ou peint dans le modèle, avec une vraie couleur DMC."
+      },
+      {
         "title": "Voyez avant de payer",
         "text": "Un aperçu réaliste et gratuit de l’ouvrage terminé sur toile, sur fils ou en strass."
       },
@@ -682,5 +686,28 @@
     "faith": "Foi",
     "japan": "Japon et style manga",
     "love": "Amour et Saint-Valentin"
+  },
+  "message": {
+    "title": "Ajoutez un message personnel",
+    "short": "des prénoms, une date, un vœu",
+    "hint": "Il fait partie du modèle : brodé ou peint comme le reste, avec une vraie couleur DMC.",
+    "placeholder": "Ex. : Joyeux Noël, la famille Martin 2026",
+    "idea1": "Joyeux Noël",
+    "idea2": "Je t’aime, maman",
+    "idea3": "Douce maison",
+    "clear": "Supprimer le message",
+    "posTitle": "Où",
+    "pos": {
+      "bottom": "En dessous",
+      "top": "Au-dessus",
+      "over": "Sur l’image"
+    },
+    "styleTitle": "Écriture",
+    "style": {
+      "serif": "Classique",
+      "sans": "Épaisse",
+      "script": "Manuscrite"
+    },
+    "colorTitle": "Couleur"
   }
 }
