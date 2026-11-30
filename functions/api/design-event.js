@@ -9,7 +9,7 @@ export async function onRequestPost({ request, env }) {
   try { body = await request.json(); } catch { return new Response('bad json', { status: 400 }); }
   const id = String(body?.id || '');
   const event = String(body?.event || '');
-  if (!/^[a-z0-9-]{2,40}$/.test(id) || !EVENTS.has(event)) return new Response('bad request', { status: 400 });
+  if (!/^[a-z0-9-]{2,90}$/.test(id) || !EVENTS.has(event)) return new Response('bad request', { status: 400 });
   const day = new Date().toISOString().slice(0, 10);
   const delta = event === 'unlike' ? -1 : 1;
   const name = event === 'unlike' ? 'like' : event;

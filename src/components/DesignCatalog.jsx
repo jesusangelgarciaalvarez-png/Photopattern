@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n/index.jsx';
-import { DESIGNS, seasonalThemes, designThumb, LEVELS } from '../lib/designs.js';
+import { DESIGNS, seasonalThemes, designThumb, LEVELS, useDesigns, designTitle, themeLabel } from '../lib/designs.js';
 import { useStats, useLikes, isNew, score, catalogList } from '../lib/catalogStats.js';
 import { Spinner } from './ui.jsx';
 
@@ -12,7 +12,7 @@ export function pickDesign(design) {
   window.dispatchEvent(new CustomEvent(PICK_EVENT, { detail: design }));
 }
 
-export const newCount = () => DESIGNS.filter((d) => isNew(d)).length;
+export const newCount = (list = DESIGNS) => list.filter((d) => isNew(d)).length;
 
 const LEVEL_COLOR = { easy: '#2F9E44', medium: '#F59F00', hard: '#E03131' };
 /** Difficulty shown as 1–3 filled dots. */
@@ -28,15 +28,19 @@ export function LevelDots({ level, light = false }) {
 }
 
 export default function DesignCatalog({ onPick, busyId, compact = false }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const stats = useStats();
   const [likes, toggleLike] = useLikes();
+  const { designs: ALL, labels } = useDesigns();
   const tabs = useMemo(() => {
     const list = [];
-    if (DESIGNS.some((d) => isNew(d))) list.push('new');
+    if (ALL.some((d) => isNew(d))) list.push('new');
     if (stats && Object.keys(stats).length) list.push('popular');
-    return [...list, ...seasonalThemes()];
-  }, [stats]);
+    const seasonal = seasonalThemes();
+    // New categories that only exist in the remote catalog go after the seasonal ones.
+    const extra = [...new Set(ALL.map((d) => d.theme))].filter((th) => !seasonal.includes(th));
+    return [...list, ...seasonal, ...extra];
+  }, [stats, ALL]);
   // Start on the theme of the season (what people stitch next).
   const [tab, setTab] = useState(() => seasonalThemes()[0]);
   const [level, setLevel] = useState('all');
@@ -48,15 +52,15 @@ export default function DesignCatalog({ onPick, busyId, compact = false }) {
   }, []);
 
   const items = useMemo(() => {
-    const list = tab === 'new' ? DESIGNS.filter((d) => isNew(d)) : catalogList(DESIGNS, tab, stats);
+    const list = tab === 'new' ? ALL.filter((d) => isNew(d)) : catalogList(ALL, tab, stats);
     return level === 'all' ? list : list.filter((d) => d.level === level);
-  }, [tab, stats, level]);
+  }, [tab, stats, level, ALL]);
 
   const topIds = useMemo(() => {
     if (!stats) return new Set();
-    return new Set([...DESIGNS].sort((a, b) => score(stats[b.id]) - score(stats[a.id])).slice(0, 5)
+    return new Set([...ALL].sort((a, b) => score(stats[b.id]) - score(stats[a.id])).slice(0, 5)
       .filter((d) => score(stats[d.id]) > 0).map((d) => d.id));
-  }, [stats]);
+  }, [stats, ALL]);
 
   return (
     <div>
@@ -71,7 +75,7 @@ export default function DesignCatalog({ onPick, busyId, compact = false }) {
             data-testid={`theme-${id}`}
             className={`min-h-10 shrink-0 rounded-full px-4 text-sm font-semibold transition ${tab === id ? 'bg-ink text-white' : 'border border-line bg-white text-muted hover:text-ink'}`}
           >
-            {id === 'new' ? `✨ ${t('themes.new')}` : t(`themes.${id}`)}
+            {id === 'new' ? `✨ ${t('themes.new')}` : themeLabel(id, t, lang, labels)}
           </button>
         ))}
       </div>
@@ -97,7 +101,7 @@ export default function DesignCatalog({ onPick, busyId, compact = false }) {
         <ul className={`mt-2 grid gap-3 ${compact ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4'}`}>
           {items.map((d) => {
             const liked = likes.has(d.id);
-            const title = t(`designs.${d.id}`);
+            const title = designTitle(d, t, lang);
             return (
               <li key={d.id} className="group relative overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition hover:shadow-md">
                 <button
@@ -109,7 +113,7 @@ export default function DesignCatalog({ onPick, busyId, compact = false }) {
                   aria-label={`${t('catalog.use')}: ${title}`}
                 >
                   <div className="relative aspect-square overflow-hidden bg-paper">
-                    <img src={designThumb(d)} alt="" loading="lazy" className="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                     <img src={designThumb(d)} alt="" loading="lazy" crossOrigin={d.kind === 'remote' ? 'anonymous' : undefined} className="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
                     <div className="absolute top-2 left-2 flex flex-wrap gap-1">
                       {isNew(d) && <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-bold text-white">{t('catalog.newBadge')}</span>}
                       {topIds.has(d.id) && <span className="rounded-full bg-ink px-2 py-0.5 text-[11px] font-bold text-white">🔥 {t('catalog.popularBadge')}</span>}
@@ -123,9 +127,13 @@ export default function DesignCatalog({ onPick, busyId, compact = false }) {
                     <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-semibold text-ink">
                       <LevelDots level={d.level} />{t(`catalog.levels.${d.level}`)}
                     </p>
-                    <p className="truncate text-[11px] text-muted" title={`${d.credit.artist} – ${d.credit.title} (${d.credit.museum})`}>
-                      {d.credit.artist ? d.credit.artist + ' · ' : ''}{t('catalog.publicDomain', { museum: d.credit.museum })}
-                    </p>
+                    {d.kind === 'remote' ? (
+                      <p className="truncate text-[11px] text-muted">{t('catalog.original')}</p>
+                    ) : (
+                      <p className="truncate text-[11px] text-muted" title={`${d.credit.artist} – ${d.credit.title} (${d.credit.museum})`}>
+                        {d.credit.artist ? d.credit.artist + ' · ' : ''}{t('catalog.publicDomain', { museum: d.credit.museum })}
+                      </p>
+                    )}
                   </div>
                 </button>
                 <button

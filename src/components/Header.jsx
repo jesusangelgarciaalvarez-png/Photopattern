@@ -3,6 +3,7 @@ import Logo from './Logo.jsx';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
 import { navigate } from '../App.jsx';
 import { newCount, TAB_EVENT } from './DesignCatalog.jsx';
+import { useDesigns } from '../lib/designs.js';
 
 export function goToSection(e, id, route) {
   e.preventDefault();
@@ -17,7 +18,8 @@ export function goToSection(e, id, route) {
 
 export default function Header({ route }) {
   const { t } = useI18n();
-  const n = newCount();
+  const { designs } = useDesigns();
+  const n = newCount(designs);
   const openNew = (e) => {
     goToSection(e, 'catalog', route);
     setTimeout(() => window.dispatchEvent(new CustomEvent(TAB_EVENT, { detail: n ? 'new' : 'winter' })), 60);

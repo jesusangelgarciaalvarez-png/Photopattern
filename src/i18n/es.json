@@ -339,7 +339,9 @@
     "terms": "Términos del servicio",
     "refund": "Política de reembolsos",
     "rights": "© {year} PhotoPattern. Todos los derechos reservados.",
-    "sampleCredit": "Foto de ejemplo «Chelsea» de Stefan van der Walt (CC0)."
+    "sampleCredit": "Foto de ejemplo «Chelsea» de Stefan van der Walt (CC0).",
+    "license": "Este sitio es software libre con licencia GNU AGPL-3.0.",
+    "source": "Código fuente"
   },
   "legal": {
     "draft": "Borrador — revisar con un abogado antes del lanzamiento.",
@@ -590,7 +592,8 @@
       "hard": "Avanzado"
     },
     "levelHint": "Dificultad",
-    "suggested": "Preseleccionamos ajustes para el nivel «{level}». Puedes cambiarlos."
+    "suggested": "Preseleccionamos ajustes para el nivel «{level}». Puedes cambiarlos.",
+    "original": "Diseño original de PhotoPattern"
   },
   "designs": {
     "monet-sandvika": "Pueblo nevado en Noruega",

@@ -26,6 +26,10 @@ export default function Footer() {
       <div className="mx-auto mt-8 max-w-6xl px-4 text-xs text-muted">
         <p>{t('footer.rights', { year: new Date().getFullYear() })}</p>
         <p className="mt-1">{t('footer.sampleCredit')}</p>
+        <p className="mt-1">
+          {t('footer.license')}{' '}
+          <a className="underline underline-offset-2 hover:text-ink" href="https://github.com/jesusangelgarciaalvarez-png/Photopattern" target="_blank" rel="noopener">{t('footer.source')}</a>
+        </p>
       </div>
     </footer>
   );

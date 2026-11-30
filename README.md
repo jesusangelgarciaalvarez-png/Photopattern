@@ -53,6 +53,20 @@ Japón y estilo anime, Paisajes, Animales y mascotas, y Flores.
   como "Nuevo" y cuentan para el aviso "Nuevos diseños cada semana".
 - Regla: solo dominio público CC0 o arte propio; nunca personajes con licencia (anime comercial, Disney, etc.).
 
+## Catálogo propio en Cloudflare R2
+
+Para tus imágenes propias (por ejemplo, generadas con IA) usa la herramienta de `tools/catalog-sync/`
+(instrucciones en su README): convierte, traduce y sube a R2. La web las muestra primero en el
+catálogo cuando en Cloudflare Pages existe la variable `VITE_CATALOG_URL`
+(por ejemplo `https://catalog.photopattern.org/catalog`). Sin esa variable, el sitio funciona igual
+con las obras de museo.
+
+## Licencia
+
+El sitio es software libre con licencia **GNU AGPL-3.0** (`LICENSE.md`), requisito del quitafondos.
+El repositorio de GitHub debe ser **público** y el pie de página enlaza al código.
+**Nunca subas llaves ni secretos al repositorio.**
+
 ## Estadísticas del catálogo (calificación, populares y retiro automático) — preparado, apagado
 
 Cuenta de forma **anónima** cuántas veces cada diseño se elige, se compra o recibe "me gusta". Solo guarda el
@@ -95,11 +109,6 @@ por correo electrónico (Stripe lo permite).
 o pintura (por ejemplo, con tu código de afiliado). Mientras esté vacío, la
 interfaz no muestra esos botones.
 
-## Licencia del quitafondos ⚠️
-
-`@imgly/background-removal` usa licencia **AGPL-3.0**. Antes de cobrar hay que
-elegir una opción: publicar el código del sitio, comprar la licencia comercial
-de IMG.LY o cambiar ese módulo (está aislado en `src/lib/backgroundRemoval.js`).
 
 ## Datos y créditos
 

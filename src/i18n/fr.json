@@ -339,7 +339,9 @@
     "terms": "Conditions d'utilisation",
     "refund": "Politique de remboursement",
     "rights": "© {year} PhotoPattern. Tous droits réservés.",
-    "sampleCredit": "Photo d'exemple « Chelsea » de Stefan van der Walt (CC0)."
+    "sampleCredit": "Photo d'exemple « Chelsea » de Stefan van der Walt (CC0).",
+    "license": "Ce site est un logiciel libre sous licence GNU AGPL-3.0.",
+    "source": "Code source"
   },
   "legal": {
     "draft": "Brouillon — à faire relire par un avocat avant le lancement.",
@@ -590,7 +592,8 @@
       "hard": "Avancé"
     },
     "levelHint": "Difficulté",
-    "suggested": "Nous avons présélectionné des réglages pour le niveau « {level} ». Vous pouvez les modifier."
+    "suggested": "Nous avons présélectionné des réglages pour le niveau « {level} ». Vous pouvez les modifier.",
+    "original": "Création originale PhotoPattern"
   },
   "designs": {
     "monet-sandvika": "Village enneigé en Norvège",

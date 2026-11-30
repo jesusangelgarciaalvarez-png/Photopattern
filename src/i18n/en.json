@@ -339,7 +339,9 @@
     "terms": "Terms of Service",
     "refund": "Refund Policy",
     "rights": "© {year} PhotoPattern. All rights reserved.",
-    "sampleCredit": "Sample photo “Chelsea” by Stefan van der Walt (CC0)."
+    "sampleCredit": "Sample photo “Chelsea” by Stefan van der Walt (CC0).",
+    "license": "This website is free software under the GNU AGPL-3.0 license.",
+    "source": "Source code"
   },
   "legal": {
     "draft": "Draft — to be reviewed by a lawyer before launch.",
@@ -590,7 +592,8 @@
       "hard": "Advanced"
     },
     "levelHint": "Difficulty",
-    "suggested": "We pre-selected settings for the “{level}” level. You can change them."
+    "suggested": "We pre-selected settings for the “{level}” level. You can change them.",
+    "original": "Original PhotoPattern design"
   },
   "designs": {
     "monet-sandvika": "Snowy Village in Norway",

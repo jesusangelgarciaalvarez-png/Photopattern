@@ -24,10 +24,10 @@ clearly, without jargon.
   into `dist/bg-model/` by `scripts/copy-bg-model.mjs` at build time, so they
   are served from our own domain (no third-party CDN). Keep both packages
   pinned to the same exact version.
-  - ⚠️ `@imgly/background-removal` is **AGPL-3.0**. Before charging money,
-    either publish the frontend source, buy IMG.LY's commercial license, or
-    swap the module in `src/lib/backgroundRemoval.js` (it is isolated there
-    on purpose).
+  - `@imgly/background-removal` is **AGPL-3.0**. Owner's decision (2026-11-30):
+    the whole site is licensed **AGPL-3.0** (`LICENSE.md`) and the GitHub repo
+    is public; the footer links to the source. Keep the repo public and the
+    footer link. Never commit secrets (the repo is public).
 - DMC colors: `src/data/dmc.json` – 490 real DMC stranded-cotton colors
   `[code, name, r, g, b]`, from the public dataset in
   github.com/lindsaylandry/go-cross-stitch (`palette/dmc.csv`, itself based on
@@ -97,6 +97,10 @@ exists.
   purchases), `storage.js` (IndexedDB autosave – device only),
   `backgroundRemoval.js`, `payment.js`, `paint.js` (mixing guide), `shop.js`
   (affiliate links, off).
+- `tools/catalog-sync/` – owner's Windows tool: images → WebP → R2 + multilingual
+  `catalog.json`; the site merges it when `VITE_CATALOG_URL` is set
+  (`loadRemoteCatalog` / `useDesigns` in `src/lib/designs.js`). R2 needs CORS
+  (site uses COEP require-corp).
 - `functions/api/` – Cloudflare Pages Functions for catalog stats (D1 binding
   `DB`); off unless `VITE_STATS_ENABLED=true`.
 
