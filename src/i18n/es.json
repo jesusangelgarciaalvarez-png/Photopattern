@@ -70,10 +70,12 @@
     "retry": "Intentar de nuevo",
     "continueOriginal": "Seguir con el fondo original",
     "groups": {
+      "scenes": "Escenas: ponlo en un lugar especial",
       "solid": "Colores lisos y pasteles suaves",
       "texture": "Texturas artísticas",
       "minimal": "Fondos minimalistas para manualidades",
-      "seasonal": "De temporada y fiestas"
+      "seasonal": "De temporada y fiestas",
+      "moreScenes": "Más escenas ({n})"
     },
     "backdrops": {
       "cream": "Crema cálido",
@@ -91,14 +93,26 @@
       "xmas": "Cuadros navideños",
       "muertos": "Papel picado",
       "hearts": "Corazones",
-      "autumn": "Hojas de otoño"
+      "autumn": "Hojas de otoño",
+      "fireplace": "Junto a la chimenea",
+      "xmasTree": "Junto al árbol",
+      "village": "Pueblito nevado",
+      "door": "Puerta navideña",
+      "mountain": "Cabaña en la montaña",
+      "meadow": "Campo de flores",
+      "sea": "Frente al mar",
+      "custom": "Tu propia foto"
     },
     "adjust": "Ajusta tu sujeto",
     "scale": "Tamaño",
     "posX": "Izquierda ↔ Derecha",
     "posY": "Arriba ↕ Abajo",
     "reset": "Restablecer",
-    "dragHint": "También puedes arrastrar el sujeto sobre la vista previa."
+    "dragHint": "También puedes arrastrar el sujeto sobre la vista previa.",
+    "scenesHint": "Consejo: también puedes usar una foto de tu sala, tu jardín o tu lugar favorito.",
+    "blur": "Desenfoque del fondo",
+    "allScenes": "Ver las {n} escenas",
+    "fewerScenes": "Ver menos"
   },
   "settings": {
     "typeTitle": "Tipo de patrón",
@@ -739,5 +753,34 @@
       "transfer": "Papel de calcar",
       "brushes": "Pinceles finos"
     }
+  },
+  "shopAssist": {
+    "cta": "Comprar mis materiales en Amazon",
+    "title": "Compra tus materiales",
+    "how": "Cada producto se abre en {store}: agrégalo al carrito, regresa aquí y sigue con el siguiente. Al final pagas todo junto en Amazon.",
+    "progress": "{done} de {total} agregados",
+    "next": "Siguiente: {item}",
+    "finished": "¡Listo! Ahora abre tu carrito en {store} y paga.",
+    "open": "Abrir",
+    "again": "Abrir otra vez",
+    "added": "Agregado: {item}",
+    "drillsQty": "{n} diamantes (unas {bags} bolsitas)",
+    "skeinsQty": "{n} madeja(s)",
+    "setTitle": "Más barato con muchos colores: un set DMC completo",
+    "setCross": "Tu patrón usa {colors} colores. Un set de {n} colores DMC suele costar menos que comprarlos uno por uno (revisa que incluya tus códigos).",
+    "setDiamond": "Tu patrón usa {colors} colores. Un set de {n} colores de diamantes DMC suele costar menos que uno por uno (revisa que incluya tus códigos).",
+    "setCta": "Ver sets de {n} colores",
+    "note": "Tu avance se guarda en este dispositivo. Amazon no deja que otras páginas llenen tu carrito, por eso se abre producto por producto."
+  },
+  "install": {
+    "button": "Instalar la app",
+    "short": "Instalar",
+    "title": "Instala PhotoPattern",
+    "desc": "Ábrela desde tu pantalla de inicio, a pantalla completa.",
+    "ios1": "Pulsa el botón Compartir de Safari",
+    "ios2": "Elige \"Agregar a inicio\"",
+    "ios3": "Pulsa \"Agregar\" y ¡listo!",
+    "ok": "Entendido",
+    "later": "Ahora no"
   }
 }

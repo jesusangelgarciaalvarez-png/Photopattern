@@ -5,7 +5,7 @@ import StepBackground from './steps/StepBackground.jsx';
 import StepSettings from './steps/StepSettings.jsx';
 import StepPreview from './steps/StepPreview.jsx';
 import { Button } from './ui.jsx';
-import { composite } from '../lib/backdrops.js';
+import { composite, isScene, sceneLoaded, loadScene, setCustomScene, registerScenes } from '../lib/backdrops.js';
 import { buildGridPattern } from '../lib/quantize.js';
 import { buildPbn } from '../lib/pbn.js';
 import { gridDims, PBN_SCALE } from '../lib/render.js';
@@ -14,7 +14,7 @@ import { buildMaterials } from '../lib/materials.js';
 import { applyEdits } from '../lib/edits.js';
 import { addMessage, defaultMessage } from '../lib/text.js';
 import { vivid } from '../lib/enhance.js';
-import { designToBlob, LEVEL_SETTINGS } from '../lib/designs.js';
+import { designToBlob, LEVEL_SETTINGS, loadRemoteCatalog } from '../lib/designs.js';
 import { track } from '../lib/catalogStats.js';
 import { completeCheckout } from '../lib/payment.js';
 import { PICK_EVENT } from './DesignCatalog.jsx';
@@ -24,7 +24,7 @@ import {
 
 const STEPS = ['upload', 'background', 'settings', 'preview'];
 
-const defaultBg = { mode: 'keep', cutout: null, backdrop: 'cream', scale: 1, offX: 0, offY: 0 };
+const defaultBg = { mode: 'keep', cutout: null, backdrop: 'cream', scale: 1, offX: 0, offY: 0, blur: 0.35, customBlob: null };
 const defaultSettings = (lang) => ({
   type: 'cross',
   size: 'large',
@@ -111,13 +111,25 @@ export default function Tool() {
     document.getElementById('create')?.scrollIntoView({ block: 'start' });
   }, [checkout, saved, photo]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    if (bg.mode !== 'remove' || !isScene(bg.backdrop) || sceneLoaded(bg.backdrop)) return;
+    let alive = true;
+    const p = bg.backdrop === 'custom'
+      ? (bg.customBlob ? setCustomScene(bg.customBlob).then(() => true) : Promise.resolve(false))
+      : /^s-/.test(bg.backdrop)
+        ? loadRemoteCatalog().then((r) => { registerScenes(r.scenes || []); return loadScene(bg.backdrop); })
+        : loadScene(bg.backdrop);
+    p.then((ok) => { if (alive) setBg((b) => (ok ? { ...b } : { ...b, backdrop: 'cream' })); });
+    return () => { alive = false; };
+  }, [bg.mode, bg.backdrop, bg.customBlob]);
+
   const source = useMemo(() => {
     if (!crop?.canvas) return null;
     const c = bg.mode === 'remove' && bg.cutout
       ? composite(bg.cutout, bg.backdrop, bg)
       : crop.canvas;
     c.__shape = crop.shape || 'rect';
-    c.__id = `${crop.canvas.__id}-${bg.mode}-${bg.mode === 'remove' && bg.cutout ? `${bg.backdrop}-${bg.scale}-${bg.offX}-${bg.offY}` : ''}-${++compositeSeq}`;
+    c.__id = `${crop.canvas.__id}-${bg.mode}-${bg.mode === 'remove' && bg.cutout ? `${bg.backdrop}-${bg.scale}-${bg.offX}-${bg.offY}-${bg.blur}` : ''}-${++compositeSeq}`;
     return c;
   }, [crop, bg]);
 

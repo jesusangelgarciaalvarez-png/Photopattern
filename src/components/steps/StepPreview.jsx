@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../../i18n/index.jsx';
 import MessageEditor from '../MessageEditor.jsx';
 import { hasMessage } from '../../lib/text.js';
+import { DOWNLOADED } from '../InstallApp.jsx';
 import { Button, NavBar, Spinner, Segmented } from '../ui.jsx';
 import { drawGridPreview, renderPbnOutline, drawPbnNumbers } from '../../lib/render.js';
 import { drawSymbol, canvasAdapter } from '../../lib/symbols.js';
@@ -14,6 +15,7 @@ import { fabricToBuy, patternDifficulty } from '../../lib/materials.js';
 import { LevelDots } from '../DesignCatalog.jsx';
 import { usePayment, unlockPhoto, startCheckout, grantCredits, isDemoMode, PLANS } from '../../lib/payment.js';
 import { shopLink, kitLinks, pickStore, storeInfo, hasAffiliate, SHOP_ON } from '../../lib/shop.js';
+import ShoppingAssistant from '../ShoppingAssistant.jsx';
 import { track } from '../../lib/catalogStats.js';
 
 function drawWatermark(ctx, w, h, text) {
@@ -149,6 +151,7 @@ function PatternViewer({ pattern, type, paid, t, drill }) {
 
 function Materials({ pattern, type, materials, settings, t, lang, onEdit, editsCount, onUndo }) {
   const [copied, setCopied] = useState(false);
+  const [shopping, setShopping] = useState(false);
   const isPbn = type === 'pbn';
   const kind = type === 'diamond' ? 'drill' : 'dmc';
   const store = useMemo(() => pickStore(lang), [lang]);
@@ -217,7 +220,9 @@ function Materials({ pattern, type, materials, settings, t, lang, onEdit, editsC
       )}
       {SHOP_ON && (
         <div className="mb-4 rounded-2xl border border-line bg-paper p-4" data-testid="shop-kit">
-          <p className="text-sm font-semibold">🛒 {t('kit.title')}</p>
+          <Button className="mb-3 w-full sm:w-auto" onClick={() => setShopping(true)} data-testid="shop-open">🛒 {t('shopAssist.cta')}</Button>
+          {shopping && <ShoppingAssistant type={type} materials={materials} settings={settings} store={store} t={t} lang={lang} onClose={() => setShopping(false)} />}
+          <p className="text-sm font-semibold">{t('kit.title')}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {kitLinks(type, store, { fabric: settings.fabric }).map((k) => (
               <a key={k.id} href={k.href} target="_blank" rel="sponsored noopener" className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-sm font-medium hover:border-brand">
@@ -471,6 +476,7 @@ export default function StepPreview({ photoId, designId, source, settings, updat
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
+      window.dispatchEvent(new Event(DOWNLOADED));
     } catch (e) {
       console.error(e);
       setMsg(t('unlock.error'));

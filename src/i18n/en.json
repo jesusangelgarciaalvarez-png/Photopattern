@@ -70,10 +70,12 @@
     "retry": "Try again",
     "continueOriginal": "Continue with original background",
     "groups": {
+      "scenes": "Scenes: put them somewhere special",
       "solid": "Solid & soft pastels",
       "texture": "Artistic textures",
       "minimal": "Craft-friendly minimal backdrops",
-      "seasonal": "Seasonal & celebrations"
+      "seasonal": "Seasonal & celebrations",
+      "moreScenes": "More scenes ({n})"
     },
     "backdrops": {
       "cream": "Warm Cream",
@@ -91,14 +93,26 @@
       "xmas": "Christmas Plaid",
       "muertos": "Papel Picado",
       "hearts": "Sweet Hearts",
-      "autumn": "Autumn Leaves"
+      "autumn": "Autumn Leaves",
+      "fireplace": "By the fireplace",
+      "xmasTree": "By the Christmas tree",
+      "village": "Snowy village",
+      "door": "Christmas door",
+      "mountain": "Mountain cabin",
+      "meadow": "Flower meadow",
+      "sea": "By the sea",
+      "custom": "Your own photo"
     },
     "adjust": "Adjust your subject",
     "scale": "Size",
     "posX": "Left ↔ Right",
     "posY": "Up ↕ Down",
     "reset": "Reset",
-    "dragHint": "You can also drag the subject on the preview."
+    "dragHint": "You can also drag the subject on the preview.",
+    "scenesHint": "Tip: or use a photo of your own living room, garden or favorite place.",
+    "blur": "Background blur",
+    "allScenes": "See all {n} scenes",
+    "fewerScenes": "Show fewer"
   },
   "settings": {
     "typeTitle": "Pattern type",
@@ -739,5 +753,34 @@
       "transfer": "Transfer paper",
       "brushes": "Fine brushes"
     }
+  },
+  "shopAssist": {
+    "cta": "Buy my materials on Amazon",
+    "title": "Buy your materials",
+    "how": "Each item opens on {store}: add it to your cart, come back here and continue with the next one. Then check out once on Amazon.",
+    "progress": "{done} of {total} added",
+    "next": "Next: {item}",
+    "finished": "All done! Now open your cart on {store} and check out.",
+    "open": "Open",
+    "again": "Open again",
+    "added": "Added: {item}",
+    "drillsQty": "{n} drills (about {bags} bags)",
+    "skeinsQty": "{n} skein(s)",
+    "setTitle": "Cheaper with many colors: a full DMC set",
+    "setCross": "Your pattern uses {colors} colors. A set of {n} DMC colors usually costs less than buying one by one (check that it includes your codes).",
+    "setDiamond": "Your pattern uses {colors} colors. A set of {n} DMC drill colors usually costs less than one by one (check that it includes your codes).",
+    "setCta": "See sets of {n} colors",
+    "note": "Your progress is saved on this device. Amazon doesn’t let other sites fill your cart, so items open one by one."
+  },
+  "install": {
+    "button": "Install the app",
+    "short": "Install",
+    "title": "Install PhotoPattern",
+    "desc": "Open it from your home screen, full screen.",
+    "ios1": "Tap the Share button in Safari",
+    "ios2": "Choose \"Add to Home Screen\"",
+    "ios3": "Tap \"Add\" – done!",
+    "ok": "Got it",
+    "later": "Not now"
   }
 }

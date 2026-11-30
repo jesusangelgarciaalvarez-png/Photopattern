@@ -70,10 +70,12 @@
     "retry": "Réessayer",
     "continueOriginal": "Continuer avec l'arrière-plan d'origine",
     "groups": {
+      "scenes": "Scènes : placez-le dans un lieu spécial",
       "solid": "Unis et pastels doux",
       "texture": "Textures artistiques",
       "minimal": "Fonds minimalistes pour loisirs créatifs",
-      "seasonal": "Saisons et fêtes"
+      "seasonal": "Saisons et fêtes",
+      "moreScenes": "Plus de scènes ({n})"
     },
     "backdrops": {
       "cream": "Crème chaleureux",
@@ -91,14 +93,26 @@
       "xmas": "Tartan de Noël",
       "muertos": "Papel picado",
       "hearts": "Petits cœurs",
-      "autumn": "Feuilles d’automne"
+      "autumn": "Feuilles d’automne",
+      "fireplace": "Près de la cheminée",
+      "xmasTree": "Près du sapin",
+      "village": "Village enneigé",
+      "door": "Porte de Noël",
+      "mountain": "Chalet en montagne",
+      "meadow": "Prairie fleurie",
+      "sea": "Face à la mer",
+      "custom": "Votre propre photo"
     },
     "adjust": "Ajustez votre sujet",
     "scale": "Taille",
     "posX": "Gauche ↔ Droite",
     "posY": "Haut ↕ Bas",
     "reset": "Réinitialiser",
-    "dragHint": "Vous pouvez aussi faire glisser le sujet sur l'aperçu."
+    "dragHint": "Vous pouvez aussi faire glisser le sujet sur l'aperçu.",
+    "scenesHint": "Astuce : utilisez aussi une photo de votre salon, votre jardin ou votre lieu préféré.",
+    "blur": "Flou de l’arrière-plan",
+    "allScenes": "Voir les {n} scènes",
+    "fewerScenes": "Voir moins"
   },
   "settings": {
     "typeTitle": "Type de modèle",
@@ -739,5 +753,34 @@
       "transfer": "Papier carbone",
       "brushes": "Pinceaux fins"
     }
+  },
+  "shopAssist": {
+    "cta": "Acheter mon matériel sur Amazon",
+    "title": "Achetez votre matériel",
+    "how": "Chaque article s’ouvre sur {store} : ajoutez-le au panier, revenez ici et passez au suivant. Puis payez tout en une fois sur Amazon.",
+    "progress": "{done} sur {total} ajoutés",
+    "next": "Suivant : {item}",
+    "finished": "C’est fini ! Ouvrez votre panier sur {store} et payez.",
+    "open": "Ouvrir",
+    "again": "Rouvrir",
+    "added": "Ajouté : {item}",
+    "drillsQty": "{n} diamants (environ {bags} sachets)",
+    "skeinsQty": "{n} écheveau(x)",
+    "setTitle": "Moins cher avec beaucoup de couleurs : un lot DMC complet",
+    "setCross": "Votre modèle utilise {colors} couleurs. Un lot de {n} couleurs DMC coûte souvent moins cher qu’à l’unité (vérifiez qu’il contient vos codes).",
+    "setDiamond": "Votre modèle utilise {colors} couleurs. Un lot de {n} couleurs de diamants DMC coûte souvent moins cher qu’à l’unité (vérifiez qu’il contient vos codes).",
+    "setCta": "Voir les lots de {n} couleurs",
+    "note": "Votre progression est enregistrée sur cet appareil. Amazon ne permet pas aux autres sites de remplir votre panier, les articles s’ouvrent donc un par un."
+  },
+  "install": {
+    "button": "Installer l’application",
+    "short": "Installer",
+    "title": "Installez PhotoPattern",
+    "desc": "Ouvrez-la depuis votre écran d’accueil, en plein écran.",
+    "ios1": "Touchez le bouton Partager de Safari",
+    "ios2": "Choisissez « Sur l’écran d’accueil »",
+    "ios3": "Touchez « Ajouter » – c’est fait !",
+    "ok": "Compris",
+    "later": "Plus tard"
   }
 }

@@ -70,6 +70,16 @@ const STYLE = [
   'no real people, no famous characters, no brands or trademarks',
 ].join('; ');
 
+// Scene backgrounds (plan "kind": "backdrop"): customers place their pet or
+// family photo in front of them, so the scene must be EMPTY.
+const BACKDROP_STYLE = [
+  'Background scene only, completely empty of people and animals',
+  'eye-level view, open floor or ground space in the lower center foreground where a pet or person could be placed',
+  'warm, inviting, richly detailed and realistic or beautifully painted, soft natural lighting, rich colors',
+  'the center of the image is calm and uncluttered; interesting details toward the edges and background',
+  'square composition, no text, no letters, no logos, no watermark, no border or frame, no brands',
+].join('; ');
+
 // ---------------------------------------------------------------------------
 // Gemini REST helpers (model names change often: we auto-detect if needed)
 async function api(pathname, body, method = 'POST') {
@@ -185,6 +195,7 @@ const QUOTA = new Map();
 
 async function planIdeas() {
   const plan = JSON.parse(await fs.readFile(PLAN, 'utf8'));
+  const backdrop = plan.kind === 'backdrop';
   let designs = [];
   if (existsSync(CATALOG)) {
     try { designs = JSON.parse(await fs.readFile(CATALOG, 'utf8')).designs || []; } catch { /* ignore */ }
@@ -204,7 +215,13 @@ async function planIdeas() {
     let want = Math.ceil(make * 1.3);
     while (want > 0) {
       const n = Math.min(20, want);
-      const ideas = await textJson(`You plan the catalog of PhotoPattern, a site that turns pictures into cross-stitch, diamond painting and paint-by-numbers patterns. Buyers are mostly women 35-70 in the US, Mexico, Spain and France.
+      const ideas = await textJson(backdrop ? `You plan background SCENES for PhotoPattern, a site where customers cut out their pet or family photo and place it in front of a scene, then turn it into a cross-stitch, diamond painting or paint-by-numbers pattern (often as a gift). Customers are mostly in the US, Mexico, Spain and France.
+Propose exactly ${n} NEW, varied scene ideas for the category "${category}".
+Inspiration: ${c.brief || category}.
+Every scene must be EMPTY: no people, no animals. Leave open floor or ground space in the lower center for the customer's subject. Vary place, season, colors and time of day.
+Never: brands, logos, text or lettering, famous places' trademarks, licensed characters.
+Do not repeat any of these existing titles: ${titles.slice(-300).join('; ') || 'none yet'}.
+Return JSON: an array of objects {"title": {"en": "...", "es": "...", "fr": "..."} (short, like "By the fireplace", natural in each language), "prompt": "detailed English description of the empty scene for an image generator: place, objects at the edges, colors, lighting"}.` : `You plan the catalog of PhotoPattern, a site that turns pictures into cross-stitch, diamond painting and paint-by-numbers patterns. Buyers are mostly women 35-70 in the US, Mexico, Spain and France.
 Propose exactly ${n} NEW, varied, best-selling picture ideas for the category "${category}".
 Inspiration: ${c.brief || category}.
 Each idea must be clearly different from the others (vary subject, setting, colors and composition). One clear main subject, filling most of the frame.
@@ -215,7 +232,7 @@ Return JSON: an array of objects {"title": {"en": "...", "es": "...", "fr": "...
       for (const i of ideas) {
         if (!i?.title?.en || titles.includes(i.title.en)) continue;
         titles.push(i.title.en);
-        out.push({ ...i, category });
+        out.push({ ...i, category, kind: backdrop ? 'backdrop' : 'design' });
       }
       want -= n;
     }
@@ -245,7 +262,14 @@ Return JSON: an array of objects {"category": one of [${themes.join(', ')}], "ti
   return ideas.slice(0, COUNT);
 }
 
-export async function rate(b64, mime = 'image/png') {
+export async function rate(b64, mime = 'image/png', kind = 'design') {
+  if (kind === 'backdrop') {
+    const r = await textJson(`Rate this picture from 1 to 10 as a BACKGROUND SCENE where a customer's pet or family photo will be placed in front (lower center).
+10 = beautiful, inviting, high quality scene with a calm, open, empty area in the lower center, coherent perspective at eye level.
+Score 1 if there is any person or animal in it. Penalize: clutter in the center, text or watermark, distorted architecture, recognizable brands or characters, muddy or blurry areas.
+Return JSON {"score": number, "reason": "short reason in English"}.`, [b64], mime);
+    return { score: Number(r.score) || 0, reason: String(r.reason || '').slice(0, 200) };
+  }
   const r = await textJson(`Rate this picture from 1 to 10 as a product for a cross-stitch / diamond painting pattern kit buyer.
 10 = stunning, the subject is instantly recognizable even when reduced to 150x150 stitches, clean composition, rich colors.
 Penalize: blurry or muddy areas, cluttered background, tiny subject, text or watermark, deformed anatomy (extra legs, wrong eyes), recognizable brands or characters.
@@ -278,14 +302,14 @@ async function main() {
     let saved = false;
     for (let attempt = 1; attempt <= MAX_TRIES && !saved; attempt++) {
       try {
-        const img = await generateImage(`${idea.prompt}. ${STYLE}`);
-        const qa = await rate(img.b64);
+        const img = await generateImage(`${idea.prompt}. ${idea.kind === 'backdrop' ? BACKDROP_STYLE : STYLE}`);
+        const qa = await rate(img.b64, img.mime, idea.kind);
         if (qa.score < MIN_SCORE) {
           log.warn(`${name}: score ${qa.score}/10 (${qa.reason}) – ${attempt < MAX_TRIES ? 'trying again' : 'discarded'}`);
           continue;
         }
         await fs.writeFile(path.join(dir, `${name}.png`), Buffer.from(img.b64, 'base64'));
-        await fs.writeFile(path.join(dir, `${name}.json`), JSON.stringify({ title: idea.title, source: 'gemini', prompt: idea.prompt, qa }, null, 2));
+        await fs.writeFile(path.join(dir, `${name}.json`), JSON.stringify({ title: idea.title, source: 'gemini', kind: idea.kind || 'design', prompt: idea.prompt, qa }, null, 2));
         log.ok(`${category}/${name}.png – score ${qa.score}/10`);
         saved = true;
         ok++;

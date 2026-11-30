@@ -59,7 +59,9 @@ const CATALOG_URL = (import.meta.env.VITE_CATALOG_URL || '').replace(/\/+$/, '')
 // R2 categories → the site's theme tabs (others become their own tab).
 const CATEGORY_TO_THEME = { christmas: 'winter', winter: 'winter', florals: 'flowers', flowers: 'flowers', 'dia-de-muertos': 'muertos', valentines: 'love' };
 
-let remote = { designs: [], labels: {} };
+let remote = { designs: [], labels: {}, scenes: [] };
+// Background scenes for step 2 (Gemini, plan kind "backdrop", categories scene-*).
+const isSceneEntry = (d) => d.kind === 'backdrop' || /^scene/.test(d.category || '');
 let promise = null;
 
 export function loadRemoteCatalog() {
@@ -70,8 +72,13 @@ export function loadRemoteCatalog() {
       .then((c) => {
         const labels = {};
         for (const [id, l] of Object.entries(c.categories || {})) labels[CATEGORY_TO_THEME[id] || id] = l;
-        const designs = (c.designs || [])
-          .filter((d) => d && d.id && d.src && !d.hidden)
+        const all = (c.designs || []).filter((d) => d && d.id && d.src && !d.hidden);
+        const scenes = all.filter(isSceneEntry).map((d) => {
+          const v = d.hash ? `?v=${String(d.hash).slice(0, 10)}` : '';
+          return { id: `s-${d.id}`, category: d.category, added: d.added || '2000-01-01', title: d.title || {}, src: `${CATALOG_URL}/${d.src}${v}`, thumb: `${CATALOG_URL}/${d.thumb || d.src}${v}` };
+        });
+        for (const id of Object.keys(labels)) if (/^scene/.test(id)) delete labels[id];
+        const designs = all.filter((d) => !isSceneEntry(d))
           .map((d) => {
             const v = d.hash ? `?v=${String(d.hash).slice(0, 10)}` : '';
             return {
@@ -86,7 +93,7 @@ export function loadRemoteCatalog() {
               credit: d.credit || null,
             };
           });
-        remote = { designs, labels };
+        remote = { designs, labels, scenes };
         return remote;
       })
       .catch((e) => {
@@ -128,4 +135,15 @@ export function themeLabel(id, t, lang, labels) {
   if (known !== `themes.${id}`) return known;
   const l = labels?.[id];
   return (l && (l[lang] || l.en)) || id;
+}
+
+/** Remote background scenes (step 2); [] until the catalog is loaded or when there is none. */
+export function useRemoteScenes() {
+  const [scenes, setScenes] = useState(remote.scenes);
+  useEffect(() => {
+    let alive = true;
+    loadRemoteCatalog().then((r) => { if (alive) setScenes(r.scenes || []); });
+    return () => { alive = false; };
+  }, []);
+  return scenes;
 }
