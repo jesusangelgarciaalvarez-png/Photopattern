@@ -70,10 +70,12 @@
     "retry": "Try again",
     "continueOriginal": "Continue with original background",
     "groups": {
+      "scenes": "Scenes: put them somewhere special",
       "solid": "Solid & soft pastels",
       "texture": "Artistic textures",
       "minimal": "Craft-friendly minimal backdrops",
-      "seasonal": "Seasonal & celebrations"
+      "seasonal": "Seasonal & celebrations",
+      "moreScenes": "More scenes ({n})"
     },
     "backdrops": {
       "cream": "Warm Cream",
@@ -91,14 +93,26 @@
       "xmas": "Christmas Plaid",
       "muertos": "Papel Picado",
       "hearts": "Sweet Hearts",
-      "autumn": "Autumn Leaves"
+      "autumn": "Autumn Leaves",
+      "fireplace": "By the fireplace",
+      "xmasTree": "By the Christmas tree",
+      "village": "Snowy village",
+      "door": "Christmas door",
+      "mountain": "Mountain cabin",
+      "meadow": "Flower meadow",
+      "sea": "By the sea",
+      "custom": "Your own photo"
     },
     "adjust": "Adjust your subject",
     "scale": "Size",
     "posX": "Left ↔ Right",
     "posY": "Up ↕ Down",
     "reset": "Reset",
-    "dragHint": "You can also drag the subject on the preview."
+    "dragHint": "You can also drag the subject on the preview.",
+    "scenesHint": "Tip: or use a photo of your own living room, garden or favorite place.",
+    "blur": "Background blur",
+    "allScenes": "See all {n} scenes",
+    "fewerScenes": "Show fewer"
   },
   "settings": {
     "typeTitle": "Pattern type",

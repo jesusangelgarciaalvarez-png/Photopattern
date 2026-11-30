@@ -248,7 +248,78 @@ function autumnBg(ctx, w, h) {
   }
 }
 
+// --- Scenes: put the subject in a place (our own illustrations or the
+// customer's own photo). Images load lazily; the photo never leaves the device.
+const SCENE_SRC = {
+  fireplace: '/designs/fireplace-christmas-cat.jpg',
+  xmasTree: '/designs/christmas-tree-train.jpg',
+  village: '/designs/snowy-christmas-village.jpg',
+  door: '/designs/christmas-wreath-door.jpg',
+  mountain: '/designs/mountain-cabin-river.jpg',
+  meadow: '/designs/monet-poppy-field.jpg',
+  sea: '/designs/monet-pourville.jpg',
+};
+const sceneImg = new Map(); // id -> HTMLImageElement | ImageBitmap | canvas (loaded)
+const scenePromise = new Map();
+let customVersion = 0;
+
+export const isScene = (id) => id === 'custom' || id in SCENE_SRC || /^s-/.test(id || '');
+export const sceneLoaded = (id) => sceneImg.has(id);
+
+export function loadScene(id) {
+  if (sceneImg.has(id)) return Promise.resolve(true);
+  if (!(id in SCENE_SRC)) return Promise.resolve(false);
+  if (!scenePromise.has(id)) {
+    scenePromise.set(id, new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous'; // remote scenes (R2) need CORS for canvas use
+      img.onload = () => { sceneImg.set(id, img); resolve(true); };
+      img.onerror = () => { scenePromise.delete(id); resolve(false); };
+      img.src = SCENE_SRC[id];
+    }));
+  }
+  return scenePromise.get(id);
+}
+export const loadAllScenes = () => Promise.all(Object.keys(BUILTIN_SCENES).map(loadScene));
+const BUILTIN_SCENES = { ...SCENE_SRC };
+
+/** Register remote scenes (Gemini catalog) so they render like the built-in ones. */
+export function registerScenes(list) {
+  for (const sc of list) {
+    if (SCENE_SRC[sc.id]) continue;
+    SCENE_SRC[sc.id] = sc.src;
+    BACKDROPS[sc.id] = { id: sc.id, render: drawScene(sc.id), scene: true };
+  }
+}
+
+/** Use the customer's own photo as the scene (kept in memory + autosave only). */
+export async function setCustomScene(blob) {
+  const bmp = await createImageBitmap(blob);
+  const s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  sceneImg.set('custom', c);
+  customVersion++;
+  return c;
+}
+
+function drawScene(id) {
+  return (ctx, w, h) => {
+    const img = sceneImg.get(id);
+    if (!img) { solid('#F1E6CF', '#F9F3E6')(ctx, w, h); return; }
+    const iw = img.width, ih = img.height;
+    const k = Math.max(w / iw, h / ih); // cover
+    const dw = iw * k, dh = ih * k;
+    ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+  };
+}
+
 export const BACKDROP_GROUPS = [
+  {
+    id: 'scenes',
+    items: [...Object.keys(SCENE_SRC), 'custom'].map((id) => ({ id, render: drawScene(id), scene: true })),
+  },
   {
     id: 'solid',
     items: [
@@ -290,13 +361,27 @@ export const BACKDROP_GROUPS = [
 export const BACKDROPS = Object.fromEntries(BACKDROP_GROUPS.flatMap((g) => g.items.map((i) => [i.id, i])));
 
 const cache = new Map();
-export function renderBackdrop(id, w, h) {
-  const k = `${id}|${w}|${h}`;
-  let base = cache.get(k);
+export function renderBackdrop(id, w, h, blur = 0) {
+  const ready = !isScene(id) || sceneImg.has(id);
+  const k = `${id}|${w}|${h}|${blur}|${id === 'custom' ? customVersion : ''}`;
+  let base = ready ? cache.get(k) : null;
   if (!base) {
     base = document.createElement('canvas');
     base.width = w; base.height = h;
-    (BACKDROPS[id] || BACKDROPS.cream).render(base.getContext('2d'), w, h);
+    const b = isScene(id) ? blur * Math.max(w, h) * 0.008 : 0;
+    const ctx = base.getContext('2d');
+    if (b > 0.2) {
+      // Soft background blur (depth of field) so the subject stands out.
+      const tmp = document.createElement('canvas');
+      tmp.width = w; tmp.height = h;
+      (BACKDROPS[id] || BACKDROPS.cream).render(tmp.getContext('2d'), w, h);
+      ctx.filter = `blur(${b.toFixed(1)}px)`;
+      ctx.drawImage(tmp, -b * 2, -b * 2, w + b * 4, h + b * 4);
+      ctx.filter = 'none';
+    } else {
+      (BACKDROPS[id] || BACKDROPS.cream).render(ctx, w, h);
+    }
+    if (!ready) return base;
     if (cache.size > 30) cache.clear();
     cache.set(k, base);
   }
@@ -310,12 +395,22 @@ export function renderBackdrop(id, w, h) {
  * Composite subject cutout over a backdrop.
  * scale: 0.5..1.5, offX/offY: -0.5..0.5 (fraction of width/height).
  */
-export function composite(cutout, backdropId, { scale = 1, offX = 0, offY = 0 } = {}) {
+export function composite(cutout, backdropId, { scale = 1, offX = 0, offY = 0, blur = 0.35 } = {}) {
   const w = cutout.width, h = cutout.height;
-  const c = renderBackdrop(backdropId, w, h);
+  const scene = isScene(backdropId);
+  const c = renderBackdrop(backdropId, w, h, scene ? blur : 0);
   const ctx = c.getContext('2d');
   const sw = w * scale, sh = h * scale;
   const x = (w - sw) / 2 + offX * w, y = (h - sh) / 2 + offY * h;
+  if (scene) {
+    // Soft contact shadow so the subject sits in the scene instead of floating.
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.35)';
+    ctx.shadowBlur = Math.max(w, h) * 0.025;
+    ctx.shadowOffsetY = Math.max(w, h) * 0.008;
+    ctx.drawImage(cutout, x, y, sw, sh);
+    ctx.restore();
+  }
   ctx.drawImage(cutout, x, y, sw, sh);
   // Subject layer (alpha) for "importance" weighting of colors.
   const subj = document.createElement('canvas');

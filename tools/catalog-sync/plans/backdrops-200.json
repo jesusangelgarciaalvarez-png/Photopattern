@@ -1,0 +1,14 @@
+{
+  "note": "200 EMPTY background scenes for step 2 (customers place their pet or family photo in front). Run like the design plan: node generate-gemini.mjs --plan plans/backdrops-200.json --limit 100 (or the 'Bulk designs' workflow with this plan). Categories must start with scene- so the site shows them as scenes, not as designs.",
+  "kind": "backdrop",
+  "categories": [
+    { "category": "scene-christmas", "count": 45, "brief": "Cozy Christmas interiors and exteriors: living room by a lit fireplace with stockings, next to a decorated Christmas tree with presents, snowy porch with wreath, Christmas market street, gingerbread kitchen, window with snowfall, Mexican posada patio with piñatas and paper lanterns, nativity-free" },
+    { "category": "scene-home", "count": 35, "brief": "Warm everyday home places: cozy sofa with cushions and blanket, sunny reading nook by a window, farmhouse kitchen, bedroom with soft light, porch with rocking chairs, library with bookshelves, rustic cabin interior" },
+    { "category": "scene-garden", "count": 30, "brief": "Gardens and countryside: blooming flower garden, sunflower field, lavender field, cherry blossom park, green meadow with wildflowers, autumn park with golden leaves, vegetable garden with a fence, Mexican hacienda courtyard with bougainvillea" },
+    { "category": "scene-beach", "count": 20, "brief": "Beaches and water: tropical beach at sunset, sandy beach with palm trees, lake dock at sunrise, lighthouse coast, Mediterranean seaside terrace, calm river bank" },
+    { "category": "scene-mountain", "count": 25, "brief": "Mountains and forests: alpine meadow with peaks, pine forest path, mountain cabin porch, waterfall clearing, autumn forest trail, desert with cacti at golden hour" },
+    { "category": "scene-snow", "count": 20, "brief": "Winter outdoors without Christmas symbols: snowy forest clearing, frozen lake at dusk, snowy village lane at night with warm windows, northern lights over snowy field" },
+    { "category": "scene-celebration", "count": 15, "brief": "Celebrations: birthday party with balloons and cake table, Day of the Dead altar with marigolds and candles (no skulls of real people), Valentine's room with roses and hearts, spring Easter garden, wedding garden arch with flowers" },
+    { "category": "scene-studio", "count": 10, "brief": "Elegant portrait backdrops: painted canvas studio backdrop, soft bokeh lights, vintage floral wallpaper, golden frame-like vignette, watercolor clouds" }
+  ]
+}

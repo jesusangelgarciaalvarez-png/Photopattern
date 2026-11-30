@@ -255,7 +255,9 @@ export async function sync(opts = {}) {
         source: prev?.source || 'original',
         hash,
       };
-      for (const k of ['levelLocked', 'credit', 'hidden', 'tags', 'prompt', 'qa']) if (prev && k in prev) entry[k] = prev[k];
+      for (const k of ['levelLocked', 'credit', 'hidden', 'tags', 'prompt', 'qa', 'kind']) if (prev && k in prev) entry[k] = prev[k];
+      // Scene backgrounds live in categories named scene-* (see plans/backdrops-200.json).
+      if (/^scene/.test(r.category)) entry.kind = 'backdrop';
       if (!prev) {
         // Optional sidecar "<image name>.json" (written by generate-gemini.mjs):
         // { "title": {en,es,fr}, "source": "gemini", "prompt": "..." }
@@ -264,6 +266,7 @@ export async function sync(opts = {}) {
           const meta = await readJson(side, {});
           if (meta.title?.en) entry.title = { en: meta.title.en, es: meta.title.es || meta.title.en, fr: meta.title.fr || meta.title.en };
           if (meta.source) entry.source = meta.source;
+          if (meta.kind === 'backdrop') entry.kind = 'backdrop';
           if (meta.prompt) entry.prompt = meta.prompt;
           if (meta.qa) entry.qa = meta.qa;
         }

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../../i18n/index.jsx';
 import { Button, ChoiceCards, Slider, NavBar, Spinner } from '../ui.jsx';
-import { BACKDROP_GROUPS, composite } from '../../lib/backdrops.js';
+import { BACKDROP_GROUPS, composite, loadAllScenes, setCustomScene, isScene, sceneLoaded, registerScenes, loadScene } from '../../lib/backdrops.js';
+import { useRemoteScenes } from '../../lib/designs.js';
 import { removeBackground } from '../../lib/backgroundRemoval.js';
 
 const cutoutCache = new Map();
@@ -54,7 +55,7 @@ function CanvasView({ source, className, ...rest }) {
 }
 
 export default function StepBackground({ photo, crop, bg, setBg, preview, onBack, onNext }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [status, setStatus] = useState({ state: 'idle', pct: 0, phase: 'download', reason: '' });
   const drag = useRef(null);
 
@@ -91,6 +92,44 @@ export default function StepBackground({ photo, crop, bg, setBg, preview, onBack
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bg.mode, bg.cutout]);
 
+  // Scenes are images: load them once, then redraw the thumbnails.
+  const [scenesTick, setScenesTick] = useState(0);
+  useEffect(() => {
+    if (bg.mode !== 'remove') return;
+    let alive = true;
+    loadAllScenes().then(() => { if (alive) setScenesTick((n) => n + 1); });
+    return () => { alive = false; };
+  }, [bg.mode]);
+  const fileRef = useRef(null);
+  const remoteScenes = useRemoteScenes();
+  const [allScenes, setAllScenes] = useState(false);
+  useEffect(() => { registerScenes(remoteScenes); }, [remoteScenes]);
+  const pickRemote = (id) => { loadScene(id).then(() => setScenesTick((n) => n + 1)); pickScene(id); };
+  const cutThumb = useMemo(() => {
+    if (!bg.cutout) return null;
+    const s = 132 / Math.max(bg.cutout.width, bg.cutout.height);
+    const c = document.createElement('canvas');
+    c.width = Math.round(bg.cutout.width * s); c.height = Math.round(bg.cutout.height * s);
+    c.getContext('2d').drawImage(bg.cutout, 0, 0, c.width, c.height);
+    return c.toDataURL('image/png');
+  }, [bg.cutout]);
+  const pickScene = (id) => setBg((b) => {
+    // First time on a scene: make the subject a bit smaller and lower so it "sits" in the place.
+    const untouched = b.scale === 1 && b.offX === 0 && b.offY === 0;
+    return { ...b, backdrop: id, ...(isScene(id) && !isScene(b.backdrop) && untouched ? { scale: 0.85, offY: 0.08 } : {}) };
+  });
+  const onCustomFile = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      await setCustomScene(file);
+      setScenesTick((n) => n + 1);
+      setBg((b) => ({ ...b, customBlob: file }));
+      pickScene('custom');
+    } catch (err) { console.error('custom background', err); }
+  };
+
   const thumbs = useMemo(() => {
     if (!bg.cutout) return {};
     const s = 132 / Math.max(bg.cutout.width, bg.cutout.height);
@@ -98,9 +137,13 @@ export default function StepBackground({ photo, crop, bg, setBg, preview, onBack
     small.width = Math.round(bg.cutout.width * s); small.height = Math.round(bg.cutout.height * s);
     small.getContext('2d').drawImage(bg.cutout, 0, 0, small.width, small.height);
     const out = {};
-    for (const g of BACKDROP_GROUPS) for (const it of g.items) out[it.id] = composite(small, it.id, { scale: bg.scale, offX: bg.offX, offY: bg.offY });
+    for (const g of BACKDROP_GROUPS) for (const it of g.items) {
+      if (it.id === 'custom' && !sceneLoaded('custom')) continue;
+      out[it.id] = composite(small, it.id, { scale: bg.scale, offX: bg.offX, offY: bg.offY, blur: bg.blur ?? 0.35 });
+    }
     return out;
-  }, [bg.cutout, bg.scale, bg.offX, bg.offY]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bg.cutout, bg.scale, bg.offX, bg.offY, bg.blur, scenesTick]);
 
   const onPointerDown = (e) => {
     if (!bg.cutout) return;
@@ -188,15 +231,25 @@ export default function StepBackground({ photo, crop, bg, setBg, preview, onBack
               {BACKDROP_GROUPS.map((g) => (
                 <div key={g.id}>
                   <p className="mb-2 text-sm font-semibold">{t(`bg.groups.${g.id}`)}</p>
+                  {g.id === 'scenes' && <p className="-mt-1 mb-2 text-xs text-muted">{t('bg.scenesHint')}</p>}
+                  {g.id === 'scenes' && <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onCustomFile} data-testid="custom-bg-input" />}
                   <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
                     {g.items.map((it) => {
                       const on = bg.backdrop === it.id;
+                      if (it.id === 'custom' && !thumbs.custom) {
+                        return (
+                          <button key={it.id} type="button" onClick={() => fileRef.current?.click()} data-testid="backdrop-custom-upload"
+                            className="grid aspect-square place-items-center rounded-xl border-2 border-dashed border-line p-1 text-center text-[11px] font-semibold text-muted hover:border-brand">
+                            <span><span className="block text-2xl">📷</span>{t('bg.backdrops.custom')}</span>
+                          </button>
+                        );
+                      }
                       return (
                         <button
                           key={it.id}
                           type="button"
                           aria-pressed={on}
-                          onClick={() => setBg((b) => ({ ...b, backdrop: it.id }))}
+                          onClick={() => (it.id === 'custom' && on ? fileRef.current?.click() : pickScene(it.id))}
                           className={`group rounded-xl border-2 p-1 text-left transition ${on ? 'border-brand' : 'border-transparent hover:border-line'}`}
                           data-testid={`backdrop-${it.id}`}
                         >
@@ -208,6 +261,32 @@ export default function StepBackground({ photo, crop, bg, setBg, preview, onBack
                   </div>
                 </div>
               ))}
+              {remoteScenes.length > 0 && (
+                <div data-testid="more-scenes">
+                  <p className="mb-2 text-sm font-semibold">{t('bg.groups.moreScenes', { n: remoteScenes.length })}</p>
+                  <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+                    {(allScenes ? remoteScenes : remoteScenes.slice(0, 10)).map((sc) => {
+                      const on = bg.backdrop === sc.id;
+                      const title = sc.title[lang] || sc.title.en || '';
+                      return (
+                        <button key={sc.id} type="button" aria-pressed={on} onClick={() => pickRemote(sc.id)} data-testid={`backdrop-${sc.id}`}
+                          className={`group rounded-xl border-2 p-1 text-left transition ${on ? 'border-brand' : 'border-transparent hover:border-line'}`}>
+                          <span className={`relative block aspect-square w-full overflow-hidden ${crop.shape && crop.shape !== 'rect' ? 'rounded-[50%]' : 'rounded-lg'}`}>
+                            <img src={sc.thumb} alt="" loading="lazy" crossOrigin="anonymous" className="absolute inset-0 h-full w-full object-cover" />
+                            {cutThumb && <img src={cutThumb} alt="" className="absolute inset-0 m-auto h-[85%] w-[85%] translate-y-[8%] object-contain" />}
+                          </span>
+                          <span className={`mt-1 block truncate text-[11px] leading-tight ${on ? 'font-semibold text-ink' : 'text-muted'}`}>{title}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {remoteScenes.length > 10 && (
+                    <button type="button" className="mt-2 text-sm font-semibold text-brand underline-offset-4 hover:underline" onClick={() => setAllScenes((v) => !v)}>
+                      {allScenes ? t('bg.fewerScenes') : t('bg.allScenes', { n: remoteScenes.length })}
+                    </button>
+                  )}
+                </div>
+              )}
               <div className="rounded-2xl border border-line p-4">
                 <div className="mb-2 flex items-center justify-between">
                   <p className="text-sm font-semibold">{t('bg.adjust')}</p>
@@ -217,6 +296,9 @@ export default function StepBackground({ photo, crop, bg, setBg, preview, onBack
                   <Slider label={t('bg.scale')} value={bg.scale} min={0.5} max={1.5} onChange={(scale) => setBg((b) => ({ ...b, scale }))} display={`${Math.round(bg.scale * 100)}%`} />
                   <Slider label={t('bg.posX')} value={bg.offX} min={-0.5} max={0.5} onChange={(offX) => setBg((b) => ({ ...b, offX }))} />
                   <Slider label={t('bg.posY')} value={bg.offY} min={-0.5} max={0.5} onChange={(offY) => setBg((b) => ({ ...b, offY }))} />
+                  {isScene(bg.backdrop) && (
+                    <Slider label={t('bg.blur')} value={bg.blur ?? 0.35} min={0} max={1} onChange={(blur) => setBg((b) => ({ ...b, blur }))} display={`${Math.round((bg.blur ?? 0.35) * 100)}%`} />
+                  )}
                 </div>
               </div>
             </div>

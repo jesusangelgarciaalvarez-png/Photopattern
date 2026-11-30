@@ -167,3 +167,15 @@ que se puede repetir hasta completar.
 
 Cuando el catálogo propio llega a 100 diseños, la página deja de mostrar las
 obras de museo automáticamente.
+
+## Fondos (escenas) para el paso 2: plan de 200
+
+`plans/backdrops-200.json` genera escenas **vacías** (sin personas ni animales,
+con espacio al frente) donde el cliente pone a su mascota o familia: Navidad 45,
+casa 35, jardín 30, playa 20, montaña 25, nieve 20, celebraciones 15, estudio 10.
+Las categorías empiezan con `scene-`, así la página las muestra en el paso 2
+("Más escenas") y no en el catálogo de diseños.
+
+- GitHub: **Actions → Bulk designs (Gemini) → Run workflow**, en *plan* escribe
+  `plans/backdrops-200.json` (límite 100 por corrida; repetir hasta completar).
+- Computadora: `node generate-gemini.mjs --plan plans/backdrops-200.json --limit 100`

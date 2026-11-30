@@ -70,10 +70,12 @@
     "retry": "Intentar de nuevo",
     "continueOriginal": "Seguir con el fondo original",
     "groups": {
+      "scenes": "Escenas: ponlo en un lugar especial",
       "solid": "Colores lisos y pasteles suaves",
       "texture": "Texturas artísticas",
       "minimal": "Fondos minimalistas para manualidades",
-      "seasonal": "De temporada y fiestas"
+      "seasonal": "De temporada y fiestas",
+      "moreScenes": "Más escenas ({n})"
     },
     "backdrops": {
       "cream": "Crema cálido",
@@ -91,14 +93,26 @@
       "xmas": "Cuadros navideños",
       "muertos": "Papel picado",
       "hearts": "Corazones",
-      "autumn": "Hojas de otoño"
+      "autumn": "Hojas de otoño",
+      "fireplace": "Junto a la chimenea",
+      "xmasTree": "Junto al árbol",
+      "village": "Pueblito nevado",
+      "door": "Puerta navideña",
+      "mountain": "Cabaña en la montaña",
+      "meadow": "Campo de flores",
+      "sea": "Frente al mar",
+      "custom": "Tu propia foto"
     },
     "adjust": "Ajusta tu sujeto",
     "scale": "Tamaño",
     "posX": "Izquierda ↔ Derecha",
     "posY": "Arriba ↕ Abajo",
     "reset": "Restablecer",
-    "dragHint": "También puedes arrastrar el sujeto sobre la vista previa."
+    "dragHint": "También puedes arrastrar el sujeto sobre la vista previa.",
+    "scenesHint": "Consejo: también puedes usar una foto de tu sala, tu jardín o tu lugar favorito.",
+    "blur": "Desenfoque del fondo",
+    "allScenes": "Ver las {n} escenas",
+    "fewerScenes": "Ver menos"
   },
   "settings": {
     "typeTitle": "Tipo de patrón",
