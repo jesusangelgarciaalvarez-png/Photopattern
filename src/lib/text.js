@@ -6,6 +6,8 @@ import { withRegions } from './pbn.js';
 import { colorKey } from './edits.js';
 
 export const MESSAGE_MAX = 60;
+/** Smallest font size, in stitches, whose capitals (~7 rows) stitch legibly. */
+export const MIN_FONT_CELLS = 10;
 
 /** Text colors offered to the user (real DMC threads). */
 export const TEXT_COLORS = ['310', '321', '699', '783', '823', 'B5200'];
@@ -85,7 +87,9 @@ export function textMask(text, w, style, cellsPerLine) {
   while (top < bot && rowEmpty(top)) top++;
   while (bot > top && rowEmpty(bot)) bot--;
   const th = bot - top + 1;
-  return { mask: mask.slice(top * w, (bot + 1) * w), w, h: th };
+  const fontCells = px / S;
+  const longest = Math.max(...ls.map((l) => l.length));
+  return { mask: mask.slice(top * w, (bot + 1) * w), w, h: th, fontCells, longest, lines: ls.length };
 }
 
 function paletteIndex(palette, entry, type) {
@@ -108,7 +112,7 @@ export function addMessage(pattern, type, message) {
   if (!pattern || !hasMessage(message)) return pattern;
   const { width: w, height: h } = pattern;
   const unit = type === 'pbn' ? 4 : 1; // pbn grids are 4x finer
-  const cellsPerLine = Math.max(9 * unit, Math.round(w * 0.085));
+  const cellsPerLine = Math.max(11 * unit, Math.round(w * 0.085));
   const tm = textMask(message.text, w, message.style, cellsPerLine);
   const palette = pattern.palette.map((p) => ({ ...p }));
   const ink = paletteIndex(palette, dmc(message.color), type);
@@ -152,6 +156,11 @@ export function addMessage(pattern, type, message) {
     }
   }
   const fin = finalize(indices, palette, W, H);
-  const out = { ...pattern, ...fin, message: true };
+  // Legibility: letters below MIN_FONT_CELLS stitches are hard to stitch/paint.
+  const size = tm.fontCells / unit;
+  const fit = size >= MIN_FONT_CELLS
+    ? { ok: true }
+    : { ok: false, maxChars: Math.max(3, Math.floor((tm.longest * size) / MIN_FONT_CELLS) * tm.lines) };
+  const out = { ...pattern, ...fin, message: true, messageFit: fit };
   return type === 'pbn' ? { ...out, ...withRegions(fin) } : out;
 }

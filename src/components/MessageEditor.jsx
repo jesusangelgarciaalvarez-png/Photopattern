@@ -9,7 +9,7 @@ const rgb = (code) => {
 };
 
 /** Personal message stitched/painted into the pattern. */
-export default function MessageEditor({ settings, update, t, compact = false }) {
+export default function MessageEditor({ settings, update, t, compact = false, pattern = null }) {
   const m = { ...defaultMessage, ...(settings.message || {}) };
   const [text, setText] = useState(m.text);
   const timer = useRef(0);
@@ -54,6 +54,11 @@ export default function MessageEditor({ settings, update, t, compact = false }) 
         <span>{text.length}/{MESSAGE_MAX}</span>
       </div>
 
+      {text && pattern?.messageFit && !pattern.messageFit.ok && (
+        <p role="alert" className="mt-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm" data-testid="message-too-long">
+          ⚠️ {t('message.tooLong', { n: pattern.messageFit.maxChars })}
+        </p>
+      )}
       {text && (
         <div className="mt-3 grid gap-3">
           <Segmented

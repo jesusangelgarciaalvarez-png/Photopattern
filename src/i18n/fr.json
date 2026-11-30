@@ -708,6 +708,7 @@
       "sans": "Épaisse",
       "script": "Manuscrite"
     },
-    "colorTitle": "Couleur"
+    "colorTitle": "Couleur",
+    "tooLong": "Votre message est long pour cette taille : les lettres seraient trop petites pour être brodées ou peintes proprement. Raccourcissez-le (environ {n} lettres) ou choisissez une taille plus grande."
   }
 }

@@ -708,6 +708,7 @@
       "sans": "Bold",
       "script": "Handwritten"
     },
-    "colorTitle": "Color"
+    "colorTitle": "Color",
+    "tooLong": "Your message is long for this size: the letters would be too small to stitch or paint neatly. Shorten it (about {n} letters fit) or choose a bigger size."
   }
 }

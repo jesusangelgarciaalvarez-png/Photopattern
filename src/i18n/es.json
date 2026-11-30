@@ -708,6 +708,7 @@
       "sans": "Gruesa",
       "script": "Manuscrita"
     },
-    "colorTitle": "Color"
+    "colorTitle": "Color",
+    "tooLong": "Tu mensaje es largo para este tamaño: las letras quedarían muy chicas para bordarse o pintarse bien. Acórtalo (caben unas {n} letras) o elige un tamaño mayor."
   }
 }

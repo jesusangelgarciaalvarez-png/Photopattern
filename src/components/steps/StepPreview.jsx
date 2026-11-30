@@ -463,7 +463,7 @@ export default function StepPreview({ photoId, designId, source, settings, updat
 
       <details className="mb-4 rounded-2xl border border-line bg-white p-3 sm:p-4" open={hasMessage(settings.message) || undefined} data-testid="message-details">
         <summary className="cursor-pointer font-semibold">✏️ {t('message.title')} <span className="text-sm font-normal text-muted">– {t('message.short')}</span></summary>
-        <div className="mt-3"><MessageEditor settings={settings} update={update} t={t} compact /></div>
+        <div className="mt-3"><MessageEditor settings={settings} update={update} t={t} compact pattern={pattern} /></div>
       </details>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">

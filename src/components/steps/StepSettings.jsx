@@ -136,7 +136,7 @@ export default function StepSettings({ settings, update, pat, onBack, onNext, su
             />
           </section>
 
-          <MessageEditor settings={settings} update={update} t={t} />
+          <MessageEditor settings={settings} update={update} t={t} pattern={pat.pattern} />
 
           <div className="flex flex-wrap gap-x-8 gap-y-5">
             {type === 'cross' && (
