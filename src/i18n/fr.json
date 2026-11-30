@@ -379,6 +379,10 @@
           "p": "Nous utilisons Cloudflare Web Analytics pour compter les visites (pages vues, pays, type de navigateur). Il n’utilise aucun cookie, ne vous suit pas sur d’autres sites et ne voit jamais vos photos. Seul le propriétaire du site peut consulter ces totaux."
         },
         {
+          "h": "Liens vers des boutiques",
+          "p": "La liste du matériel renvoie à des recherches sur Amazon dans votre pays. Nous ouvrons seulement la recherche (par exemple « DMC 310 ») ; votre photo et vos données personnelles ne sont jamais partagées. Sur Amazon, sa propre politique de confidentialité s’applique. Certains liens peuvent être affiliés : nous pouvons percevoir une petite commission sans frais supplémentaires pour vous."
+        },
+        {
           "h": "Hébergement",
           "p": "Notre site est hébergé par Cloudflare, qui peut traiter des données techniques comme les adresses IP pour diffuser et protéger le site."
         },
@@ -469,7 +473,7 @@
     "tips": {
       "cross": "Utilisez 2 brins sur Aida 14. Commencez au centre (indiqué par des flèches sur chaque page de grille) et progressez vers l'extérieur. Chaque ligne épaisse = 10 cases.",
       "diamond": "Décollez le film petit à petit. Trouvez le symbole dans la légende, prenez le strass DMC correspondant et posez-le sur la case.",
-      "pbn": "Commencez par les plus grandes zones et les couleurs foncées. Laissez sécher chaque couleur avant la suivante. Les numéros indiquent la couleur de chaque zone."
+      "pbn": "Commencez par les plus grandes zones et les couleurs foncées. Laissez sécher chaque couleur avant la suivante. Les numéros indiquent la couleur de chaque zone. Peignez sur du papier cartonné épais (200–250 g) ou décalquez les contours sur toile avec du papier carbone : le papier ordinaire gondole."
     },
     "legendTitle": "Légende des couleurs",
     "paletteTitle": "Palette et guide de mélange",
@@ -710,5 +714,30 @@
     },
     "colorTitle": "Couleur",
     "tooLong": "Votre message est long pour cette taille : les lettres seraient trop petites pour être brodées ou peintes proprement. Raccourcissez-le (environ {n} lettres) ou choisissez une taille plus grande."
+  },
+  "kit": {
+    "title": "Tout ce qu’il vous faut",
+    "surfaceTitle": "Sur quoi peindre ?",
+    "surface1Title": "Le plus simple :",
+    "surface1": "imprimez les feuilles sur du papier cartonné épais (200–250 g). Le papier d’imprimante ordinaire gondole avec la peinture.",
+    "surface2Title": "Comme un vrai kit :",
+    "surface2": "décalquez les contours sur une toile ou un carton toilé avec du papier carbone graphite, puis peignez.",
+    "surface3Title": "Imprimerie :",
+    "surface3": "beaucoup d’imprimeries peuvent imprimer le PDF directement sur toile.",
+    "noteCross": "Liens vers {store} : chaque fil DMC (« Acheter »), la toile Aida, des aiguilles et un tambour.",
+    "noteDiamond": "Liens vers {store} : les diamants par code DMC, la toile adhésive vierge et les outils.",
+    "notePbn": "Liens vers {store} : les peintures de base (touchez une couleur ci-dessus), papier ou toile et pinceaux.",
+    "affiliate": "En tant que Partenaire Amazon, nous pouvons percevoir une petite commission, sans frais supplémentaires pour vous.",
+    "items": {
+      "fabric": "Toile Aida",
+      "needles": "Aiguilles",
+      "hoop": "Tambour",
+      "blankCanvas": "Toile adhésive vierge",
+      "drillTools": "Stylo, plateau et cire",
+      "cardstock": "Papier cartonné",
+      "canvas": "Toile",
+      "transfer": "Papier carbone",
+      "brushes": "Pinceaux fins"
+    }
   }
 }
