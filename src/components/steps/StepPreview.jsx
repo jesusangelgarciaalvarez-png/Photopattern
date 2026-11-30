@@ -456,7 +456,7 @@ export default function StepPreview({ photoId, designId, source, settings, updat
         <Segmented label={t('settings.sizeTitle')} value={settings.size} onChange={(v) => update({ size: v })}
           options={['small', 'medium', 'large', 'custom'].map((v) => ({ value: v, label: t(`settings.sizes.${v}.name`) }))} />
         <Segmented label={t('settings.colorsTitle')} value={settings.colors} onChange={(v) => update({ colors: v })}
-          options={[15, 25, 35].map((n) => ({ value: n, label: String(n) }))} />
+          options={(settings.type === 'pbn' ? [15, 25, 35] : [15, 25, 35, 50, 70, 90]).map((n) => ({ value: n, label: String(n) }))} />
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">

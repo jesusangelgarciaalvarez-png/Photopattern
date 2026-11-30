@@ -162,7 +162,8 @@
     "ease": {
       "detail": "Más detalle",
       "balanced": "Equilibrado",
-      "easy": "Más fácil"
+      "easy": "Más fácil",
+      "photo": "Fotorrealista"
     },
     "fabricTitle": "Tela Aida",
     "fabricN": "{n} hilos",
@@ -175,7 +176,9 @@
     "subjectNote": "Los colores se eligen para conservar el detalle donde más importa: tu sujeto.",
     "patternLevel": "Dificultad del patrón: {level}",
     "vivid": "Colores vivos",
-    "vividHint": "Aviva automáticamente los colores apagados o amarillentos antes de crear el patrón."
+    "vividHint": "Aviva automáticamente los colores apagados o amarillentos antes de crear el patrón.",
+    "proTitle": "Calidad de kit profesional",
+    "proDesc": "Como los mejores kits de tienda: 200 puntadas de ancho, 70 colores DMC y sombreado mezclado para pelo, piel y cielos. Ideal con una foto de cerca."
   },
   "preview": {
     "processed": "Tu foto",
@@ -313,7 +316,7 @@
       },
       {
         "q": "¿De dónde vienen los diseños listos?",
-        "a": "De dos fuentes: ilustraciones originales dibujadas por PhotoPattern y obras maestras de dominio público (CC0) de museos como el Art Institute de Chicago y el Museo de Arte de Cleveland: paisajes, animales y flores realistas. Cada semana llegan diseños nuevos."
+        "a": "Son obras maestras de dominio público (CC0) del Art Institute de Chicago, el Museo de Arte de Cleveland y The Metropolitan Museum of Art (paisajes, animales, flores, estampas japonesas y más), con el color restaurado para que tu patrón luzca vivo. Cada una indica su nivel de dificultad, y cada semana llegan diseños nuevos."
       },
       {
         "q": "¿Puedo ajustar el resultado?",
@@ -591,17 +594,13 @@
   },
   "designs": {
     "monet-sandvika": "Pueblo nevado en Noruega",
-    "niagara-winter": "Cataratas del Niágara en invierno",
     "hiroshige-snow-bridge": "Nieve en el puente rojo",
     "kanbara-evening-snow": "Nieve al anochecer en el pueblo",
-    "pissarro-snow": "Pueblo nevado en la colina",
     "bellows-love-of-winter": "Día de patinaje sobre hielo",
     "cranes-snow-pine": "Grullas en un pino nevado",
     "sparrows-camellia-snow": "Gorriones y camelias en la nieve",
     "nativity-bartolommeo": "El Nacimiento con ángeles",
     "nativity-master": "Escena del Nacimiento",
-    "christmas-time-baxter": "Tiempo de Navidad",
-    "calavera-revolucionaria": "Calavera revolucionaria",
     "calavera-madero": "Calavera catrín",
     "cezanne-skulls": "Tres calaveras",
     "virgen-guadalupe": "Virgen de Guadalupe",
@@ -614,17 +613,13 @@
     "hakone-lake": "Lago de montaña en Hakone",
     "sharaku-actor": "Retrato de actor kabuki",
     "kabuki-actor": "Héroe kabuki",
-    "kuniyoshi-warrior": "Guerrero legendario",
     "samurai-servant": "Samurái bajo la lluvia",
     "utamaro-courtesan": "Dama en kimono",
-    "courtesan-kitten": "Dama con gatito",
     "red-carp": "Carpa koi roja",
     "carp-waterfall": "Koi subiendo la cascada",
     "hiroshige-cat": "Gato en la ventana",
     "steinlen-cat-cushion": "Gato en cojín rosa",
     "steinlen-cat-balustrade": "Gato atigrado descansando",
-    "girl-with-dog": "Niña con su perro",
-    "setter-dog": "Perro en el campo",
     "macaw-pine": "Guacamaya en un pino",
     "white-eye-blossom": "Pájaro en rama florida",
     "owl-moon": "Búho y luna creciente",
@@ -632,14 +627,12 @@
     "red-parrot": "Loro rojo",
     "peacock-peonies": "Pavorreal y peonías",
     "florida-jay": "Charas azules",
-    "audubon-deer": "Venados cola blanca",
     "prancing-horse": "Caballo blanco",
     "tiger-resting": "Tigre descansando",
     "lion": "León en las rocas",
     "brueghel-bouquet": "Gran ramo de flores",
     "fantin-roses": "Rosas en un tazón",
     "heade-magnolias": "Magnolias sobre terciopelo azul",
-    "redon-still-life": "Ramo de flores silvestres",
     "redon-vase": "Jarrón de flores de colores",
     "renoir-chrysanthemums": "Crisantemos",
     "hokusai-iris": "Lirios",
@@ -647,7 +640,6 @@
     "tit-cherry-blossom": "Pájaro y flores de cerezo",
     "redoute-fritillaria": "Corona imperial",
     "redoute-gloriosa": "Lirio de fuego",
-    "monet-flowers": "Flores de primavera",
     "bosschaert-flowers": "Ramo de tulipanes y rosas",
     "verelst-rose": "Jarrón con rosa y tulipán",
     "monet-water-lilies": "Nenúfares",
@@ -657,10 +649,7 @@
     "monet-antibes": "Casa entre flores",
     "monet-pourville": "Marea baja junto al mar",
     "renoir-seascape": "Mar embravecido",
-    "cole-niagara": "Niágara en otoño",
-    "church-cotopaxi": "Valle del volcán tropical",
-    "capri": "Acantilados de Capri",
-    "autumn-adirondacks": "Arroyo en el bosque de otoño"
+    "capri": "Acantilados de Capri"
   },
   "themes": {
     "popular": "Populares",

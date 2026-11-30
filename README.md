@@ -39,7 +39,7 @@ sin configuración extra.
 
 ## Catálogo de diseños listos
 
-71 obras maestras de **dominio público (CC0)** de museos (Art Institute of Chicago, Cleveland Museum of Art
+57 obras maestras de **dominio público (CC0)** de museos (Art Institute of Chicago, Cleveland Museum of Art
 y The Metropolitan Museum of Art), con el **color restaurado** (se quita el barniz amarillento y se avivan
 los colores) para que los patrones salgan vistosos. Temas: Navidad e invierno, Día de Muertos, Fe,
 Japón y estilo anime, Paisajes, Animales y mascotas, y Flores.

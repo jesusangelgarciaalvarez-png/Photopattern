@@ -75,7 +75,51 @@ export const EASE = {
   detail: { confettiPasses: 0, maxDelta: 0, minShare: 0, pbnArea: 0.00012, pbnMajority: 1 },
   balanced: { confettiPasses: 1, maxDelta: 22, minShare: 0.0008, pbnArea: 0.0003, pbnMajority: 2 },
   easy: { confettiPasses: 2, maxDelta: 34, minShare: 0.004, pbnArea: 0.0007, pbnMajority: 3 },
+  // Photorealistic ("professional kit"): keeps every nuance and blends
+  // neighbouring threads with error diffusion, like commercial charts.
+  photo: { confettiPasses: 0, maxDelta: 0, minShare: 0, dither: 0.75, pbnArea: 0.0001, pbnMajority: 1 },
 };
+
+/**
+ * Serpentine Floyd–Steinberg error diffusion in CIELAB. Mixing neighbouring
+ * threads this way reproduces gradients (fur, skin, sky) far better than
+ * flat color areas.
+ */
+function ditherAssign(lab, w, h, palette, mask, strength) {
+  const n = w * h;
+  const buf = new Float32Array(lab);
+  const out = new Uint16Array(n);
+  const P = palette.map((p) => p.lab);
+  const clamp = (v) => (v > 24 ? 24 : v < -24 ? -24 : v);
+  for (let y = 0; y < h; y++) {
+    const ltr = y % 2 === 0;
+    for (let k = 0; k < w; k++) {
+      const x = ltr ? k : w - 1 - k;
+      const i = y * w + x;
+      if (mask && !mask[i]) { out[i] = EMPTY; continue; }
+      const L = buf[i * 3], a = buf[i * 3 + 1], b = buf[i * 3 + 2];
+      let best = 0, bd = Infinity;
+      for (let c = 0; c < P.length; c++) {
+        const dl = L - P[c][0], da = a - P[c][1], db = b - P[c][2];
+        const d = dl * dl + da * da + db * db;
+        if (d < bd) { bd = d; best = c; }
+      }
+      out[i] = best;
+      const eL = clamp((L - P[best][0]) * strength), eA = clamp((a - P[best][1]) * strength), eB = clamp((b - P[best][2]) * strength);
+      const push = (xx, yy, f) => {
+        if (xx < 0 || xx >= w || yy >= h) return;
+        const j = (yy * w + xx) * 3;
+        buf[j] += eL * f; buf[j + 1] += eA * f; buf[j + 2] += eB * f;
+      };
+      const dx = ltr ? 1 : -1;
+      push(x + dx, y, 7 / 16);
+      push(x - dx, y + 1, 3 / 16);
+      push(x, y + 1, 5 / 16);
+      push(x + dx, y + 1, 1 / 16);
+    }
+  }
+  return out;
+}
 
 /** Merge colors used by fewer than `minShare` of the cells into their nearest neighbour color. */
 export function dropRareColors(indices, palette, minShare) {
@@ -153,7 +197,7 @@ function toLabArray(rgba, count) {
 }
 
 /** k-means++ in Lab. Returns array of [L,a,b] centers sorted by size. */
-export function kmeans(lab, count, k, { iterations = 16, maxSamples = 40000, seed = 7, weights = null } = {}) {
+export function kmeans(lab, count, k, { iterations = 16, maxSamples = 60000, seed = 7, weights = null } = {}) {
   const rand = rng(seed);
   // Subsample for speed.
   const step = Math.max(1, Math.floor(count / maxSamples));
@@ -301,7 +345,7 @@ export function buildGridPattern(source, gridW, gridH, k, shape = 'rect', ease =
     used.add(d.code);
     palette.push({ code: d.code, name: d.name, rgb: d.rgb, lab: d.lab });
   }
-  let indices = assignPixels(lab, count, palette);
+  let indices = E.dither ? ditherAssign(lab, gridW, gridH, palette, mask, E.dither) : assignPixels(lab, count, palette);
   if (mask) for (let i = 0; i < count; i++) if (!mask[i]) indices[i] = EMPTY;
   indices = dropRareColors(indices, palette, E.minShare);
   for (let p = 0; p < E.confettiPasses; p++) indices = reduceConfetti(indices, gridW, gridH, palette, E.maxDelta);

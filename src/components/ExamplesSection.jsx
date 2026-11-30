@@ -5,14 +5,15 @@ import { buildGridPattern } from '../lib/quantize.js';
 import { buildPbn } from '../lib/pbn.js';
 import { renderRealistic } from '../lib/realistic.js';
 import { blobToCanvas } from '../lib/storage.js';
+import { vivid } from '../lib/enhance.js';
 import { Spinner } from './ui.jsx';
 import { pickDesign } from './DesignCatalog.jsx';
 
 // Real output of the engine, generated in the visitor's browser.
 const EXAMPLES = [
-  { design: 'hiroshige-cat', type: 'cross' },
+  { design: 'tiger-resting', type: 'cross' },
   { design: 'monet-poppy-field', type: 'pbn' },
-  { design: 'red-fuji', type: 'diamond' },
+  { design: 'steinlen-cat-cushion', type: 'diamond' },
 ];
 
 function squareCrop(c) {
@@ -34,9 +35,9 @@ function Example({ ex, t }) {
       if (cancelled) return;
       await new Promise((r) => setTimeout(r, 30));
       const pattern = ex.type === 'pbn'
-        ? buildPbn(src, 240, 240, 20, 'rect', 'balanced')
-        : buildGridPattern(src, 70, 70, 25, 'rect', 'balanced');
-      const img = renderRealistic(pattern, ex.type, ex.type === 'pbn' ? 2.5 : 8);
+        ? buildPbn(vivid(src), 320, 320, 25, 'rect', 'balanced')
+        : buildGridPattern(vivid(src), 160, 160, 60, 'rect', 'photo');
+      const img = renderRealistic(pattern, ex.type, ex.type === 'pbn' ? 2 : 4);
       const c = ref.current;
       if (!c || cancelled) return;
       c.width = img.width; c.height = img.height;

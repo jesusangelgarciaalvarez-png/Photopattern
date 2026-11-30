@@ -8,10 +8,11 @@ export const THEMES = ['winter', 'muertos', 'faith', 'japan', 'landscapes', 'ani
 export const LEVELS = ['easy', 'medium', 'hard'];
 
 /** Settings suggested for each difficulty (the user can still change them). */
+// Realistic artworks need enough stitches to read well: never below 100.
 export const LEVEL_SETTINGS = {
-  easy: { size: 'small', colors: 15, ease: 'easy' },
-  medium: { size: 'medium', colors: 25, ease: 'balanced' },
-  hard: { size: 'large', colors: 35, ease: 'detail' },
+  easy: { size: 'medium', colors: 35, ease: 'detail' },
+  medium: { size: 'large', colors: 50, ease: 'photo' },
+  hard: { size: 'custom', customSize: 200, colors: 70, ease: 'photo' },
 };
 
 export const DESIGNS = data.map((d) => ({

@@ -5,7 +5,15 @@ const SHAPES = [
   'disc', 'ring', 'square', 'box', 'tri', 'triO', 'diamond', 'diamondO', 'plus', 'x',
   'triD', 'triDO', 'ringDot', 'boxDot', 'halfBox', 'star', 'vbar', 'hbar', 'ringPlus', 'boxX',
 ];
-const LETTERS = 'ABCDEFGHKMNPRSTUVWYZ23456789'.split('');
+// Enough distinct symbols for 90+ colors; every character exists in jsPDF's
+// built-in Helvetica (WinAnsi) so it prints correctly.
+const LETTERS = [
+  ...'ABCDEFGHJKLMNPQRSTUVWXYZ',
+  ...'0123456789',
+  ...'abdefghjkmnqrtuy',
+  ...'#%&@+=?!$*<>~',
+  ...'§¶¤£¥©®°±µ¿¡«»',
+];
 
 export const SYMBOLS = [...SHAPES.map((s) => ({ shape: s })), ...LETTERS.map((ch) => ({ text: ch }))];
 

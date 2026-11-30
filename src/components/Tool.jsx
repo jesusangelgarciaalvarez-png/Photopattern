@@ -25,10 +25,10 @@ const STEPS = ['upload', 'background', 'settings', 'preview'];
 const defaultBg = { mode: 'keep', cutout: null, backdrop: 'cream', scale: 1, offX: 0, offY: 0 };
 const defaultSettings = (lang) => ({
   type: 'cross',
-  size: 'small',
-  customSize: 120,
-  colors: 25,
-  ease: 'balanced',
+  size: 'large',
+  customSize: 200,
+  colors: 50,
+  ease: 'photo',
   fabric: 14,
   drill: 'square',
   largePrint: false,
@@ -215,7 +215,15 @@ export default function Tool() {
 
   const updateSettings = (patch) => {
     if ('paper' in patch) paperTouched.current = true;
-    setSettings((s) => ({ ...s, ...patch }));
+    setSettings((s) => {
+      const next = { ...s, ...patch };
+      // Paint by numbers stays practical: at most 35 paints, no photo blending.
+      if (next.type === 'pbn') {
+        if (next.colors > 35) next.colors = 35;
+        if (next.ease === 'photo') next.ease = 'detail';
+      }
+      return next;
+    });
   };
 
   return (

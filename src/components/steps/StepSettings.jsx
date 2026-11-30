@@ -40,6 +40,7 @@ export default function StepSettings({ settings, update, pat, onBack, onNext, su
 
   // Custom size slider: update the label live, regenerate when the user pauses.
   const [custom, setCustom] = useState(settings.customSize || 120);
+  useEffect(() => { setCustom(settings.customSize || 120); }, [settings.customSize]);
   const timer = useRef(null);
   const onCustom = (v) => {
     setCustom(v);
@@ -60,6 +61,18 @@ export default function StepSettings({ settings, update, pat, onBack, onNext, su
       )}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div className="space-y-6">
+          <button
+            type="button"
+            onClick={() => update({ type: type === 'pbn' ? 'cross' : type, size: 'custom', customSize: 200, colors: 70, ease: 'photo' })}
+            data-testid="pro-preset"
+            className={`flex w-full items-start gap-3 rounded-2xl border-2 p-4 text-left transition ${settings.ease === 'photo' && settings.colors >= 50 ? 'border-brand bg-brand-soft/50' : 'border-dashed border-brand/50 bg-white hover:bg-brand-soft/30'}`}
+          >
+            <span className="text-2xl" aria-hidden="true">⭐</span>
+            <span>
+              <span className="block font-semibold">{t('settings.proTitle')}</span>
+              <span className="block text-sm text-muted">{t('settings.proDesc')}</span>
+            </span>
+          </button>
           <section>
             <SectionTitle>{t('settings.typeTitle')}</SectionTitle>
             <ChoiceCards
@@ -108,7 +121,7 @@ export default function StepSettings({ settings, update, pat, onBack, onNext, su
               label={t('settings.colorsTitle')}
               value={colors}
               onChange={(v) => update({ colors: v })}
-              options={[15, 25, 35].map((n) => ({ value: n, label: t('settings.colorsN', { n }) }))}
+              options={(type === 'pbn' ? [15, 25, 35] : [15, 25, 35, 50, 70, 90]).map((n) => ({ value: n, label: type === 'pbn' ? t('settings.colorsN', { n }) : String(n) }))}
             />
           </section>
 
@@ -118,7 +131,7 @@ export default function StepSettings({ settings, update, pat, onBack, onNext, su
               label={t('settings.easeTitle')}
               value={settings.ease}
               onChange={(v) => update({ ease: v })}
-              options={['detail', 'balanced', 'easy'].map((v) => ({ value: v, label: t(`settings.ease.${v}`) }))}
+              options={(type === 'pbn' ? ['detail', 'balanced', 'easy'] : ['photo', 'detail', 'balanced', 'easy']).map((v) => ({ value: v, label: t(`settings.ease.${v}`) }))}
             />
           </section>
 

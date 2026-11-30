@@ -8,20 +8,23 @@ const shade = ([r, g, b], t) => [Math.round(r * (1 - t)), Math.round(g * (1 - t)
 const css = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
 function stitchSprite(rgb, s) {
+  // A stitched area reads as solid color from a normal viewing distance, so
+  // the cell is filled with the thread color and the X adds only texture.
   const c = document.createElement('canvas');
   c.width = c.height = s;
   const g = c.getContext('2d');
+  g.fillStyle = css(shade(rgb, 0.04));
+  g.fillRect(0, 0, s, s);
+  if (s < 6) return c;
   g.lineCap = 'round';
-  const p = s * 0.1, w = s * 0.44;
+  const p = s * 0.12, w = s * 0.3;
   const leg = (x1, y1, x2, y2, col, lw) => {
     g.strokeStyle = col; g.lineWidth = lw;
     g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
   };
-  // bottom leg "\" then top leg "/" (as stitched)
-  leg(p, p, s - p, s - p, css(shade(rgb, 0.18)), w);
-  leg(p, p, s - p, s - p, css(tint(rgb, 0.12), 0.55), w * 0.35);
-  leg(s - p, p, p, s - p, css(shade(rgb, 0.08)), w);
-  leg(s - p * 1.2, p * 1.2, p * 1.2, s - p * 1.2, css(tint(rgb, 0.3), 0.6), w * 0.3);
+  leg(p, p, s - p, s - p, css(shade(rgb, 0.14), 0.7), w);
+  leg(s - p, p, p, s - p, css(tint(rgb, 0.14), 0.75), w);
+  leg(s - p * 1.4, p * 1.4, p * 1.4, s - p * 1.4, css(tint(rgb, 0.32), 0.45), w * 0.3);
   return c;
 }
 
@@ -29,7 +32,7 @@ function drillSprite(rgb, s, round) {
   const c = document.createElement('canvas');
   c.width = c.height = s;
   const g = c.getContext('2d');
-  const i = s * 0.06;
+  const i = s * 0.035;
   const grad = g.createRadialGradient(s * 0.38, s * 0.35, s * 0.05, s / 2, s / 2, s * 0.62);
   grad.addColorStop(0, css(tint(rgb, 0.45)));
   grad.addColorStop(0.55, css(rgb));
@@ -97,7 +100,7 @@ export function renderRealistic(pattern, type, cell, { drill = 'square' } = {}) 
   c.width = W * s; c.height = H * s;
   const ctx = c.getContext('2d');
   if (type === 'cross') aida(ctx, c.width, c.height, s);
-  else { ctx.fillStyle = '#3a3633'; ctx.fillRect(0, 0, c.width, c.height); }
+  else { ctx.fillStyle = '#6b6560'; ctx.fillRect(0, 0, c.width, c.height); }
   const sprites = palette.map((p) => (type === 'cross' ? stitchSprite(p.rgb, s) : drillSprite(p.rgb, s, drill === 'round')));
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {

@@ -65,6 +65,7 @@ export function estimatePages(pattern, settings, gift) {
   if (settings.type === 'pbn') {
     return giftPage + 1 + (pattern.palette.length > 16 ? 1 : 0) + planPbnTiles(pattern.width, pattern.height, pbnSheets(settings)).tiles.length;
   }
-  const legendPages = pattern.palette.length > 40 ? 1 : 0;
+  const n = pattern.palette.length;
+  const legendPages = n > 40 ? Math.ceil((n - 40) / 90) : 0;
   return giftPage + 1 + legendPages + planGridPages(pattern.width, pattern.height, settings.largePrint).sections.length;
 }

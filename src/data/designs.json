@@ -10,16 +10,6 @@
   "added": "2026-11-30"
  },
  {
-  "id": "niagara-winter",
-  "theme": "winter",
-  "artist": "Jasper Francis Cropsey",
-  "title": "Niagara Falls in Winter",
-  "date": "",
-  "museum": "Art Institute of Chicago",
-  "level": "easy",
-  "added": "2026-11-30"
- },
- {
   "id": "hiroshige-snow-bridge",
   "theme": "winter",
   "artist": "Utagawa Hiroshige",
@@ -37,16 +27,6 @@
   "date": "c. 1833/34",
   "museum": "Art Institute of Chicago",
   "level": "medium",
-  "added": "2026-11-30"
- },
- {
-  "id": "pissarro-snow",
-  "theme": "winter",
-  "artist": "Camille Pissarro",
-  "title": "Rabbit Warren at Pontoise, Snow",
-  "date": "1879",
-  "museum": "Art Institute of Chicago",
-  "level": "hard",
   "added": "2026-11-30"
  },
  {
@@ -97,26 +77,6 @@
   "date": "1507–10",
   "museum": "Art Institute of Chicago",
   "level": "hard",
-  "added": "2026-11-30"
- },
- {
-  "id": "christmas-time-baxter",
-  "theme": "winter",
-  "artist": "George Baxter",
-  "title": "Christmas Time",
-  "date": "1859",
-  "museum": "Art Institute of Chicago",
-  "level": "easy",
-  "added": "2026-11-30"
- },
- {
-  "id": "calavera-revolucionaria",
-  "theme": "muertos",
-  "artist": "José Guadalupe Posada",
-  "title": "Revolutionary Calavera",
-  "date": "c. 1910",
-  "museum": "Art Institute of Chicago",
-  "level": "easy",
   "added": "2026-11-30"
  },
  {
@@ -240,16 +200,6 @@
   "added": "2026-11-30"
  },
  {
-  "id": "kuniyoshi-warrior",
-  "theme": "japan",
-  "artist": "Utagawa Kuniyoshi",
-  "title": "Lu Zhishen, Originally Named Lu Da",
-  "date": "c. 1827",
-  "museum": "Art Institute of Chicago",
-  "level": "hard",
-  "added": "2026-11-30"
- },
- {
   "id": "samurai-servant",
   "theme": "japan",
   "artist": "Ippitsusai Buncho",
@@ -267,16 +217,6 @@
   "date": "c. 1797",
   "museum": "Art Institute of Chicago",
   "level": "medium",
-  "added": "2026-11-30"
- },
- {
-  "id": "courtesan-kitten",
-  "theme": "japan",
-  "artist": "Nishikawa Sukenobu 西川祐信",
-  "title": "Courtesan with a Kitten",
-  "date": "early 18th century",
-  "museum": "The Metropolitan Museum of Art",
-  "level": "easy",
   "added": "2026-11-30"
  },
  {
@@ -327,26 +267,6 @@
   "date": "1909",
   "museum": "Art Institute of Chicago",
   "level": "medium",
-  "added": "2026-11-30"
- },
- {
-  "id": "girl-with-dog",
-  "theme": "animals",
-  "artist": "Sir Henry Raeburn",
-  "title": "Eleanor Margaret Gibson-Carmichael",
-  "date": "1802–03",
-  "museum": "Art Institute of Chicago",
-  "level": "easy",
-  "added": "2026-11-30"
- },
- {
-  "id": "setter-dog",
-  "theme": "animals",
-  "artist": "Thomas Doughty",
-  "title": "Landscape with Dog",
-  "date": "",
-  "museum": "Art Institute of Chicago",
-  "level": "easy",
   "added": "2026-11-30"
  },
  {
@@ -420,16 +340,6 @@
   "added": "2026-11-30"
  },
  {
-  "id": "audubon-deer",
-  "theme": "animals",
-  "artist": "John Woodhouse Audubon",
-  "title": "Cervus Virginianus",
-  "date": "1848",
-  "museum": "Art Institute of Chicago",
-  "level": "easy",
-  "added": "2026-11-30"
- },
- {
   "id": "prancing-horse",
   "theme": "animals",
   "artist": "Follower of Jean Louis André Théodore Géricault",
@@ -485,16 +395,6 @@
   "artist": "Martin Johnson Heade",
   "title": "Magnolias on Light Blue Velvet Cloth",
   "date": "1885–95",
-  "museum": "Art Institute of Chicago",
-  "level": "medium",
-  "added": "2026-11-30"
- },
- {
-  "id": "redon-still-life",
-  "theme": "flowers",
-  "artist": "Odilon Redon",
-  "title": "Still Life with Flowers",
-  "date": "1905",
   "museum": "Art Institute of Chicago",
   "level": "medium",
   "added": "2026-11-30"
@@ -567,16 +467,6 @@
   "date": "ca. 1810",
   "museum": "The Metropolitan Museum of Art",
   "level": "easy",
-  "added": "2026-11-30"
- },
- {
-  "id": "monet-flowers",
-  "theme": "flowers",
-  "artist": "Claude Monet",
-  "title": "Spring Flowers",
-  "date": "1864",
-  "museum": "Cleveland Museum of Art",
-  "level": "medium",
   "added": "2026-11-30"
  },
  {
@@ -670,40 +560,10 @@
   "added": "2026-11-30"
  },
  {
-  "id": "cole-niagara",
-  "theme": "landscapes",
-  "artist": "Thomas Cole",
-  "title": "Distant View of Niagara Falls",
-  "date": "1830",
-  "museum": "Art Institute of Chicago",
-  "level": "easy",
-  "added": "2026-11-30"
- },
- {
-  "id": "church-cotopaxi",
-  "theme": "landscapes",
-  "artist": "Frederic Edwin Church",
-  "title": "View of Cotopaxi",
-  "date": "1857",
-  "museum": "Art Institute of Chicago",
-  "level": "easy",
-  "added": "2026-11-30"
- },
- {
   "id": "capri",
   "theme": "landscapes",
   "artist": "Jean Achille Benouville",
   "title": "Capri",
-  "date": "",
-  "museum": "Cleveland Museum of Art",
-  "level": "easy",
-  "added": "2026-11-30"
- },
- {
-  "id": "autumn-adirondacks",
-  "theme": "landscapes",
-  "artist": "William Hart",
-  "title": "Autumn Scene in the Adirondacks",
   "date": "",
   "museum": "Cleveland Museum of Art",
   "level": "easy",
