@@ -1,35 +1,53 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../../i18n/index.jsx';
-import { Button, ChoiceCards, Segmented, NavBar, Spinner, SectionTitle } from '../ui.jsx';
+import { Button, ChoiceCards, Segmented, NavBar, Spinner, SectionTitle, Slider } from '../ui.jsx';
 import { renderColorImage, renderPbnOutline } from '../../lib/render.js';
-import { estimatePages } from '../../lib/layout.js';
+import { renderRealistic } from '../../lib/realistic.js';
+import { estimatePages, baseSize, CUSTOM_MIN, CUSTOM_MAX } from '../../lib/layout.js';
+import { finishedSize, FABRICS } from '../../lib/materials.js';
 
-export function PatternThumb({ pattern, type, className = '' }) {
+/** Static preview: chart colors or the realistic "how it will look" render. */
+export function PatternThumb({ pattern, type, mode = 'real', drill, className = '' }) {
   const ref = useRef(null);
   useEffect(() => {
     const c = ref.current;
     if (!c || !pattern) return;
-    const ctx = c.getContext('2d');
-    if (type === 'pbn') {
+    let img;
+    if (mode === 'real') {
+      const cell = type === 'pbn' ? Math.max(1, 700 / pattern.width) : Math.max(4, Math.min(14, Math.round(900 / pattern.width)));
+      img = renderRealistic(pattern, type, cell, { drill });
+    } else if (type === 'pbn') {
       const scale = Math.max(1, Math.round(640 / pattern.width));
-      const img = renderPbnOutline(pattern, { x: 0, y: 0, w: pattern.width, h: pattern.height }, scale, { fill: true, fillAlpha: 0.85, line: [90, 90, 90] });
-      c.width = img.width; c.height = img.height;
-      ctx.drawImage(img, 0, 0);
+      img = renderPbnOutline(pattern, { x: 0, y: 0, w: pattern.width, h: pattern.height }, scale, { fill: true, fillAlpha: 0.85, line: [90, 90, 90] });
     } else {
-      const px = Math.max(1, Math.round(600 / pattern.width));
-      const img = renderColorImage(pattern, px);
-      c.width = img.width; c.height = img.height;
-      ctx.drawImage(img, 0, 0);
+      img = renderColorImage(pattern, Math.max(1, Math.round(600 / pattern.width)));
     }
-  }, [pattern, type]);
+    c.width = img.width; c.height = img.height;
+    c.getContext('2d').drawImage(img, 0, 0);
+  }, [pattern, type, mode, drill]);
   return <canvas ref={ref} className={`block h-auto w-full ${className}`} />;
 }
 
+const fmt = (n, lang) => n.toLocaleString(lang, { maximumFractionDigits: 1 });
+
 export default function StepSettings({ settings, update, pat, onBack, onNext }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { type, size, colors } = settings;
   const p = pat.pattern;
   const typeIcons = { cross: '🧵', pbn: '🎨', diamond: '💎' };
+  const [mode, setMode] = useState('real');
+
+  // Custom size slider: update the label live, regenerate when the user pauses.
+  const [custom, setCustom] = useState(settings.customSize || 120);
+  const timer = useRef(null);
+  const onCustom = (v) => {
+    setCustom(v);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => update({ customSize: v }), 350);
+  };
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const fs = p && type !== 'pbn' ? finishedSize(p, type, settings) : null;
 
   return (
     <div>
@@ -47,20 +65,36 @@ export default function StepSettings({ settings, update, pat, onBack, onNext }) 
               }))}
             />
           </section>
+
           <section>
             <SectionTitle>{t('settings.sizeTitle')}</SectionTitle>
             <ChoiceCards
               name={t('settings.sizeTitle')}
               value={size}
               onChange={(v) => update({ size: v })}
-              cols="grid-cols-3"
-              options={['small', 'medium', 'large'].map((v) => ({
+              cols="grid-cols-2 sm:grid-cols-4"
+              options={['small', 'medium', 'large', 'custom'].map((v) => ({
                 value: v,
                 title: t(`settings.sizes.${v}.name`),
-                desc: type === 'pbn' ? t(`settings.pbnSizes.${v}`) : `${t(`settings.sizes.${v}.grid`)} · ${t(`settings.sizes.${v}.pages`)}`,
+                desc: type === 'pbn' && v !== 'custom'
+                  ? t(`settings.pbnSizes.${v}`)
+                  : `${t(`settings.sizes.${v}.grid`)} · ${t(`settings.sizes.${v}.pages`)}`,
               }))}
             />
+            {size === 'custom' && (
+              <div className="mt-3 rounded-2xl border border-line p-4">
+                <Slider
+                  label={t('settings.customLabel', { n: custom })}
+                  value={custom}
+                  min={CUSTOM_MIN}
+                  max={CUSTOM_MAX}
+                  step={10}
+                  onChange={onCustom}
+                />
+              </div>
+            )}
           </section>
+
           <section>
             <SectionTitle hint={t('settings.colorsHint')}>{t('settings.colorsTitle')}</SectionTitle>
             <Segmented
@@ -70,7 +104,40 @@ export default function StepSettings({ settings, update, pat, onBack, onNext }) 
               options={[15, 25, 35].map((n) => ({ value: n, label: t('settings.colorsN', { n }) }))}
             />
           </section>
+
+          <section>
+            <SectionTitle hint={t('settings.easeHint')}>{t('settings.easeTitle')}</SectionTitle>
+            <Segmented
+              label={t('settings.easeTitle')}
+              value={settings.ease}
+              onChange={(v) => update({ ease: v })}
+              options={['detail', 'balanced', 'easy'].map((v) => ({ value: v, label: t(`settings.ease.${v}`) }))}
+            />
+          </section>
+
           <div className="flex flex-wrap gap-x-8 gap-y-5">
+            {type === 'cross' && (
+              <section>
+                <SectionTitle>{t('settings.fabricTitle')}</SectionTitle>
+                <Segmented
+                  label={t('settings.fabricTitle')}
+                  value={settings.fabric}
+                  onChange={(v) => update({ fabric: v })}
+                  options={FABRICS.map((n) => ({ value: n, label: t('settings.fabricN', { n }) }))}
+                />
+              </section>
+            )}
+            {type === 'diamond' && (
+              <section>
+                <SectionTitle>{t('settings.drillTitle')}</SectionTitle>
+                <Segmented
+                  label={t('settings.drillTitle')}
+                  value={settings.drill}
+                  onChange={(v) => update({ drill: v })}
+                  options={[{ value: 'square', label: t('settings.drillSquare') }, { value: 'round', label: t('settings.drillRound') }]}
+                />
+              </section>
+            )}
             <section>
               <SectionTitle>{t('settings.paperTitle')}</SectionTitle>
               <Segmented
@@ -92,12 +159,34 @@ export default function StepSettings({ settings, update, pat, onBack, onNext }) 
               </section>
             )}
           </div>
+
+          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-line p-4">
+            <input
+              type="checkbox"
+              className="mt-1 h-5 w-5 accent-brand"
+              checked={!!settings.largePrint}
+              onChange={(e) => update({ largePrint: e.target.checked })}
+              data-testid="large-print"
+            />
+            <span>
+              <span className="block font-semibold">🔍 {t('settings.largePrint')}</span>
+              <span className="block text-sm text-muted">{t('settings.largePrintHint')}</span>
+            </span>
+          </label>
         </div>
 
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <p className="mb-2 text-sm font-semibold">{t('settings.livePreview')}</p>
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <p className="text-sm font-semibold">{t('settings.livePreview')}</p>
+            <Segmented
+              label={t('settings.livePreview')}
+              value={mode}
+              onChange={setMode}
+              options={[{ value: 'real', label: t('preview.viewReal') }, { value: 'chart', label: t('preview.viewChart') }]}
+            />
+          </div>
           <div className="relative overflow-hidden rounded-2xl border border-line bg-paper">
-            {p ? <PatternThumb pattern={p} type={type} className="pixelated" /> : <div className="aspect-square" />}
+            {p ? <PatternThumb pattern={p} type={type} mode={mode} drill={settings.drill} className={mode === 'chart' ? 'pixelated' : ''} /> : <div className="aspect-square" />}
             {pat.busy && (
               <div className="absolute inset-0 grid place-items-center bg-white/60">
                 <Spinner className="h-8 w-8 text-brand" />
@@ -105,12 +194,21 @@ export default function StepSettings({ settings, update, pat, onBack, onNext }) 
             )}
           </div>
           {p && (
-            <p className="mt-2 text-sm text-muted" data-testid="summary">
-              {type === 'pbn'
-                ? t('settings.summaryPbn', { colors: p.palette.length, regions: p.regions.length, pages: estimatePages(p, type, size) })
-                : t('settings.summary', { w: p.width, h: p.height, colors: p.palette.length, pages: estimatePages(p, type, size) })}
-            </p>
+            <div className="mt-2 space-y-1 text-sm text-muted">
+              <p data-testid="summary">
+                {type === 'pbn'
+                  ? t('settings.summaryPbn', { colors: p.palette.length, regions: p.regions.length, pages: estimatePages(p, settings) })
+                  : t('settings.summary', { w: p.width, h: p.height, colors: p.palette.length, pages: estimatePages(p, settings) })}
+              </p>
+              {fs && (
+                <p className="font-medium text-ink" data-testid="finished-size">
+                  {t('settings.finished', { w: fmt(fs.cm[0], lang), h: fmt(fs.cm[1], lang), wi: fmt(fs.in[0], lang), hi: fmt(fs.in[1], lang) })}
+                </p>
+              )}
+              <p className="text-xs">✨ {t('settings.subjectNote')}</p>
+            </div>
           )}
+          <span className="hidden">{baseSize(settings)}</span>
         </aside>
       </div>
 
@@ -121,4 +219,3 @@ export default function StepSettings({ settings, update, pat, onBack, onNext }) 
     </div>
   );
 }
-

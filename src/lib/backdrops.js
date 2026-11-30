@@ -156,6 +156,98 @@ function vignette(ctx, w, h) {
   ctx.strokeRect(m, m, w - 2 * m, h - 2 * m);
 }
 
+
+// ---- seasonal backdrops
+function xmasPlaid(ctx, w, h) {
+  ctx.fillStyle = '#B83A3A';
+  ctx.fillRect(0, 0, w, h);
+  const u = w / 8;
+  ctx.fillStyle = 'rgba(30,70,45,0.45)';
+  for (let x = 0; x < w; x += u * 2) ctx.fillRect(x, 0, u * 0.9, h);
+  for (let y = 0; y < h; y += u * 2) ctx.fillRect(0, y, w, u * 0.9);
+  ctx.fillStyle = 'rgba(255,235,200,0.25)';
+  for (let x = u * 0.45; x < w; x += u * 2) ctx.fillRect(x, 0, u * 0.06, h);
+  for (let y = u * 0.45; y < h; y += u * 2) ctx.fillRect(0, y, w, u * 0.06);
+  // soft light center so the subject stands out
+  const g = ctx.createRadialGradient(w / 2, h / 2, w * 0.1, w / 2, h / 2, w * 0.75);
+  g.addColorStop(0, 'rgba(255,240,225,0.35)');
+  g.addColorStop(1, 'rgba(60,10,10,0.25)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+  const r = rng(31);
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  for (let i = 0; i < 40; i++) {
+    const x = r() * w, y = r() * h, s = w * (0.004 + r() * 0.008);
+    ctx.beginPath(); ctx.arc(x, y, s, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+function papelPicadoBg(ctx, w, h) {
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, '#4C2A85');
+  g.addColorStop(1, '#6A3FA0');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+  const cols = ['#E64980', '#F76707', '#12B886', '#FAB005', '#228BE6', '#BE4BDB'];
+  const n = 6, fw = w / n, fh = h * 0.16;
+  ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+  ctx.lineWidth = Math.max(1, w / 300);
+  ctx.beginPath(); ctx.moveTo(0, h * 0.02); ctx.quadraticCurveTo(w / 2, h * 0.06, w, h * 0.02); ctx.stroke();
+  for (let i = 0; i < n; i++) {
+    const x = i * fw + fw * 0.06, y = h * 0.03 + Math.sin(((i + 0.5) / n) * Math.PI) * h * 0.025;
+    ctx.fillStyle = cols[i % cols.length];
+    ctx.beginPath();
+    ctx.moveTo(x, y); ctx.lineTo(x + fw * 0.88, y); ctx.lineTo(x + fw * 0.88, y + fh);
+    for (let k = 4; k >= 0; k--) ctx.lineTo(x + (fw * 0.88 * k) / 5 + (k % 2 ? 0 : fw * 0.09), y + fh - (k % 2 ? 0 : fh * 0.1));
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(76,42,133,0.9)';
+    ctx.beginPath(); ctx.arc(x + fw * 0.44, y + fh * 0.45, fw * 0.12, 0, Math.PI * 2); ctx.fill();
+  }
+  const r = rng(17);
+  for (let i = 0; i < 26; i++) {
+    ctx.fillStyle = r() > 0.4 ? '#F76707' : '#FAB005';
+    ctx.beginPath();
+    ctx.ellipse(r() * w, h * 0.3 + r() * h * 0.7, w * 0.012, w * 0.02, r() * Math.PI, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function heartsBg(ctx, w, h) {
+  solid('#F8C8D2', '#FDE8EC')(ctx, w, h);
+  const r = rng(8);
+  const heart = (x, y, s) => {
+    ctx.beginPath();
+    ctx.moveTo(x, y + s * 0.3);
+    ctx.bezierCurveTo(x, y, x - s * 0.5, y, x - s * 0.5, y + s * 0.3);
+    ctx.bezierCurveTo(x - s * 0.5, y + s * 0.6, x, y + s * 0.8, x, y + s);
+    ctx.bezierCurveTo(x, y + s * 0.8, x + s * 0.5, y + s * 0.6, x + s * 0.5, y + s * 0.3);
+    ctx.bezierCurveTo(x + s * 0.5, y, x, y, x, y + s * 0.3);
+    ctx.fill();
+  };
+  for (let i = 0; i < 34; i++) {
+    ctx.fillStyle = ['rgba(230,73,128,0.55)', 'rgba(250,82,82,0.45)', 'rgba(255,255,255,0.7)'][i % 3];
+    heart(r() * w, r() * h, w * (0.03 + r() * 0.05));
+  }
+}
+
+function autumnBg(ctx, w, h) {
+  solid('#E8B36B', '#F6D7A7')(ctx, w, h);
+  const r = rng(12);
+  const cols = ['#C2410C', '#D97706', '#B45309', '#9A3412', '#EAB308'];
+  for (let i = 0; i < 40; i++) {
+    const x = r() * w, y = r() * h, s = w * (0.025 + r() * 0.035);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(r() * Math.PI * 2);
+    ctx.fillStyle = cols[i % cols.length];
+    ctx.globalAlpha = 0.75;
+    ctx.beginPath();
+    ctx.moveTo(0, -s); ctx.quadraticCurveTo(s * 0.8, -s * 0.2, 0, s); ctx.quadraticCurveTo(-s * 0.8, -s * 0.2, 0, -s);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
 export const BACKDROP_GROUPS = [
   {
     id: 'solid',
@@ -182,6 +274,15 @@ export const BACKDROP_GROUPS = [
       { id: 'bokeh', render: bokehForest },
       { id: 'floral', render: floralHalo },
       { id: 'vignette', render: vignette },
+    ],
+  },
+  {
+    id: 'seasonal',
+    items: [
+      { id: 'xmas', render: xmasPlaid },
+      { id: 'muertos', render: papelPicadoBg },
+      { id: 'hearts', render: heartsBg },
+      { id: 'autumn', render: autumnBg },
     ],
   },
 ];
@@ -214,6 +315,12 @@ export function composite(cutout, backdropId, { scale = 1, offX = 0, offY = 0 } 
   const c = renderBackdrop(backdropId, w, h);
   const ctx = c.getContext('2d');
   const sw = w * scale, sh = h * scale;
-  ctx.drawImage(cutout, (w - sw) / 2 + offX * w, (h - sh) / 2 + offY * h, sw, sh);
+  const x = (w - sw) / 2 + offX * w, y = (h - sh) / 2 + offY * h;
+  ctx.drawImage(cutout, x, y, sw, sh);
+  // Subject layer (alpha) for "importance" weighting of colors.
+  const subj = document.createElement('canvas');
+  subj.width = w; subj.height = h;
+  subj.getContext('2d').drawImage(cutout, x, y, sw, sh);
+  c.__subject = subj;
   return c;
 }

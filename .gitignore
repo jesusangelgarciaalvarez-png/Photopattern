@@ -3,3 +3,5 @@ dist/
 e2e-output/
 .DS_Store
 *.log
+.wrangler/
+wrangler.toml

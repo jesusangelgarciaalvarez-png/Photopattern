@@ -37,6 +37,40 @@ Modo demo (simula el pago, sin cobrar): abre `http://localhost:5173/?demo=1`.
 rápido el quitafondos). Las páginas `/privacy`, `/terms` y `/refund` funcionan
 sin configuración extra.
 
+## Catálogo de diseños listos
+
+`src/lib/designs.js` contiene el catálogo:
+- **Ilustraciones originales** dibujadas en código (Navidad, Día de Muertos, paisajes, animales, flores, amor).
+- **Obras maestras de dominio público (CC0)**, imágenes en `public/designs/`. Todas vienen de colecciones
+  de acceso abierto con licencia CC0 (uso comercial permitido, sin atribución obligatoria; igual las citamos):
+  - Art Institute of Chicago: Monet *Sandvika, Norway*; Cropsey *Niagara Falls in Winter*; Symons *The Winter Sun*; Doughty *Landscape with Dog*.
+  - Cleveland Museum of Art: Monet *Low Tide at Pourville*, *Gardener's House at Antibes*, *Spring Flowers*;
+    Hart *Autumn Scene in the Adirondacks*; Cole *View of Schroon Mountain*; Benouville *Capri*;
+    Gérôme *Lion on the Watch*; Bonheur *Stag Lying Down*, *Wild Boars in the Snow*; *Bird on a Flowering Branch*;
+    Bosschaert *Flowers in a Glass*; Verelst *Flowers in a Vase*; Redon *Vase of Flowers*.
+
+**Agregar un diseño nuevo:** añade una entrada con `id`, `theme` y `added: 'AAAA-MM-DD'` (fecha de publicación),
+y su nombre en `designs.<id>` dentro de los 3 archivos de idioma. Durante 14 días aparece con la etiqueta "Nuevo"
+y cuenta para el aviso "Nuevos diseños cada semana". Regla: solo diseños propios o de dominio público (CC0),
+nunca personajes con licencia.
+
+## Estadísticas del catálogo (calificación, populares y retiro automático) — preparado, apagado
+
+Cuenta de forma **anónima** cuántas veces cada diseño se elige, se compra o recibe "me gusta". Solo guarda el
+nombre del diseño y la fecha: nada de fotos, cookies ni IPs. Con eso:
+- la pestaña **Populares** y la etiqueta 🔥 muestran lo que más se compra;
+- un diseño con más de 90 días publicado y **sin compras en los últimos 90 días se oculta solo** (no se borra).
+
+Para activarlo en Cloudflare:
+1. `npx wrangler d1 create photopattern-stats` (crea la base de datos gratuita D1).
+2. `npx wrangler d1 execute photopattern-stats --remote --file=functions/schema.sql`
+3. En el proyecto de Pages → **Settings → Bindings → D1**: nombre de variable `DB` → base `photopattern-stats`.
+4. Variable de entorno de build `VITE_STATS_ENABLED` = `true` y volver a desplegar.
+
+Las funciones están en `functions/api/` (Cloudflare Pages Functions). Para probar en tu computadora:
+`cp wrangler.example.toml wrangler.toml`, `npm run build`, aplicar el esquema con `--local` y
+`npx wrangler pages dev dist`.
+
 ## Activar los cobros (falta)
 
 Hoy solo existe el punto de integración (`src/lib/payment.js`): estado

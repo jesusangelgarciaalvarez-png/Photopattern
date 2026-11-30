@@ -8,7 +8,8 @@
     "pricing": "Precios",
     "faq": "Preguntas",
     "cta": "Crear mi patrón",
-    "language": "Idioma"
+    "language": "Idioma",
+    "catalog": "Diseños"
   },
   "hero": {
     "eyebrow": "Punto de cruz · Pintura por números · Diamond painting",
@@ -71,7 +72,8 @@
     "groups": {
       "solid": "Colores lisos y pasteles suaves",
       "texture": "Texturas artísticas",
-      "minimal": "Fondos minimalistas para manualidades"
+      "minimal": "Fondos minimalistas para manualidades",
+      "seasonal": "De temporada y fiestas"
     },
     "backdrops": {
       "cream": "Crema cálido",
@@ -85,7 +87,11 @@
       "gradient": "Degradado pastel",
       "bokeh": "Bosque con bokeh suave",
       "floral": "Halo floral minimalista",
-      "vignette": "Marco viñeta clásico"
+      "vignette": "Marco viñeta clásico",
+      "xmas": "Cuadros navideños",
+      "muertos": "Papel picado",
+      "hearts": "Corazones",
+      "autumn": "Hojas de otoño"
     },
     "adjust": "Ajusta tu sujeto",
     "scale": "Tamaño",
@@ -126,6 +132,11 @@
         "name": "Grande",
         "grid": "150 × 150",
         "pages": "9 páginas"
+      },
+      "custom": {
+        "name": "A medida",
+        "grid": "40–250",
+        "pages": "tú eliges"
       }
     },
     "pbnSizes": {
@@ -144,7 +155,24 @@
     "styleBw": "Blanco y negro",
     "livePreview": "Vista previa en vivo",
     "summary": "{w} × {h} · {colors} colores · unas {pages} páginas de PDF",
-    "summaryPbn": "{colors} colores · {regions} zonas · unas {pages} páginas de PDF"
+    "summaryPbn": "{colors} colores · {regions} zonas · unas {pages} páginas de PDF",
+    "customLabel": "Lado más largo: {n} cuadros",
+    "easeTitle": "Detalle o facilidad",
+    "easeHint": "Más fácil = menos puntadas sueltas y zonas diminutas: se hace más rápido y relajado.",
+    "ease": {
+      "detail": "Más detalle",
+      "balanced": "Equilibrado",
+      "easy": "Más fácil"
+    },
+    "fabricTitle": "Tela Aida",
+    "fabricN": "{n} hilos",
+    "drillTitle": "Forma del diamante",
+    "drillSquare": "Cuadrado 2,5 mm",
+    "drillRound": "Redondo 2,8 mm",
+    "finished": "Tamaño final: {w} × {h} cm ({wi} × {hi} in)",
+    "largePrint": "Letra grande",
+    "largePrintHint": "Cuadros y números más grandes, más fáciles de leer (más páginas).",
+    "subjectNote": "Los colores se eligen para conservar el detalle donde más importa: tu sujeto."
   },
   "preview": {
     "processed": "Tu foto",
@@ -178,7 +206,20 @@
     "copyList": "Copiar lista de compras",
     "copied": "¡Copiada!",
     "watermark": "VISTA PREVIA",
-    "generating": "Generando…"
+    "generating": "Generando…",
+    "viewChart": "Cuadrícula",
+    "viewReal": "Así se verá",
+    "edit": "Editar",
+    "editTitle": "Cambiar el color {label}",
+    "replaceWith": "Reemplazar por un color DMC parecido",
+    "mergeInto": "Fusionar con otro color de este patrón",
+    "difference": "diferencia {d}",
+    "undoEdits": "Deshacer cambios de color",
+    "editsCount": "{n} cambio(s) de color",
+    "share": "Descargar imagen para compartir",
+    "fabricBuy": "Tela que debes comprar: Aida de {ct} hilos, {w} × {h} cm ({wi} × {hi} in), con márgenes.",
+    "canvasBuy": "Lienzo: {w} × {h} cm ({wi} × {hi} in) · unas {bags} bolsitas de 200 diamantes.",
+    "skeinsTotal": "{n} madejas en total"
   },
   "unlock": {
     "title": "Descarga tu PDF imprimible",
@@ -230,10 +271,11 @@
       "price": "4,99 USD",
       "unit": "pago único",
       "features": [
-        "1 foto",
+        "1 foto o diseño",
         "Catálogo de fondos",
         "PDF de varias páginas",
-        "Guía DMC / de colores"
+        "Guía DMC / de colores",
+        "Vista realista y edición de colores"
       ]
     },
     "bundle": {
@@ -243,6 +285,7 @@
       "badge": "Mejor precio",
       "features": [
         "3 patrones",
+        "Combina manualidades y diseños",
         "Todo lo del individual",
         "Nunca caduca",
         "Ahorra un 20 %"
@@ -264,6 +307,14 @@
       {
         "q": "¿Qué pasa con mis fotos?",
         "a": "Nada sale de tu dispositivo. El recorte, la eliminación del fondo, el emparejamiento de colores y el PDF se hacen dentro de tu navegador. Nunca subimos, guardamos ni vemos tus fotos."
+      },
+      {
+        "q": "¿De dónde vienen los diseños listos?",
+        "a": "De dos fuentes: ilustraciones originales dibujadas por PhotoPattern y obras maestras de dominio público (CC0) de museos como el Art Institute de Chicago y el Museo de Arte de Cleveland: paisajes, animales y flores realistas. Cada semana llegan diseños nuevos."
+      },
+      {
+        "q": "¿Puedo ajustar el resultado?",
+        "a": "Sí. Elige más detalle o un patrón más fácil, cambia cualquier hilo por un color DMC parecido, fusiona colores, elige un tamaño a medida, el tipo de tela y letra grande para leerlo mejor. La vista realista te muestra cómo quedará antes de pagar."
       },
       {
         "q": "¿Qué necesito para pintar por números?",
@@ -301,7 +352,11 @@
         },
         {
           "h": "Datos guardados en tu dispositivo",
-          "p": "Guardamos tu preferencia de idioma y, tras una compra, tus créditos de patrón en el almacenamiento local de tu navegador. Puedes borrarlos cuando quieras desde la configuración del navegador."
+          "p": "Guardamos en tu navegador tu idioma, los diseños que te gustan y, tras una compra, tus créditos de patrón. Tu último proyecto (foto y ajustes) también se guarda solo en este navegador para que puedas continuar después; «Empezar de nuevo» lo borra. Puedes borrarlo todo desde la configuración del navegador."
+        },
+        {
+          "h": "Estadísticas anónimas de diseños",
+          "p": "Para mostrar los diseños populares y renovar el catálogo, contamos cuántas veces se elige, se marca con «me gusta» o se compra cada diseño listo. Solo se registra el nombre del diseño y la fecha: sin fotos, sin cookies, sin direcciones IP y nada que te identifique."
         },
         {
           "h": "Pagos",
@@ -429,11 +484,148 @@
     "pbnJoin": "Recorta y pega la franja sombreada debajo de la hoja siguiente.",
     "glue": "solapar / pegar",
     "pageOf": "Página {n} de {total}",
-    "watermark": "VISTA PREVIA · photopattern.org"
+    "watermark": "VISTA PREVIA · photopattern.org",
+    "giftTitle": "Un regalo hecho a mano",
+    "giftFor": "Para",
+    "giftFrom": "De",
+    "giftFooter": "Hecho con cariño · photopattern.org",
+    "finishedOn": "Tamaño final en Aida de {ct} hilos",
+    "otherCounts": "Otras telas: {list}",
+    "fabricBuy": "Tela que debes comprar (con márgenes)",
+    "canvasBuy": "Lienzo (con márgenes)",
+    "bags": "Bolsitas de diamantes (200 c/u)",
+    "totalSkeins": "Madejas en total"
   },
   "lang": {
     "en": "English",
     "es": "Español",
     "fr": "Français"
+  },
+  "gift": {
+    "title": "Hazlo un regalo",
+    "desc": "Añade una página de dedicatoria al inicio del PDF.",
+    "to": "Para",
+    "from": "De",
+    "message": "Mensaje",
+    "toPh": "p. ej. Abuela Rosa",
+    "fromPh": "Tu nombre",
+    "messagePh": "Unas palabras para quien lo recibirá…"
+  },
+  "resume": {
+    "title": "¿Seguir con tu último patrón?",
+    "desc": "Lo guardamos solo en este dispositivo.",
+    "continue": "Continuar",
+    "discard": "Empezar uno nuevo"
+  },
+  "examples": {
+    "title": "Ejemplos reales",
+    "subtitle": "Hechos en segundos con diseños de nuestro catálogo, sin retoques. Toca uno para probarlo.",
+    "generating": "Creando ejemplos…"
+  },
+  "why": {
+    "title": "Por qué PhotoPattern",
+    "subtitle": "Todo lo que necesitas para pasar de la foto a la pieza terminada.",
+    "items": [
+      {
+        "title": "Tres manualidades en un solo sitio",
+        "text": "Punto de cruz, pintura por números y diamond painting, con códigos reales de hilo y diamante DMC."
+      },
+      {
+        "title": "Míralo antes de pagar",
+        "text": "Una vista previa gratis y realista de la pieza terminada sobre tela, lienzo o diamantes."
+      },
+      {
+        "title": "Fácil de bordar",
+        "text": "Limpiamos puntadas sueltas y zonas diminutas. Tú eliges: más detalle o más facilidad."
+      },
+      {
+        "title": "Recetas exactas de pintura",
+        "text": "La pintura por números incluye una guía de mezcla con solo 7 colores acrílicos básicos."
+      },
+      {
+        "title": "Edita tus colores",
+        "text": "Cambia cualquier hilo por un tono DMC parecido o fusiona dos colores con un toque."
+      },
+      {
+        "title": "Cuadrículas fáciles de imprimir",
+        "text": "Números cada 10 cuadros, marcas de solapamiento y unión, opción en blanco y negro y letra grande."
+      },
+      {
+        "title": "Ideal para regalar",
+        "text": "Formas redonda y ovalada, fondos suaves y una página de dedicatoria en el PDF."
+      },
+      {
+        "title": "Privado de verdad",
+        "text": "Tu foto nunca sale de tu dispositivo. No necesitas cuenta."
+      }
+    ]
+  },
+  "catalog": {
+    "title": "Diseños listos para usar",
+    "subtitle": "Diseños originales de PhotoPattern, sin necesidad de foto. Elige uno y hazlo tuyo en cualquier manualidad.",
+    "weekly": "Nuevos diseños cada semana",
+    "banner": "✨ Nuevos diseños cada semana · Esta semana: {n} nuevos",
+    "bannerCta": "Verlos",
+    "choose": "Elegir un diseño listo",
+    "use": "Usar este diseño",
+    "like": "Me gusta",
+    "liked": "Te gusta",
+    "newBadge": "Nuevo",
+    "popularBadge": "Popular",
+    "empty": "Aún no hay diseños aquí: cada semana llegan nuevos.",
+    "close": "Cerrar catálogo",
+    "loading": "Cargando diseño…",
+    "publicDomain": "Dominio público · {museum}",
+    "artBadge": "Obra maestra",
+    "illustrationBadge": "Ilustración"
+  },
+  "designs": {
+    "xmas-tree": "Árbol de Navidad",
+    "snowy-cabin": "Cabaña nevada",
+    "gingerbread": "Casita de jengibre",
+    "wreath": "Corona de nochebuenas",
+    "calavera": "Calaverita de azúcar",
+    "cempasuchil": "Ramo de cempasúchil",
+    "altar": "Altar con papel picado",
+    "calavera-cat": "Gato calaverita",
+    "mountain-lake": "Atardecer en el lago",
+    "lighthouse": "Faro junto al mar",
+    "lavender": "Campos de lavanda",
+    "aurora": "Aurora boreal",
+    "sleeping-cat": "Gatito dormido",
+    "fox": "Zorro geométrico",
+    "hummingbird": "Colibrí",
+    "owl": "Búho nocturno",
+    "sunflowers": "Girasoles",
+    "tulips": "Tulipanes de primavera",
+    "rose-heart": "Corazón de rosas",
+    "monet-sandvika": "Pueblo nevado en Noruega",
+    "niagara-winter": "Cataratas del Niágara en invierno",
+    "winter-sun": "Sol de invierno en el río",
+    "monet-pourville": "Marea baja junto al mar",
+    "monet-antibes": "Casa entre flores",
+    "autumn-adirondacks": "Arroyo en el bosque de otoño",
+    "schroon-mountain": "Montaña después de la tormenta",
+    "capri": "Acantilados de Capri",
+    "setter-dog": "Perro en el campo",
+    "lion": "León en las rocas",
+    "resting-stag": "Ciervo descansando",
+    "boars-snow": "Jabalíes en la nieve",
+    "bird-plum": "Pájaro en rama de ciruelo",
+    "monet-flowers": "Flores de primavera",
+    "bosschaert-flowers": "Ramo de tulipanes y rosas",
+    "verelst-rose": "Jarrón con rosa y tulipán",
+    "redon-vase": "Jarrón de flores de colores"
+  },
+  "themes": {
+    "popular": "Populares",
+    "new": "Nuevos",
+    "christmas": "Navidad",
+    "muertos": "Día de Muertos",
+    "landscapes": "Paisajes",
+    "animals": "Animales y mascotas",
+    "flowers": "Flores",
+    "love": "Amor",
+    "winter": "Invierno"
   }
 }

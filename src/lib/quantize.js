@@ -28,17 +28,77 @@ export function shapeMask(shape, w, h) {
 }
 
 /** Copy only the masked-in Lab triples (for k-means). */
-function insideLab(lab, count, mask) {
-  if (!mask) return { lab, count };
+function insideLab(lab, count, mask, weights = null) {
+  if (!mask) return { lab, count, weights };
   let n = 0;
   for (let i = 0; i < count; i++) if (mask[i]) n++;
   const out = new Float32Array(n * 3);
+  const w = weights ? new Float32Array(n) : null;
   let j = 0;
   for (let i = 0; i < count; i++) {
     if (!mask[i]) continue;
+    if (w) w[j / 3] = weights[i];
     out[j++] = lab[i * 3]; out[j++] = lab[i * 3 + 1]; out[j++] = lab[i * 3 + 2];
   }
-  return { lab: out, count: n };
+  return { lab: out, count: n, weights: w };
+}
+
+/**
+ * Importance of each pixel when choosing colors: the subject (from the
+ * background-removal alpha) or, without it, the center of the image gets
+ * more palette colors, so faces/eyes keep detail at low color counts.
+ */
+export function importanceWeights(source, w, h) {
+  const out = new Float32Array(w * h);
+  if (source.__subject) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(source.__subject, 0, 0, w, h);
+    const d = ctx.getImageData(0, 0, w, h).data;
+    for (let i = 0; i < w * h; i++) out[i] = 1 + 2.5 * (d[i * 4 + 3] / 255);
+    return out;
+  }
+  for (let y = 0; y < h; y++) {
+    const v = (y + 0.5) / h - 0.45;
+    for (let x = 0; x < w; x++) {
+      const u = (x + 0.5) / w - 0.5;
+      out[y * w + x] = 1 + 1.5 * Math.exp(-(u * u + v * v) / (2 * 0.22 * 0.22));
+    }
+  }
+  return out;
+}
+
+/** Easy / balanced / detail presets ("how easy to stitch"). */
+export const EASE = {
+  detail: { confettiPasses: 0, maxDelta: 0, minShare: 0, pbnArea: 0.00012, pbnMajority: 1 },
+  balanced: { confettiPasses: 1, maxDelta: 22, minShare: 0.0008, pbnArea: 0.0003, pbnMajority: 2 },
+  easy: { confettiPasses: 2, maxDelta: 34, minShare: 0.004, pbnArea: 0.0007, pbnMajority: 3 },
+};
+
+/** Merge colors used by fewer than `minShare` of the cells into their nearest neighbour color. */
+export function dropRareColors(indices, palette, minShare) {
+  if (!minShare) return indices;
+  const counts = new Array(palette.length).fill(0);
+  let total = 0;
+  for (const v of indices) if (v !== EMPTY) { counts[v]++; total++; }
+  const min = Math.max(3, total * minShare);
+  const keep = palette.map((_, i) => counts[i] >= min);
+  if (!keep.some(Boolean)) return indices;
+  const remap = palette.map((p, i) => {
+    if (keep[i]) return i;
+    let best = i, bd = Infinity;
+    palette.forEach((q, j) => {
+      if (!keep[j]) return;
+      const e = deltaE2000(p.lab, q.lab);
+      if (e < bd) { bd = e; best = j; }
+    });
+    return best;
+  });
+  const out = new Uint16Array(indices.length);
+  for (let i = 0; i < indices.length; i++) out[i] = indices[i] === EMPTY ? EMPTY : remap[indices[i]];
+  return out;
 }
 
 /** Deterministic PRNG (mulberry32). */
@@ -93,7 +153,7 @@ function toLabArray(rgba, count) {
 }
 
 /** k-means++ in Lab. Returns array of [L,a,b] centers sorted by size. */
-export function kmeans(lab, count, k, { iterations = 16, maxSamples = 40000, seed = 7 } = {}) {
+export function kmeans(lab, count, k, { iterations = 16, maxSamples = 40000, seed = 7, weights = null } = {}) {
   const rand = rng(seed);
   // Subsample for speed.
   const step = Math.max(1, Math.floor(count / maxSamples));
@@ -101,7 +161,11 @@ export function kmeans(lab, count, k, { iterations = 16, maxSamples = 40000, see
   for (let i = 0; i < count; i += step) idx.push(i);
   const n = idx.length;
   const P = new Float32Array(n * 3);
-  idx.forEach((s, j) => { P[j * 3] = lab[s * 3]; P[j * 3 + 1] = lab[s * 3 + 1]; P[j * 3 + 2] = lab[s * 3 + 2]; });
+  const Wt = new Float32Array(n);
+  idx.forEach((s, j) => {
+    P[j * 3] = lab[s * 3]; P[j * 3 + 1] = lab[s * 3 + 1]; P[j * 3 + 2] = lab[s * 3 + 2];
+    Wt[j] = weights ? weights[s] : 1;
+  });
 
   const C = [];
   const d2 = new Float32Array(n).fill(Infinity);
@@ -114,11 +178,11 @@ export function kmeans(lab, count, k, { iterations = 16, maxSamples = 40000, see
       const dl = P[j * 3] - c[0], da = P[j * 3 + 1] - c[1], db = P[j * 3 + 2] - c[2];
       const d = dl * dl + da * da + db * db;
       if (d < d2[j]) d2[j] = d;
-      sum += d2[j];
+      sum += d2[j] * Wt[j];
     }
     if (sum === 0) break; // fewer distinct colors than k
     let r = rand() * sum, pick = 0;
-    for (let j = 0; j < n; j++) { r -= d2[j]; if (r <= 0) { pick = j; break; } }
+    for (let j = 0; j < n; j++) { r -= d2[j] * Wt[j]; if (r <= 0) { pick = j; break; } }
     C.push([P[pick * 3], P[pick * 3 + 1], P[pick * 3 + 2]]);
   }
 
@@ -137,8 +201,9 @@ export function kmeans(lab, count, k, { iterations = 16, maxSamples = 40000, see
       }
       if (assign[j] !== best) moved++;
       assign[j] = best;
-      sizes[best]++;
-      acc[best * 3] += P[j * 3]; acc[best * 3 + 1] += P[j * 3 + 1]; acc[best * 3 + 2] += P[j * 3 + 2];
+      const wj = Wt[j];
+      sizes[best] += wj;
+      acc[best * 3] += P[j * 3] * wj; acc[best * 3 + 1] += P[j * 3 + 1] * wj; acc[best * 3 + 2] += P[j * 3 + 2] * wj;
     }
     for (let c = 0; c < C.length; c++) {
       if (sizes[c] > 0) C[c] = [acc[c * 3] / sizes[c], acc[c * 3 + 1] / sizes[c], acc[c * 3 + 2] / sizes[c]];
@@ -219,13 +284,14 @@ export function reduceConfetti(indices, w, h, palette, maxDelta = 22) {
  * Build a grid pattern (cross-stitch / diamond painting) with DMC colors.
  * @param {HTMLCanvasElement} source composite image
  */
-export function buildGridPattern(source, gridW, gridH, k, shape = 'rect') {
+export function buildGridPattern(source, gridW, gridH, k, shape = 'rect', ease = 'balanced') {
+  const E = EASE[ease] || EASE.balanced;
   const rgba = resampleToGrid(source, gridW, gridH);
   const count = gridW * gridH;
   const lab = toLabArray(rgba, count);
   const mask = shapeMask(shape, gridW, gridH);
-  const inside = insideLab(lab, count, mask);
-  const centers = kmeans(inside.lab, inside.count, k);
+  const inside = insideLab(lab, count, mask, importanceWeights(source, gridW, gridH));
+  const centers = kmeans(inside.lab, inside.count, k, { weights: inside.weights });
   // Snap to DMC; avoid duplicates by taking next-nearest unused thread.
   const used = new Set();
   const palette = [];
@@ -237,16 +303,17 @@ export function buildGridPattern(source, gridW, gridH, k, shape = 'rect') {
   }
   let indices = assignPixels(lab, count, palette);
   if (mask) for (let i = 0; i < count; i++) if (!mask[i]) indices[i] = EMPTY;
-  indices = reduceConfetti(indices, gridW, gridH, palette);
+  indices = dropRareColors(indices, palette, E.minShare);
+  for (let p = 0; p < E.confettiPasses; p++) indices = reduceConfetti(indices, gridW, gridH, palette, E.maxDelta);
   return { ...finalize(indices, palette, gridW, gridH), shape };
 }
 
 /** Free-color palette (paint by numbers) at arbitrary resolution. */
-export function quantizeFree(rgba, w, h, k, mask = null) {
+export function quantizeFree(rgba, w, h, k, mask = null, weights = null) {
   const count = w * h;
   const lab = toLabArray(rgba, count);
-  const inside = insideLab(lab, count, mask);
-  const centers = kmeans(inside.lab, inside.count, k, { maxSamples: 30000 });
+  const inside = insideLab(lab, count, mask, weights);
+  const centers = kmeans(inside.lab, inside.count, k, { maxSamples: 30000, weights: inside.weights });
   const palette = centers.map((c) => {
     const rgb = labToRgb(c[0], c[1], c[2]);
     return { rgb, lab: rgbToLab(...rgb) };

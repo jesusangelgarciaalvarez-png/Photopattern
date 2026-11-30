@@ -3,12 +3,10 @@ import { drawSymbol, canvasAdapter } from './symbols.js';
 import { luminance, rgbToHex } from './color.js';
 import { EMPTY } from './quantize.js';
 
-export const GRID_SIZES = { small: 60, medium: 100, large: 150 };
 export const PBN_SCALE = 4; // paint by numbers works at 4× the grid resolution
 
 /** Grid dimensions for a given composite aspect (longest side = size). */
-export function gridDims(size, aspectW, aspectH) {
-  const base = GRID_SIZES[size] || 60;
+export function gridDims(base, aspectW, aspectH) {
   if (aspectW >= aspectH) return [base, Math.max(10, Math.round((base * aspectH) / aspectW))];
   return [Math.max(10, Math.round((base * aspectW) / aspectH)), base];
 }

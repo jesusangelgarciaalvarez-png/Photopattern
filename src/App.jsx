@@ -4,6 +4,9 @@ import Hero from './components/Hero.jsx';
 import HowItWorks from './components/HowItWorks.jsx';
 import Pricing from './components/Pricing.jsx';
 import Faq from './components/Faq.jsx';
+import CatalogSection from './components/CatalogSection.jsx';
+import WhySection from './components/WhySection.jsx';
+import ExamplesSection from './components/ExamplesSection.jsx';
 import Footer from './components/Footer.jsx';
 import LegalPage from './components/LegalPage.jsx';
 
@@ -42,6 +45,9 @@ export default function App() {
         {route === 'home' ? (
           <>
             <Hero />
+            <CatalogSection />
+            <WhySection />
+            <ExamplesSection />
             <HowItWorks />
             <Pricing />
             <Faq />

@@ -8,7 +8,8 @@
     "pricing": "Tarifs",
     "faq": "FAQ",
     "cta": "Créer ma grille",
-    "language": "Langue"
+    "language": "Langue",
+    "catalog": "Modèles"
   },
   "hero": {
     "eyebrow": "Point de croix · Peinture par numéros · Broderie diamant",
@@ -71,7 +72,8 @@
     "groups": {
       "solid": "Unis et pastels doux",
       "texture": "Textures artistiques",
-      "minimal": "Fonds minimalistes pour loisirs créatifs"
+      "minimal": "Fonds minimalistes pour loisirs créatifs",
+      "seasonal": "Saisons et fêtes"
     },
     "backdrops": {
       "cream": "Crème chaleureux",
@@ -85,7 +87,11 @@
       "gradient": "Dégradé pastel",
       "bokeh": "Forêt en bokeh doux",
       "floral": "Halo floral minimaliste",
-      "vignette": "Cadre vignette classique"
+      "vignette": "Cadre vignette classique",
+      "xmas": "Tartan de Noël",
+      "muertos": "Papel picado",
+      "hearts": "Petits cœurs",
+      "autumn": "Feuilles d’automne"
     },
     "adjust": "Ajustez votre sujet",
     "scale": "Taille",
@@ -126,6 +132,11 @@
         "name": "Grand",
         "grid": "150 × 150",
         "pages": "9 pages"
+      },
+      "custom": {
+        "name": "Sur mesure",
+        "grid": "40–250",
+        "pages": "à vous de choisir"
       }
     },
     "pbnSizes": {
@@ -144,7 +155,24 @@
     "styleBw": "Noir et blanc",
     "livePreview": "Aperçu en direct",
     "summary": "{w} × {h} · {colors} couleurs · environ {pages} pages PDF",
-    "summaryPbn": "{colors} couleurs · {regions} zones · environ {pages} pages PDF"
+    "summaryPbn": "{colors} couleurs · {regions} zones · environ {pages} pages PDF",
+    "customLabel": "Côté le plus long : {n} cases",
+    "easeTitle": "Détail ou facilité",
+    "easeHint": "Plus facile = moins de points isolés et de minuscules zones : plus rapide et plus reposant à réaliser.",
+    "ease": {
+      "detail": "Plus de détails",
+      "balanced": "Équilibré",
+      "easy": "Plus facile"
+    },
+    "fabricTitle": "Toile Aida",
+    "fabricN": "{n} points/pouce",
+    "drillTitle": "Forme des strass",
+    "drillSquare": "Carrés 2,5 mm",
+    "drillRound": "Ronds 2,8 mm",
+    "finished": "Taille finale : {w} × {h} cm ({wi} × {hi} in)",
+    "largePrint": "Gros caractères",
+    "largePrintHint": "Cases et numéros plus grands, plus faciles à lire (plus de pages).",
+    "subjectNote": "Les couleurs sont choisies pour garder le détail là où il compte le plus : votre sujet."
   },
   "preview": {
     "processed": "Votre photo",
@@ -178,7 +206,20 @@
     "copyList": "Copier la liste de courses",
     "copied": "Copiée !",
     "watermark": "APERÇU",
-    "generating": "Génération…"
+    "generating": "Génération…",
+    "viewChart": "Grille",
+    "viewReal": "Rendu final",
+    "edit": "Modifier",
+    "editTitle": "Changer la couleur {label}",
+    "replaceWith": "Remplacer par une couleur DMC proche",
+    "mergeInto": "Fusionner avec une autre couleur du modèle",
+    "difference": "écart {d}",
+    "undoEdits": "Annuler les changements de couleur",
+    "editsCount": "{n} changement(s) de couleur",
+    "share": "Télécharger une image à partager",
+    "fabricBuy": "Toile à acheter : Aida {ct} points/pouce, {w} × {h} cm ({wi} × {hi} in), marges comprises.",
+    "canvasBuy": "Toile : {w} × {h} cm ({wi} × {hi} in) · environ {bags} sachets de 200 strass.",
+    "skeinsTotal": "{n} échevettes au total"
   },
   "unlock": {
     "title": "Téléchargez votre PDF imprimable",
@@ -230,10 +271,11 @@
       "price": "4,99 $ US",
       "unit": "paiement unique",
       "features": [
-        "1 photo",
+        "1 photo ou modèle",
         "Catalogue de fonds",
         "PDF de plusieurs pages",
-        "Guide DMC / couleurs"
+        "Guide DMC / couleurs",
+        "Aperçu réaliste et retouche des couleurs"
       ]
     },
     "bundle": {
@@ -243,9 +285,10 @@
       "badge": "Meilleure offre",
       "features": [
         "3 modèles",
+        "Mélangez loisirs et modèles",
         "Tout le Modèle unique",
-        "N'expire jamais",
-        "20 % d'économie"
+        "N’expire jamais",
+        "20 % d’économie"
       ]
     },
     "cta": "Commencer avec votre photo"
@@ -264,6 +307,14 @@
       {
         "q": "Que deviennent mes photos ?",
         "a": "Rien ne quitte votre appareil. Le recadrage, la suppression de l'arrière-plan, l'association des couleurs et le PDF sont réalisés dans votre navigateur. Nous ne téléversons, ne stockons et ne voyons jamais vos photos."
+      },
+      {
+        "q": "D’où viennent les modèles prêts à l’emploi ?",
+        "a": "De deux sources : des illustrations originales dessinées par PhotoPattern et des chefs-d’œuvre du domaine public (CC0) issus de musées comme l’Art Institute of Chicago et le Cleveland Museum of Art : paysages, animaux et fleurs réalistes. De nouveaux modèles arrivent chaque semaine."
+      },
+      {
+        "q": "Puis-je ajuster le résultat ?",
+        "a": "Oui. Choisissez plus de détails ou un modèle plus facile, remplacez un fil par une couleur DMC proche, fusionnez des couleurs, choisissez une taille sur mesure, votre toile et les gros caractères. L’aperçu réaliste montre le rendu avant de payer."
       },
       {
         "q": "De quoi ai-je besoin pour la peinture par numéros ?",
@@ -301,7 +352,11 @@
         },
         {
           "h": "Données stockées sur votre appareil",
-          "p": "Nous enregistrons votre langue préférée et, après un achat, vos crédits de modèle dans le stockage local de votre navigateur. Vous pouvez les effacer à tout moment depuis les réglages du navigateur."
+          "p": "Nous enregistrons dans votre navigateur votre langue, les modèles que vous aimez et, après un achat, vos crédits. Votre dernier projet (photo et réglages) est aussi enregistré uniquement dans ce navigateur pour le reprendre plus tard ; « Recommencer » l’efface. Vous pouvez tout effacer depuis les réglages du navigateur."
+        },
+        {
+          "h": "Statistiques anonymes des modèles",
+          "p": "Pour afficher les modèles populaires et renouveler le catalogue, nous comptons combien de fois chaque modèle prêt à l’emploi est choisi, aimé ou acheté. Seuls le nom du modèle et la date sont enregistrés : pas de photo, pas de cookie, pas d’adresse IP, rien qui vous identifie."
         },
         {
           "h": "Paiements",
@@ -429,11 +484,148 @@
     "pbnJoin": "Découpez et collez la bande grisée sous la feuille suivante.",
     "glue": "chevauchement / colle",
     "pageOf": "Page {n} sur {total}",
-    "watermark": "APERÇU · photopattern.org"
+    "watermark": "APERÇU · photopattern.org",
+    "giftTitle": "Un cadeau fait main",
+    "giftFor": "Pour",
+    "giftFrom": "De la part de",
+    "giftFooter": "Fait avec amour · photopattern.org",
+    "finishedOn": "Taille finale sur Aida {ct} points/pouce",
+    "otherCounts": "Autres toiles : {list}",
+    "fabricBuy": "Toile à acheter (avec marges)",
+    "canvasBuy": "Toile (avec marges)",
+    "bags": "Sachets de strass (200 chacun)",
+    "totalSkeins": "Échevettes au total"
   },
   "lang": {
     "en": "English",
     "es": "Español",
     "fr": "Français"
+  },
+  "gift": {
+    "title": "En faire un cadeau",
+    "desc": "Ajoute une page de dédicace au début du PDF.",
+    "to": "Pour",
+    "from": "De la part de",
+    "message": "Message",
+    "toPh": "ex. Mamie Rose",
+    "fromPh": "Votre prénom",
+    "messagePh": "Quelques mots pour la personne qui le recevra…"
+  },
+  "resume": {
+    "title": "Reprendre votre dernier modèle ?",
+    "desc": "Nous l’avons enregistré uniquement sur cet appareil.",
+    "continue": "Reprendre",
+    "discard": "Nouveau modèle"
+  },
+  "examples": {
+    "title": "Exemples réels",
+    "subtitle": "Créés en quelques secondes à partir de modèles du catalogue, sans retouche. Touchez-en un pour l’essayer.",
+    "generating": "Création des exemples…"
+  },
+  "why": {
+    "title": "Pourquoi PhotoPattern",
+    "subtitle": "Tout ce qu’il faut pour passer de la photo à l’ouvrage terminé.",
+    "items": [
+      {
+        "title": "Trois loisirs au même endroit",
+        "text": "Point de croix, peinture par numéros et broderie diamant, avec de vrais codes DMC de fils et de strass."
+      },
+      {
+        "title": "Voyez avant de payer",
+        "text": "Un aperçu réaliste et gratuit de l’ouvrage terminé sur toile, sur fils ou en strass."
+      },
+      {
+        "title": "Facile à broder",
+        "text": "Nous nettoyons les points isolés et les minuscules zones. À vous de choisir : plus de détails ou plus de facilité."
+      },
+      {
+        "title": "Recettes de peinture précises",
+        "text": "La peinture par numéros inclut un guide de mélange avec seulement 7 couleurs acryliques de base."
+      },
+      {
+        "title": "Modifiez vos couleurs",
+        "text": "Remplacez un fil par une teinte DMC proche ou fusionnez deux couleurs en un geste."
+      },
+      {
+        "title": "Grilles faciles à imprimer",
+        "text": "Numéros toutes les 10 cases, repères de chevauchement et d’assemblage, noir et blanc et gros caractères."
+      },
+      {
+        "title": "Idéal pour offrir",
+        "text": "Formes ronde et ovale, fonds doux et une page de dédicace dans le PDF."
+      },
+      {
+        "title": "Confidentiel par conception",
+        "text": "Votre photo ne quitte jamais votre appareil. Aucun compte nécessaire."
+      }
+    ]
+  },
+  "catalog": {
+    "title": "Modèles prêts à l’emploi",
+    "subtitle": "Des créations originales PhotoPattern, sans photo. Choisissez-en une et adaptez-la à votre loisir.",
+    "weekly": "De nouveaux modèles chaque semaine",
+    "banner": "✨ De nouveaux modèles chaque semaine · Cette semaine : {n} nouveautés",
+    "bannerCta": "Les voir",
+    "choose": "Choisir un modèle prêt à l’emploi",
+    "use": "Utiliser ce modèle",
+    "like": "J’aime",
+    "liked": "Vous aimez",
+    "newBadge": "Nouveau",
+    "popularBadge": "Populaire",
+    "empty": "Pas encore de modèle ici : il en arrive chaque semaine.",
+    "close": "Fermer le catalogue",
+    "loading": "Chargement du modèle…",
+    "publicDomain": "Domaine public · {museum}",
+    "artBadge": "Chef-d’œuvre",
+    "illustrationBadge": "Illustration"
+  },
+  "designs": {
+    "xmas-tree": "Sapin de Noël",
+    "snowy-cabin": "Chalet sous la neige",
+    "gingerbread": "Maison en pain d’épices",
+    "wreath": "Couronne de poinsettias",
+    "calavera": "Crâne en sucre",
+    "cempasuchil": "Bouquet de tagètes",
+    "altar": "Autel au papel picado",
+    "calavera-cat": "Chat calavera",
+    "mountain-lake": "Coucher de soleil sur le lac",
+    "lighthouse": "Phare en bord de mer",
+    "lavender": "Champs de lavande",
+    "aurora": "Aurore boréale",
+    "sleeping-cat": "Chat endormi",
+    "fox": "Renard géométrique",
+    "hummingbird": "Colibri",
+    "owl": "Hibou de nuit",
+    "sunflowers": "Tournesols",
+    "tulips": "Tulipes de printemps",
+    "rose-heart": "Cœur de roses",
+    "monet-sandvika": "Village enneigé en Norvège",
+    "niagara-winter": "Chutes du Niagara en hiver",
+    "winter-sun": "Soleil d’hiver sur la rivière",
+    "monet-pourville": "Marée basse au bord de la mer",
+    "monet-antibes": "Maison en fleurs",
+    "autumn-adirondacks": "Ruisseau en forêt d’automne",
+    "schroon-mountain": "Montagne après l’orage",
+    "capri": "Falaises de Capri",
+    "setter-dog": "Chien à la campagne",
+    "lion": "Lion sur les rochers",
+    "resting-stag": "Cerf au repos",
+    "boars-snow": "Sangliers dans la neige",
+    "bird-plum": "Oiseau sur une branche de prunier",
+    "monet-flowers": "Fleurs de printemps",
+    "bosschaert-flowers": "Bouquet de tulipes et roses",
+    "verelst-rose": "Vase à la rose et tulipe",
+    "redon-vase": "Vase de fleurs colorées"
+  },
+  "themes": {
+    "popular": "Populaires",
+    "new": "Nouveautés",
+    "christmas": "Noël",
+    "muertos": "Jour des Morts",
+    "landscapes": "Paysages",
+    "animals": "Animaux",
+    "flowers": "Fleurs",
+    "love": "Amour",
+    "winter": "Hiver"
   }
 }

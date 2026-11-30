@@ -1,10 +1,16 @@
-// Materials / legend rows for each pattern type.
+// Materials / legend rows / shopping info for each pattern type.
 import { mixRecipe, BASE_PAINTS } from './paint.js';
 
 export const STITCHES_PER_SKEIN = 1800; // full cross stitches, 2 strands, 14-ct Aida
-export const DRILL_MM = 2.5; // standard square drill
+export const DRILL_MM = { square: 2.5, round: 2.8 };
+export const DRILLS_PER_BAG = 200;
+export const FABRIC_MARGIN_CM = 5; // extra fabric on each side for framing/hoop
+export const FABRICS = [11, 14, 16, 18];
 
-export function buildMaterials(pattern, type) {
+/** Skeins scale with fabric: bigger stitches on 11-ct use more thread. */
+const skeinFactor = (ct) => ({ 11: 1.3, 14: 1, 16: 0.9, 18: 0.8 }[ct] || 1);
+
+export function buildMaterials(pattern, type, settings = {}) {
   const total = pattern.total ?? pattern.width * pattern.height;
   if (type === 'pbn') {
     const rows = pattern.palette.map((p, i) => ({
@@ -19,26 +25,37 @@ export function buildMaterials(pattern, type) {
     const paints = BASE_PAINTS.filter((b) => used.has(b.id));
     return { rows, paints, total };
   }
+  const f = skeinFactor(settings.fabric || 14);
   const rows = pattern.palette.map((p, i) => ({
     index: i,
     code: p.code,
     name: p.name,
     rgb: p.rgb,
     count: p.count,
-    skeins: Math.max(1, Math.ceil(p.count / STITCHES_PER_SKEIN)),
+    skeins: Math.max(1, Math.ceil((p.count * f) / STITCHES_PER_SKEIN)),
     drills: Math.ceil((p.count * 1.1) / 10) * 10,
   }));
-  return { rows, total };
+  const drills = rows.reduce((s, r) => s + r.drills, 0);
+  const skeins = rows.reduce((s, r) => s + r.skeins, 0);
+  return { rows, total, drills, skeins, bags: rows.reduce((s, r) => s + Math.ceil(r.drills / DRILLS_PER_BAG), 0) };
 }
 
-/** Finished sizes in cm / inches. */
-export function finishedSize(pattern, type) {
+/** Finished size of the stitched/painted area in cm and inches. */
+export function finishedSize(pattern, type, settings = {}) {
   if (type === 'diamond') {
-    const w = (pattern.width * DRILL_MM) / 10, h = (pattern.height * DRILL_MM) / 10;
-    return [{ label: 'drill', cm: [w, h], in: [w / 2.54, h / 2.54] }];
+    const mm = DRILL_MM[settings.drill] || DRILL_MM.square;
+    const w = (pattern.width * mm) / 10, h = (pattern.height * mm) / 10;
+    return { cm: [w, h], in: [w / 2.54, h / 2.54] };
   }
-  return [14, 16, 18].map((ct) => {
-    const wi = pattern.width / ct, hi = pattern.height / ct;
-    return { label: ct, in: [wi, hi], cm: [wi * 2.54, hi * 2.54] };
-  });
+  const ct = settings.fabric || 14;
+  const wi = pattern.width / ct, hi = pattern.height / ct;
+  return { ct, in: [wi, hi], cm: [wi * 2.54, hi * 2.54] };
+}
+
+/** Fabric / canvas to buy (with margins) in cm and inches. */
+export function fabricToBuy(pattern, type, settings = {}) {
+  const s = finishedSize(pattern, type, settings);
+  const m = type === 'diamond' ? 3 : FABRIC_MARGIN_CM;
+  const cm = [Math.ceil(s.cm[0] + 2 * m), Math.ceil(s.cm[1] + 2 * m)];
+  return { cm, in: [Math.ceil(cm[0] / 2.54), Math.ceil(cm[1] / 2.54)] };
 }

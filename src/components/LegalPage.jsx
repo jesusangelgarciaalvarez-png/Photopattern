@@ -1,7 +1,7 @@
 import { useI18n } from '../i18n/index.jsx';
 import { navigate } from '../App.jsx';
 
-const UPDATED = '2026-11-29';
+const UPDATED = '2026-11-30';
 
 export default function LegalPage({ page }) {
   const { t, lang } = useI18n();

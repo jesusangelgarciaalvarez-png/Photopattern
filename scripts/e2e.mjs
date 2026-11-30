@@ -64,7 +64,7 @@ async function run(name, contextOpts, { removeBg = true, lang = 'en', shape = 's
   await page.getByTestId('pattern-canvas').waitFor({ timeout: 60000 });
   await page.waitForTimeout(300);
   await shot('4-preview');
-  await page.getByTestId('materials').scrollIntoViewIfNeeded();
+  await page.locator('[data-testid="materials"]:visible, [data-testid="materials-mobile"]:visible').first().scrollIntoViewIfNeeded();
   await shot('4b-materials');
   await page.getByTestId('unlock').scrollIntoViewIfNeeded();
   await shot('4c-locked');

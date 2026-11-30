@@ -40,7 +40,9 @@ clearly, without jargon.
 
 1. **Privacy:** all photo processing (crop, background removal, quantization,
    PDF) happens in the browser. **No photo ever leaves the device.** Never add
-   uploads, analytics that capture images, or server-side processing.
+   uploads, analytics that capture images, or server-side processing. The only
+   server calls allowed are anonymous catalog counters (design id + day) and,
+   later, payments.
 2. **i18n:** English is the default; Spanish and French are complete.
    Every new user-facing string is born in all three files at once:
    `src/i18n/en.json`, `es.json`, `fr.json` (UI, backdrop names, PDF texts,
@@ -82,7 +84,27 @@ exists.
 
 - `src/components/` – Header, Hero, Tool (stepper) + `steps/`, Pricing, FAQ,
   Footer, LegalPage.
-- `src/lib/` – `color.js` (Lab/ΔE), `quantize.js` (k-means + DMC mapping),
-  `pbn.js` (paint-by-numbers regions), `backdrops.js` (procedural backdrop
-  catalog), `symbols.js` (symbol shapes for canvas + PDF), `pdf.js`,
-  `backgroundRemoval.js`, `payment.js`, `paint.js` (mixing guide).
+- `src/components/` also: DesignCatalog + CatalogSection (ready-made designs),
+  WhySection, ExamplesSection (live examples generated in the browser).
+- `src/lib/` – `color.js` (Lab/ΔE), `quantize.js` (weighted k-means + DMC
+  mapping, ease presets, confetti cleanup), `pbn.js` (paint-by-numbers regions),
+  `backdrops.js` (procedural backdrops incl. seasonal), `symbols.js` (symbols for
+  canvas + PDF), `pdf.js` (gift page, cover, legend with checkboxes, grid/PBN
+  pages, large print), `layout.js` (page planning, sizes), `materials.js`
+  (skeins, drills, fabric to buy), `realistic.js` ("how it will look" + share
+  image), `edits.js` (replace/merge colors), `designs.js` (catalog),
+  `catalogStats.js` (anonymous stats, popular, retire after 90 days without
+  purchases), `storage.js` (IndexedDB autosave – device only),
+  `backgroundRemoval.js`, `payment.js`, `paint.js` (mixing guide), `shop.js`
+  (affiliate links, off).
+- `functions/api/` – Cloudflare Pages Functions for catalog stats (D1 binding
+  `DB`); off unless `VITE_STATS_ENABLED=true`.
+
+## Catalog rules
+
+- Only original illustrations or public-domain **CC0** museum images (record
+  artist/title/museum in `designs.js`). Never licensed characters.
+- New designs: add with an `added` date (shown as "New" for 14 days; feeds the
+  weekly banner). Names in all 3 languages under `designs.<id>`.
+- Statistics are anonymous counters of design id + day only. Never send photos
+  or personal data.

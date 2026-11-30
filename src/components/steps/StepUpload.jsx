@@ -2,6 +2,8 @@ import { useCallback, useRef, useState } from 'react';
 import Cropper from 'react-easy-crop';
 import { useI18n } from '../../i18n/index.jsx';
 import { Button, Slider, NavBar, Spinner } from '../ui.jsx';
+import { makeCropCanvas, photoFromBlob } from '../../lib/storage.js';
+import DesignCatalog, { pickDesign } from '../DesignCatalog.jsx';
 
 const SHAPES = [
   { id: 'square', aspect: 1, shape: 'rect' },
@@ -47,26 +49,6 @@ function ShapePicker({ value, onChange, label, t }) {
   );
 }
 const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
-const MAX_SIDE = 1200;
-
-async function hashBlob(blob) {
-  try {
-    const buf = await blob.arrayBuffer();
-    const h = await crypto.subtle.digest('SHA-256', buf);
-    return [...new Uint8Array(h).slice(0, 10)].map((b) => b.toString(16).padStart(2, '0')).join('');
-  } catch {
-    return Math.random().toString(36).slice(2);
-  }
-}
-
-function loadImage(url) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = reject;
-    img.src = url;
-  });
-}
 
 export default function StepUpload({ photo, setPhoto, crop, onDone }) {
   const { t } = useI18n();
@@ -80,18 +62,17 @@ export default function StepUpload({ photo, setPhoto, crop, onDone }) {
   const [zoom, setZoom] = useState(crop?.zoom || 1);
   const area = useRef(crop?.area || null);
   const input = useRef(null);
+  const [catalogOpen, setCatalogOpen] = useState(false);
 
   const accept = useCallback(async (blob) => {
     setError('');
     if (!blob || !TYPES.includes(blob.type)) { setError(t('upload.errorType')); return; }
     setLoading(true);
     try {
-      const url = URL.createObjectURL(blob);
-      const img = await loadImage(url);
-      const id = await hashBlob(blob);
+      const p = await photoFromBlob(blob);
       setPos({ x: 0, y: 0 });
       setZoom(1);
-      setPhoto({ id, url, img, blob });
+      setPhoto(p);
     } catch {
       setError(t('upload.errorLoad'));
     } finally {
@@ -113,16 +94,7 @@ export default function StepUpload({ photo, setPhoto, crop, onDone }) {
   const finish = () => {
     const a = area.current;
     if (!a || !photo) return;
-    const scale = Math.min(1, MAX_SIDE / Math.max(a.width, a.height));
-    const c = document.createElement('canvas');
-    c.width = Math.max(1, Math.round(a.width * scale));
-    c.height = Math.max(1, Math.round(a.height * scale));
-    const ctx = c.getContext('2d');
-    ctx.imageSmoothingQuality = 'high';
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(0, 0, c.width, c.height);
-    ctx.drawImage(photo.img, a.x, a.y, a.width, a.height, 0, 0, c.width, c.height);
-    c.__id = `${photo.id}:${a.x},${a.y},${a.width},${a.height}`;
+    const c = makeCropCanvas(photo.img, a, photo.id);
     onDone({ canvas: c, aspect, shapeId, shape: shapeDef.shape, area: a, zoom, position: pos });
   };
 
@@ -149,6 +121,14 @@ export default function StepUpload({ photo, setPhoto, crop, onDone }) {
             <span className="self-center text-sm text-muted">{t('upload.or')}</span>
             <Button variant="ghost" onClick={sample} disabled={loading} data-testid="sample">{t('upload.sample')}</Button>
           </div>
+          <button
+            type="button"
+            onClick={() => setCatalogOpen(true)}
+            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-soft px-4 text-sm font-semibold text-brand hover:bg-brand-soft/70"
+            data-testid="open-catalog"
+          >
+            🖼️ {t('catalog.choose')} <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] text-white">{t('catalog.weekly')}</span>
+          </button>
           <input
             ref={input}
             type="file"
@@ -160,6 +140,20 @@ export default function StepUpload({ photo, setPhoto, crop, onDone }) {
           {error && <p role="alert" className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
         </div>
         <p className="mt-3 text-center text-sm text-muted">{t('upload.tip')}</p>
+        {catalogOpen && (
+          <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={t('catalog.title')} onClick={() => setCatalogOpen(false)}>
+            <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl bg-paper p-4 shadow-xl sm:rounded-3xl sm:p-6" onClick={(e) => e.stopPropagation()}>
+              <div className="mb-3 flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="text-lg font-semibold">{t('catalog.title')}</h3>
+                  <p className="text-sm text-muted">{t('catalog.subtitle')}</p>
+                </div>
+                <button type="button" onClick={() => setCatalogOpen(false)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-xl hover:bg-white" aria-label={t('catalog.close')}>×</button>
+              </div>
+              <DesignCatalog compact onPick={(d) => { setCatalogOpen(false); pickDesign(d); }} />
+            </div>
+          </div>
+        )}
       </div>
     );
   }

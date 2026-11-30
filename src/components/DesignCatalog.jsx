@@ -1,0 +1,117 @@
+import { useEffect, useMemo, useState } from 'react';
+import { useI18n } from '../i18n/index.jsx';
+import { DESIGNS, seasonalThemes, designThumb } from '../lib/designs.js';
+import { useStats, useLikes, isNew, score, catalogList } from '../lib/catalogStats.js';
+import { Spinner } from './ui.jsx';
+
+export const PICK_EVENT = 'pp-pick-design';
+export const TAB_EVENT = 'pp-catalog-tab';
+
+/** Ask the tool to load a design (used by the landing section and step 1). */
+export function pickDesign(design) {
+  window.dispatchEvent(new CustomEvent(PICK_EVENT, { detail: design }));
+}
+
+export const newCount = () => DESIGNS.filter((d) => isNew(d)).length;
+
+export default function DesignCatalog({ onPick, busyId, compact = false }) {
+  const { t } = useI18n();
+  const stats = useStats();
+  const [likes, toggleLike] = useLikes();
+  const tabs = useMemo(() => {
+    const list = [];
+    if (DESIGNS.some((d) => isNew(d))) list.push('new');
+    if (stats && Object.keys(stats).length) list.push('popular');
+    return [...list, ...seasonalThemes()];
+  }, [stats]);
+  // Start on the theme of the season (what people stitch next).
+  const [tab, setTab] = useState(() => seasonalThemes()[0]);
+
+  useEffect(() => {
+    const on = (e) => setTab(e.detail);
+    window.addEventListener(TAB_EVENT, on);
+    return () => window.removeEventListener(TAB_EVENT, on);
+  }, []);
+
+  const items = useMemo(() => {
+    if (tab === 'new') return DESIGNS.filter((d) => isNew(d));
+    return catalogList(DESIGNS, tab, stats);
+  }, [tab, stats]);
+
+  const topIds = useMemo(() => {
+    if (!stats) return new Set();
+    return new Set([...DESIGNS].sort((a, b) => score(stats[b.id]) - score(stats[a.id])).slice(0, 5)
+      .filter((d) => score(stats[d.id]) > 0).map((d) => d.id));
+  }, [stats]);
+
+  return (
+    <div>
+      <div role="tablist" aria-label={t('catalog.title')} className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-2" style={{ scrollbarWidth: 'thin' }}>
+        {tabs.map((id) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={tab === id}
+            onClick={() => setTab(id)}
+            data-testid={`theme-${id}`}
+            className={`min-h-10 shrink-0 rounded-full px-4 text-sm font-semibold transition ${tab === id ? 'bg-ink text-white' : 'border border-line bg-white text-muted hover:text-ink'}`}
+          >
+            {id === 'new' ? `✨ ${t('themes.new')}` : t(`themes.${id}`)}
+          </button>
+        ))}
+      </div>
+      {items.length === 0 ? (
+        <p className="rounded-2xl bg-paper p-6 text-center text-sm text-muted">{t('catalog.empty')}</p>
+      ) : (
+        <ul className={`mt-2 grid gap-3 ${compact ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4'}`}>
+          {items.map((d) => {
+            const liked = likes.has(d.id);
+            const title = t(`designs.${d.id}`);
+            return (
+              <li key={d.id} className="group relative overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition hover:shadow-md">
+                <button
+                  type="button"
+                  className="block w-full text-left"
+                  onClick={() => onPick(d)}
+                  disabled={!!busyId}
+                  data-testid={`design-${d.id}`}
+                  aria-label={`${t('catalog.use')}: ${title}`}
+                >
+                  <div className="relative aspect-square overflow-hidden bg-paper">
+                    <img src={designThumb(d)} alt="" loading="lazy" className="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                    <div className="absolute top-2 left-2 flex flex-wrap gap-1">
+                      {isNew(d) && <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-bold text-white">{t('catalog.newBadge')}</span>}
+                      {topIds.has(d.id) && <span className="rounded-full bg-ink px-2 py-0.5 text-[11px] font-bold text-white">🔥 {t('catalog.popularBadge')}</span>}
+                    </div>
+                    {busyId === d.id && (
+                      <div className="absolute inset-0 grid place-items-center bg-white/70"><Spinner className="h-7 w-7 text-brand" /></div>
+                    )}
+                  </div>
+                  <div className="px-3 pt-2 pb-3">
+                    <p className="truncate text-sm font-semibold">{title}</p>
+                    <p className="truncate text-[11px] text-muted">
+                      {d.kind === 'art'
+                        ? `${d.credit.artist ? d.credit.artist + ' · ' : ''}${t('catalog.publicDomain', { museum: d.credit.museum })}`
+                        : `${t('catalog.illustrationBadge')} · PhotoPattern`}
+                    </p>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => toggleLike(d.id)}
+                  aria-pressed={liked}
+                  aria-label={liked ? t('catalog.liked') : t('catalog.like')}
+                  title={liked ? t('catalog.liked') : t('catalog.like')}
+                  className={`absolute top-2 right-2 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-lg shadow transition ${liked ? 'text-brand' : 'text-muted hover:text-brand'}`}
+                >
+                  {liked ? '♥' : '♡'}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}

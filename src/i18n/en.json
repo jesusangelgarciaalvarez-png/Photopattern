@@ -8,7 +8,8 @@
     "pricing": "Pricing",
     "faq": "FAQ",
     "cta": "Create my pattern",
-    "language": "Language"
+    "language": "Language",
+    "catalog": "Designs"
   },
   "hero": {
     "eyebrow": "Cross-stitch · Paint by numbers · Diamond painting",
@@ -71,7 +72,8 @@
     "groups": {
       "solid": "Solid & soft pastels",
       "texture": "Artistic textures",
-      "minimal": "Craft-friendly minimal backdrops"
+      "minimal": "Craft-friendly minimal backdrops",
+      "seasonal": "Seasonal & celebrations"
     },
     "backdrops": {
       "cream": "Warm Cream",
@@ -85,7 +87,11 @@
       "gradient": "Pastel Gradient",
       "bokeh": "Soft Bokeh Forest",
       "floral": "Minimal Floral Halo",
-      "vignette": "Classic Vignette Frame"
+      "vignette": "Classic Vignette Frame",
+      "xmas": "Christmas Plaid",
+      "muertos": "Papel Picado",
+      "hearts": "Sweet Hearts",
+      "autumn": "Autumn Leaves"
     },
     "adjust": "Adjust your subject",
     "scale": "Size",
@@ -126,6 +132,11 @@
         "name": "Large",
         "grid": "150 × 150",
         "pages": "9 pages"
+      },
+      "custom": {
+        "name": "Custom",
+        "grid": "40–250",
+        "pages": "you choose"
       }
     },
     "pbnSizes": {
@@ -144,7 +155,24 @@
     "styleBw": "Black & white",
     "livePreview": "Live preview",
     "summary": "{w} × {h} · {colors} colors · about {pages} PDF pages",
-    "summaryPbn": "{colors} colors · {regions} regions · about {pages} PDF pages"
+    "summaryPbn": "{colors} colors · {regions} regions · about {pages} PDF pages",
+    "customLabel": "Longest side: {n} squares",
+    "easeTitle": "Detail vs. ease",
+    "easeHint": "Easier = fewer isolated stitches and tiny areas, so it’s faster and more relaxing to make.",
+    "ease": {
+      "detail": "More detail",
+      "balanced": "Balanced",
+      "easy": "Easier"
+    },
+    "fabricTitle": "Aida fabric",
+    "fabricN": "{n}-count",
+    "drillTitle": "Drill shape",
+    "drillSquare": "Square 2.5 mm",
+    "drillRound": "Round 2.8 mm",
+    "finished": "Finished size: {w} × {h} cm ({wi} × {hi} in)",
+    "largePrint": "Large print",
+    "largePrintHint": "Bigger squares and numbers, easier on the eyes (more pages).",
+    "subjectNote": "Colors are chosen to keep detail where it matters most – your subject."
   },
   "preview": {
     "processed": "Your photo",
@@ -178,7 +206,20 @@
     "copyList": "Copy shopping list",
     "copied": "Copied!",
     "watermark": "PREVIEW",
-    "generating": "Generating…"
+    "generating": "Generating…",
+    "viewChart": "Chart",
+    "viewReal": "How it will look",
+    "edit": "Edit",
+    "editTitle": "Change color {label}",
+    "replaceWith": "Replace with a similar DMC color",
+    "mergeInto": "Merge into another color of this pattern",
+    "difference": "difference {d}",
+    "undoEdits": "Undo color changes",
+    "editsCount": "{n} color change(s)",
+    "share": "Download image to share",
+    "fabricBuy": "Fabric to buy: Aida {ct}-count, {w} × {h} cm ({wi} × {hi} in), including margins.",
+    "canvasBuy": "Canvas: {w} × {h} cm ({wi} × {hi} in) · about {bags} bags of 200 drills.",
+    "skeinsTotal": "{n} skeins in total"
   },
   "unlock": {
     "title": "Download your printable PDF",
@@ -230,10 +271,11 @@
       "price": "$4.99",
       "unit": "USD · one time",
       "features": [
-        "1 photo",
+        "1 photo or design",
         "Background catalog",
         "Multi-page PDF",
-        "DMC / color guide"
+        "DMC / color guide",
+        "Realistic preview & color editing"
       ]
     },
     "bundle": {
@@ -243,6 +285,7 @@
       "badge": "Best value",
       "features": [
         "3 patterns",
+        "Mix any craft and design",
         "Everything in Single",
         "Never expires",
         "Save 20%"
@@ -264,6 +307,14 @@
       {
         "q": "What happens to my photos?",
         "a": "Nothing leaves your device. Cropping, background removal, color matching and the PDF are all done inside your browser. We never upload, store or see your photos."
+      },
+      {
+        "q": "Where do the ready-made designs come from?",
+        "a": "Two sources: original illustrations drawn by PhotoPattern, and public-domain masterpieces (CC0) from museums such as the Art Institute of Chicago and the Cleveland Museum of Art – realistic landscapes, animals and flowers. New designs arrive every week."
+      },
+      {
+        "q": "Can I adjust the result?",
+        "a": "Yes. Choose more detail or an easier pattern, swap any thread for a similar DMC color, merge colors, pick a custom size, your fabric count and large print for easier reading. A realistic preview shows how it will look before you pay."
       },
       {
         "q": "What do I need for paint by numbers?",
@@ -301,7 +352,11 @@
         },
         {
           "h": "Data stored on your device",
-          "p": "We store your language preference and, after a purchase, your pattern credits in your browser's local storage. You can clear them at any time from your browser settings."
+          "p": "We store your language, your liked designs and, after a purchase, your pattern credits in your browser. Your last project (photo and settings) is also saved only in this browser so you can continue later; “Start over” deletes it. You can clear all of it from your browser settings."
+        },
+        {
+          "h": "Anonymous design statistics",
+          "p": "To show popular designs and refresh the catalog, we count how many times each ready-made design is chosen, liked or bought. Only the design name and the date are recorded – no photos, no cookies, no IP addresses and nothing that identifies you."
         },
         {
           "h": "Payments",
@@ -429,11 +484,148 @@
     "pbnJoin": "Trim and glue the shaded strip under the next sheet.",
     "glue": "overlap / glue",
     "pageOf": "Page {n} of {total}",
-    "watermark": "PREVIEW · photopattern.org"
+    "watermark": "PREVIEW · photopattern.org",
+    "giftTitle": "A handmade gift",
+    "giftFor": "For",
+    "giftFrom": "From",
+    "giftFooter": "Made with love · photopattern.org",
+    "finishedOn": "Finished size on {ct}-count Aida",
+    "otherCounts": "Other fabrics: {list}",
+    "fabricBuy": "Fabric to buy (with margins)",
+    "canvasBuy": "Canvas (with margins)",
+    "bags": "Drill bags (200 each)",
+    "totalSkeins": "Skeins in total"
   },
   "lang": {
     "en": "English",
     "es": "Español",
     "fr": "Français"
+  },
+  "gift": {
+    "title": "Make it a gift",
+    "desc": "Adds a dedication page at the start of the PDF.",
+    "to": "For",
+    "from": "From",
+    "message": "Message",
+    "toPh": "e.g. Grandma Rosa",
+    "fromPh": "Your name",
+    "messagePh": "A few words for the person who will receive it…"
+  },
+  "resume": {
+    "title": "Continue your last pattern?",
+    "desc": "We saved it only on this device.",
+    "continue": "Continue",
+    "discard": "Start new"
+  },
+  "examples": {
+    "title": "Real examples",
+    "subtitle": "Made in seconds from designs in our catalog – no retouching. Tap one to try it.",
+    "generating": "Creating examples…"
+  },
+  "why": {
+    "title": "Why PhotoPattern",
+    "subtitle": "Everything you need to go from photo to finished piece.",
+    "items": [
+      {
+        "title": "Three crafts, one place",
+        "text": "Cross-stitch, paint by numbers and diamond painting, with real DMC thread and drill codes."
+      },
+      {
+        "title": "See it before you pay",
+        "text": "A free, realistic preview of the finished piece on fabric, canvas or drills."
+      },
+      {
+        "title": "Easy to stitch",
+        "text": "We clean up isolated stitches and tiny areas. You choose: more detail or easier."
+      },
+      {
+        "title": "Exact paint recipes",
+        "text": "Paint by numbers comes with a mixing guide using just 7 basic acrylic colors."
+      },
+      {
+        "title": "Edit your colors",
+        "text": "Swap any thread for a similar DMC shade or merge two colors in one tap."
+      },
+      {
+        "title": "Print-friendly charts",
+        "text": "Numbers every 10 squares, overlap and join marks, black & white and large-print options."
+      },
+      {
+        "title": "Perfect for gifts",
+        "text": "Round and oval shapes, soft backdrops and a dedication page in the PDF."
+      },
+      {
+        "title": "Private by design",
+        "text": "Your photo never leaves your device. No account needed."
+      }
+    ]
+  },
+  "catalog": {
+    "title": "Ready-made designs",
+    "subtitle": "Original designs by PhotoPattern – no photo needed. Pick one and make it yours in any craft.",
+    "weekly": "New designs every week",
+    "banner": "✨ New designs every week · This week: {n} new",
+    "bannerCta": "See them",
+    "choose": "Choose a ready-made design",
+    "use": "Use this design",
+    "like": "Like",
+    "liked": "Liked",
+    "newBadge": "New",
+    "popularBadge": "Popular",
+    "empty": "No designs here yet – new ones arrive every week.",
+    "close": "Close catalog",
+    "loading": "Loading design…",
+    "publicDomain": "Public domain · {museum}",
+    "artBadge": "Masterpiece",
+    "illustrationBadge": "Illustration"
+  },
+  "designs": {
+    "xmas-tree": "Christmas Tree",
+    "snowy-cabin": "Snowy Cabin",
+    "gingerbread": "Gingerbread House",
+    "wreath": "Poinsettia Wreath",
+    "calavera": "Sugar Skull",
+    "cempasuchil": "Marigold Bouquet",
+    "altar": "Papel Picado Altar",
+    "calavera-cat": "Sugar Skull Cat",
+    "mountain-lake": "Mountain Lake Sunset",
+    "lighthouse": "Lighthouse by the Sea",
+    "lavender": "Lavender Fields",
+    "aurora": "Northern Lights",
+    "sleeping-cat": "Sleeping Cat",
+    "fox": "Geometric Fox",
+    "hummingbird": "Hummingbird",
+    "owl": "Night Owl",
+    "sunflowers": "Sunflowers",
+    "tulips": "Spring Tulips",
+    "rose-heart": "Heart of Roses",
+    "monet-sandvika": "Snowy Village in Norway",
+    "niagara-winter": "Niagara Falls in Winter",
+    "winter-sun": "Winter Sun on the River",
+    "monet-pourville": "Low Tide by the Sea",
+    "monet-antibes": "House in Bloom",
+    "autumn-adirondacks": "Autumn Forest Stream",
+    "schroon-mountain": "Mountain After the Storm",
+    "capri": "Cliffs of Capri",
+    "setter-dog": "Dog in the Countryside",
+    "lion": "Lion on the Rocks",
+    "resting-stag": "Resting Stag",
+    "boars-snow": "Wild Boars in the Snow",
+    "bird-plum": "Bird on a Plum Branch",
+    "monet-flowers": "Spring Flowers",
+    "bosschaert-flowers": "Tulips and Roses Bouquet",
+    "verelst-rose": "Rose and Tulip Vase",
+    "redon-vase": "Colorful Flower Vase"
+  },
+  "themes": {
+    "popular": "Popular",
+    "new": "New",
+    "christmas": "Christmas",
+    "muertos": "Day of the Dead",
+    "landscapes": "Landscapes",
+    "animals": "Animals & pets",
+    "flowers": "Flowers",
+    "love": "Love",
+    "winter": "Winter"
   }
 }

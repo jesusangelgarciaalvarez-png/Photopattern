@@ -1,6 +1,6 @@
 // Paint by numbers: quantize, smooth, merge tiny regions, label regions and
 // find a good spot to print each region's number.
-import { resampleToGrid, quantizeFree, finalize, shapeMask, EMPTY } from './quantize.js';
+import { resampleToGrid, quantizeFree, finalize, shapeMask, EMPTY, EASE, importanceWeights } from './quantize.js';
 
 function boxBlur(rgba, w, h) {
   const out = new Uint8ClampedArray(rgba.length);
@@ -150,11 +150,12 @@ function placeNumbers(labels, w, h, nLabels) {
   return { best, dist: d };
 }
 
-export function buildPbn(source, w, h, k, shape = 'rect') {
+export function buildPbn(source, w, h, k, shape = 'rect', ease = 'balanced') {
+  const E = EASE[ease] || EASE.balanced;
   let rgba = resampleToGrid(source, w, h);
   rgba = boxBlur(rgba, w, h);
   const mask = shapeMask(shape, w, h);
-  const q = quantizeFree(rgba, w, h, k, mask);
+  const q = quantizeFree(rgba, w, h, k, mask, importanceWeights(source, w, h));
   const OUT = q.palette.length; // temporary index for the blank outside
   const n = OUT + 1;
   // Keep the outside blank and never let it eat inside pixels.
@@ -167,17 +168,22 @@ export function buildPbn(source, w, h, k, shape = 'rect') {
     return next;
   };
   let ind = impose(new Uint16Array(q.indices), q.indices);
-  ind = impose(majority(ind, w, h, n), ind);
-  ind = impose(majority(ind, w, h, n), ind);
-  const minArea = Math.max(14, Math.round(w * h * 0.0003));
+  for (let i = 0; i < E.pbnMajority; i++) ind = impose(majority(ind, w, h, n), ind);
+  const minArea = Math.max(10, Math.round(w * h * E.pbnArea));
   const merged = mergeSmall(ind, w, h, minArea, mask ? OUT : -1);
   if (mask) for (let i = 0; i < merged.ind.length; i++) if (merged.ind[i] === OUT) merged.ind[i] = EMPTY;
   // Re-number palette by usage (1 = most used).
   const fin = finalize(merged.ind, q.palette, w, h);
+  return { ...withRegions(fin), shape };
+}
+
+/** Label regions and place numbers (also used after color edits). */
+export function withRegions(fin) {
+  const { width: w, height: h } = fin;
   const { labels, colors } = label(fin.indices, w, h);
   const { best: spots, dist } = placeNumbers(labels, w, h, colors.length);
   const regions = spots.map((s, i) => ({ color: colors[i], x: s.x + 0.5, y: s.y + 0.5, r: s.r }));
-  return { ...fin, regions, labels, dist, shape };
+  return { ...fin, regions, labels, dist };
 }
 
 /**

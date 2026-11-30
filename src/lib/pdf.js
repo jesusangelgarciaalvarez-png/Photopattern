@@ -3,8 +3,8 @@ import { jsPDF } from 'jspdf';
 import { drawSymbol, pdfAdapter } from './symbols.js';
 import { luminance, tint } from './color.js';
 import { renderColorImage, renderPbnOutline } from './render.js';
-import { finishedSize } from './materials.js';
-import { planGridPages, planPbnTiles, estimatePages } from './layout.js';
+import { finishedSize, fabricToBuy, FABRICS, DRILLS_PER_BAG } from './materials.js';
+import { planGridPages, planPbnTiles, pbnSheets } from './layout.js';
 import { tileNumberSpots } from './pbn.js';
 import { EMPTY } from './quantize.js';
 
@@ -93,8 +93,73 @@ function miniMap(doc, x, y, plan, cur) {
   return [plan.nx * cell, plan.ny * cell];
 }
 
+// ---------------------------------------------------------------- gift page
+function giftPage(doc, { pattern, gift, t, pw, ph }) {
+  doc.setFillColor(251, 247, 241);
+  doc.rect(0, 0, pw, ph, 'F');
+  // soft frame
+  doc.setDrawColor(...BRAND);
+  doc.setLineWidth(0.8);
+  doc.roundedRect(14, 14, pw - 28, ph - 28, 6, 6);
+  doc.setLineWidth(0.25);
+  doc.roundedRect(18, 18, pw - 36, ph - 36, 5, 5);
+  // little stitched hearts in the corners
+  const heart = (cx, cy, s) => {
+    doc.setFillColor(...BRAND);
+    doc.circle(cx - s * 0.5, cy, s * 0.55, 'F');
+    doc.circle(cx + s * 0.5, cy, s * 0.55, 'F');
+    doc.triangle(cx - s * 1.03, cy + s * 0.18, cx + s * 1.03, cy + s * 0.18, cx, cy + s * 1.35, 'F');
+  };
+  heart(28, 28, 2.4); heart(pw - 28, 28, 2.4); heart(28, ph - 30, 2.4); heart(pw - 28, ph - 30, 2.4);
+
+  doc.setTextColor(...BRAND);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(12);
+  doc.text('PhotoPattern', pw / 2, 40, { align: 'center' });
+  doc.setTextColor(...INK);
+  doc.setFont('times', 'bolditalic');
+  doc.setFontSize(30);
+  doc.text(t('pdf.giftTitle'), pw / 2, 56, { align: 'center' });
+
+  // picture
+  const maxW = pw - 80, maxH = ph * 0.38;
+  const ar = pattern.width / pattern.height;
+  let iw = maxW, ih = iw / ar;
+  if (ih > maxH) { ih = maxH; iw = ih * ar; }
+  const px = Math.max(1, Math.round(900 / pattern.width));
+  doc.addImage(renderColorImage(pattern, px).toDataURL('image/jpeg', 0.92), 'JPEG', (pw - iw) / 2, 68, iw, ih);
+  let y = 68 + ih + 16;
+
+  const line = (label, value) => {
+    if (!value?.trim()) return;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.setTextColor(...MUTED);
+    doc.text(label.toUpperCase(), pw / 2, y, { align: 'center' });
+    doc.setFont('times', 'italic');
+    doc.setFontSize(20);
+    doc.setTextColor(...INK);
+    doc.text(value.trim(), pw / 2, y + 9, { align: 'center' });
+    y += 22;
+  };
+  line(t('pdf.giftFor'), gift.to);
+  if (gift.message?.trim()) {
+    doc.setFont('times', 'italic');
+    doc.setFontSize(14);
+    doc.setTextColor(...INK);
+    const lines = doc.splitTextToSize(`“${gift.message.trim()}”`, pw - 70);
+    doc.text(lines, pw / 2, y + 2, { align: 'center' });
+    y += lines.length * 6.5 + 12;
+  }
+  line(t('pdf.giftFrom'), gift.from);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.setTextColor(...MUTED);
+  doc.text(t('pdf.giftFooter'), pw / 2, ph - 24, { align: 'center' });
+}
+
 // ---------------------------------------------------------------- cover
-function cover(doc, { pattern, type, materials, t, pw, ph, pageCount, style }) {
+function cover(doc, { pattern, type, materials, t, pw, ph, style, settings = {} }) {
   brandHeader(doc, pw, t(`pdf.coverTitle.${type}`), t('pdf.coverSubtitle'));
   let y = M + HEADER + 4;
 
@@ -114,7 +179,17 @@ function cover(doc, { pattern, type, materials, t, pw, ph, pageCount, style }) {
   // Facts
   const fx = M + imgMaxW + 8;
   let fy = y + 3;
+  let pagesPos = null;
   const fact = (label, value) => {
+    if (value === null) { // placeholder filled in once the page count is known
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      doc.setTextColor(...MUTED);
+      doc.text(label, fx, fy);
+      pagesPos = [fx, fy + 4.6];
+      fy += 10.9;
+      return;
+    }
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(...MUTED);
@@ -126,31 +201,49 @@ function cover(doc, { pattern, type, materials, t, pw, ph, pageCount, style }) {
     doc.text(lines, fx, fy + 4.6);
     fy += 6.5 + lines.length * 4.4;
   };
+  const cmIn = (v) => `${fmt1(v.cm[0])} × ${fmt1(v.cm[1])} cm  (${fmt1(v.in[0])} × ${fmt1(v.in[1])} in)`;
   if (isPbn) {
     fact(t('pdf.colors'), String(pattern.palette.length));
     fact(t('pdf.regions'), String(pattern.regions.length));
-    fact(t('pdf.pages'), String(pageCount));
+    fact(t('pdf.pages'), null);
   } else {
     fact(t('pdf.dimensions'), t('pdf.cells', { w: pattern.width, h: pattern.height, unit: t(type === 'diamond' ? 'pdf.drills' : 'pdf.stitches') }));
-    const sizes = finishedSize(pattern, type);
+    const fs = finishedSize(pattern, type, settings);
+    const buy = fabricToBuy(pattern, type, settings);
     if (type === 'diamond') {
-      const s = sizes[0];
-      fact(t('pdf.canvasSize'), `${fmt1(s.cm[0])} × ${fmt1(s.cm[1])} cm  (${fmt1(s.in[0])} × ${fmt1(s.in[1])} in)`);
+      fact(t('pdf.canvasSize'), cmIn(fs));
+      fact(t('pdf.canvasBuy'), `${buy.cm[0]} × ${buy.cm[1]} cm  (${buy.in[0]} × ${buy.in[1]} in)`);
+      fact(t('pdf.colors'), String(pattern.palette.length));
+      fact(t('pdf.totalDrills'), num(materials.total));
+      fact(t('pdf.bags'), num(materials.bags));
     } else {
-      fact(t('pdf.finishedSize'), sizes.map((s) => `${s.label}-ct: ${fmt1(s.cm[0])}×${fmt1(s.cm[1])} cm / ${fmt1(s.in[0])}×${fmt1(s.in[1])} in`).join('\n'));
+      const ct = settings.fabric || 14;
+      const others = FABRICS.filter((c) => c !== ct).map((c) => {
+        const o = finishedSize(pattern, type, { ...settings, fabric: c });
+        return `${c}: ${fmt1(o.cm[0])}×${fmt1(o.cm[1])} cm`;
+      }).join(' · ');
+      fact(t('pdf.finishedOn', { ct }), `${cmIn(fs)}`);
+      fact(t('pdf.fabricBuy'), `${buy.cm[0]} × ${buy.cm[1]} cm  (${buy.in[0]} × ${buy.in[1]} in)`);
+      fact(t('pdf.colors'), String(pattern.palette.length));
+      fact(t('pdf.totalStitches'), num(materials.total));
+      fact(t('pdf.totalSkeins'), num(materials.skeins));
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7);
+      doc.setTextColor(...MUTED);
+      doc.text(doc.splitTextToSize(t('pdf.otherCounts', { list: others }), pw - M - fx), fx, fy - 1);
+      fy += 4;
     }
-    fact(t('pdf.colors'), String(pattern.palette.length));
-    fact(t(type === 'diamond' ? 'pdf.totalDrills' : 'pdf.totalStitches'), num(materials.total));
-    fact(t('pdf.pages'), String(pageCount));
+    fact(t('pdf.pages'), null);
   }
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
   doc.setTextColor(...MUTED);
   const tip = doc.splitTextToSize(t(`pdf.tips.${type}`), pw - M - fx);
-  doc.text(tip, fx, Math.min(fy + 2, y + imgMaxH - tip.length * 3.4));
+  doc.text(tip, fx, fy + 1);
+  const bottom = Math.max(y + Math.max(ih, 60), fy + 1 + tip.length * 3.4);
 
-  y += Math.max(ih, 60) + 8;
-  return legend(doc, { pattern, type, materials, t, pw, ph, y, style });
+  const extra = legend(doc, { pattern, type, materials, t, pw, ph, y: bottom + 8, style });
+  return { extra, pagesPos };
 }
 
 // ---------------------------------------------------------------- legend
@@ -174,14 +267,14 @@ function legend(doc, { type, materials, t, pw, ph, y, style }) {
     doc.setFontSize(7);
     doc.setTextColor(...MUTED);
     if (isPbn) {
-      doc.text('#', x + 1, top + 3.5);
-      doc.text(t('pdf.col.color'), x + 9, top + 3.5);
-      doc.text(t('pdf.col.mix'), x + 30, top + 3.5);
+      doc.text('#', x + 7, top + 3.5);
+      doc.text(t('pdf.col.color'), x + 14, top + 3.5);
+      doc.text(t('pdf.col.mix'), x + 35, top + 3.5);
       doc.text(t('pdf.col.area'), x + colW, top + 3.5, { align: 'right' });
     } else {
-      doc.text(t('pdf.col.symbol'), x + 0.5, top + 3.5);
-      doc.text(t('pdf.col.dmc'), x + 18, top + 3.5);
-      doc.text(t('pdf.col.name'), x + 30, top + 3.5);
+      doc.text(t('pdf.col.symbol'), x + 5, top + 3.5);
+      doc.text(t('pdf.col.dmc'), x + 22.5, top + 3.5);
+      doc.text(t('pdf.col.name'), x + 33, top + 3.5);
       doc.text(t(type === 'diamond' ? 'pdf.col.drills' : 'pdf.col.stitches'), x + colW - (type === 'diamond' ? 0 : 12), top + 3.5, { align: 'right' });
       if (type !== 'diamond') doc.text(t('pdf.col.skeins'), x + colW, top + 3.5, { align: 'right' });
     }
@@ -196,21 +289,25 @@ function legend(doc, { type, materials, t, pw, ph, y, style }) {
         const r = rows[i];
         if (k % 2 === 0) { doc.setFillColor(247, 245, 241); doc.rect(x, ry, colW, rowH, 'F'); }
         const cy = ry + rowH / 2;
+        // checkbox to tick off each color while working
+        doc.setDrawColor(140);
+        doc.setLineWidth(0.2);
+        doc.rect(x + 0.6, cy - 1.6, 3.2, 3.2);
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(8);
         doc.setTextColor(...INK);
         if (isPbn) {
           doc.setFont('helvetica', 'bold');
-          doc.text(String(r.num), x + 1, cy + 1.1);
-          swatch(doc, x + 9, ry + 0.9, rowH - 1.8, r.rgb);
+          doc.text(String(r.num), x + 7, cy + 1.1);
+          swatch(doc, x + 14, ry + 0.9, rowH - 1.8, r.rgb);
           doc.setFont('helvetica', 'normal');
           doc.setFontSize(7);
           doc.setTextColor(...MUTED);
-          doc.text(rgbHex(r.rgb), x + 15.5, cy + 1);
+          doc.text(rgbHex(r.rgb), x + 20.5, cy + 1);
           doc.setFontSize(8);
           doc.setTextColor(...INK);
           const mix = r.recipe.parts.map((p) => t('pdf.parts', { n: p.parts, paint: t(`paints.${p.paint}`) })).join(' + ');
-          doc.text(doc.splitTextToSize(mix, colW - 48)[0], x + 30, cy + 1.1);
+          doc.text(doc.splitTextToSize(mix, colW - 53)[0], x + 35, cy + 1.1);
           doc.text(`${fmt1(r.pct)}%`, x + colW, cy + 1.1, { align: 'right' });
         } else {
           // symbol box as printed on the chart
@@ -218,16 +315,16 @@ function legend(doc, { type, materials, t, pw, ph, y, style }) {
           doc.setFillColor(...fill);
           doc.setDrawColor(150);
           doc.setLineWidth(0.15);
-          doc.rect(x + 0.5, ry + 0.6, rowH - 1.2, rowH - 1.2, 'FD');
-          drawSym(doc, r.index, x + 0.5 + (rowH - 1.2) / 2, cy, (rowH - 1.2) * 0.72, ink);
-          swatch(doc, x + 7.5, ry + 0.6, rowH - 1.2, r.rgb);
+          doc.rect(x + 5, ry + 0.6, rowH - 1.2, rowH - 1.2, 'FD');
+          drawSym(doc, r.index, x + 5 + (rowH - 1.2) / 2, cy, (rowH - 1.2) * 0.72, ink);
+          swatch(doc, x + 11.5, ry + 0.6, rowH - 1.2, r.rgb);
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(8);
           doc.setTextColor(...INK);
-          doc.text(r.code, x + 18, cy + 1.1);
+          doc.text(r.code, x + 22.5, cy + 1.1);
           doc.setFont('helvetica', 'normal');
-          const nameW = colW - 30 - (type === 'diamond' ? 14 : 26);
-          doc.text(doc.splitTextToSize(r.name, nameW)[0], x + 30, cy + 1.1);
+          const nameW = colW - 33 - (type === 'diamond' ? 14 : 26);
+          doc.text(doc.splitTextToSize(r.name, nameW)[0], x + 33, cy + 1.1);
           if (type === 'diamond') {
             doc.text(num(r.drills), x + colW, cy + 1.1, { align: 'right' });
           } else {
@@ -269,7 +366,7 @@ function legend(doc, { type, materials, t, pw, ph, y, style }) {
 const rgbHex = (c) => '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase();
 
 // ---------------------------------------------------------------- grid pages
-function gridPage(doc, { pattern, plan, sec, t, pw, ph, style, pageNoOf }) {
+function gridPage(doc, { pattern, plan, sec, t, pw, ph, style, pageNoOf, large }) {
   const { width: W, height: H, indices, palette } = pattern;
   const single = plan.sections.length === 1;
   const ov = single ? 0 : OVERLAP;
@@ -279,7 +376,7 @@ function gridPage(doc, { pattern, plan, sec, t, pw, ph, style, pageNoOf }) {
   const label = 9; // room for numbers / join marks
   const availW = pw - 2 * M - 2 * label;
   const availH = ph - 2 * M - HEADER - FOOTER - 2 * label;
-  const cell = Math.min(availW / ncols, availH / nrows, 6);
+  const cell = Math.min(availW / ncols, availH / nrows, large ? 8 : 6);
   const gw = ncols * cell, gh = nrows * cell;
   const ox = (pw - gw) / 2;
   const oy = M + HEADER + label + (availH - gh) / 2;
@@ -400,7 +497,7 @@ function gridPage(doc, { pattern, plan, sec, t, pw, ph, style, pageNoOf }) {
 }
 
 // ---------------------------------------------------------------- PBN pages
-function pbnPage(doc, { pattern, tile, t, pw, ph, plan }) {
+function pbnPage(doc, { pattern, tile, t, pw, ph, plan, large }) {
   const { rect, ix, iy } = tile;
   const availW = pw - 2 * M, availH = ph - 2 * M - HEADER - FOOTER;
   const mmPerPx = Math.min(availW / rect.w, availH / rect.h);
@@ -422,7 +519,7 @@ function pbnPage(doc, { pattern, tile, t, pw, ph, plan }) {
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(70, 70, 70);
   for (const r of tileNumberSpots(pattern, rect)) {
-    const sizeMm = Math.max(1.5, Math.min(3.6, r.r * mmPerPx * 0.95));
+    const sizeMm = large ? Math.max(2.4, Math.min(4.6, r.r * mmPerPx * 1.1)) : Math.max(1.5, Math.min(3.6, r.r * mmPerPx * 0.95));
     doc.setFontSize(sizeMm * 2.835);
     doc.text(String(r.color + 1), ox + (r.x - rect.x) * mmPerPx, oy + (r.y - rect.y) * mmPerPx, { align: 'center', baseline: 'middle' });
   }
@@ -447,40 +544,52 @@ function pbnPage(doc, { pattern, tile, t, pw, ph, plan }) {
  * opts: { pattern, type, size, materials, paper, style:'color'|'bw', paid, t }
  */
 export async function generatePdf(opts) {
-  const { pattern, type, size, paper = 'letter', style = 'color', paid, t, lang = 'en' } = opts;
+  const { pattern, type, settings = {}, paper = 'letter', style = 'color', paid, t, lang = 'en', gift = null } = opts;
   LOCALE = lang;
   const [pw, ph] = PAPERS[paper] || PAPERS.letter;
   const doc = new jsPDF({ unit: 'mm', format: paper === 'a4' ? 'a4' : 'letter', compress: true });
   doc.setProperties({ title: `PhotoPattern – ${t(`settings.types.${type}.name`)}`, creator: 'PhotoPattern (photopattern.org)' });
 
   const isPbn = type === 'pbn';
-  const gridPlan = isPbn ? null : planGridPages(pattern.width, pattern.height);
-  const pbnPlan = isPbn ? planPbnTiles(pattern.width, pattern.height, size) : null;
-  // First pass: estimate count (legend overflow decided while drawing).
-  let pageCount = estimatePages(pattern, type, size);
+  const large = !!settings.largePrint;
+  const gridPlan = isPbn ? null : planGridPages(pattern.width, pattern.height, large);
+  const pbnPlan = isPbn ? planPbnTiles(pattern.width, pattern.height, pbnSheets(settings)) : null;
 
-  const extra = cover(doc, { ...opts, materials: opts.materials, pw, ph, pageCount, style });
-  const coverPages = 1 + extra;
-  pageCount = coverPages + (isPbn ? pbnPlan.tiles.length : gridPlan.sections.length);
+  let giftPages = 0;
+  if (gift) {
+    giftPage(doc, { pattern, gift, t, pw, ph });
+    doc.addPage();
+    giftPages = 1;
+  }
+  const coverPageNo = doc.getNumberOfPages();
+  const { extra, pagesPos } = cover(doc, { ...opts, settings, materials: opts.materials, pw, ph, style });
+  const coverPages = giftPages + 1 + extra;
 
   if (isPbn) {
     for (const tile of pbnPlan.tiles) {
       doc.addPage();
-      pbnPage(doc, { pattern, tile, t, pw, ph, plan: pbnPlan });
+      pbnPage(doc, { pattern, tile, t, pw, ph, plan: pbnPlan, large });
       await new Promise((r) => setTimeout(r, 0));
     }
   } else {
     const pageNoOf = (s) => coverPages + 1 + gridPlan.sections.indexOf(s);
     for (const sec of gridPlan.sections) {
       doc.addPage();
-      gridPage(doc, { pattern, plan: gridPlan, sec, t, pw, ph, style, pageNoOf });
+      gridPage(doc, { pattern, plan: gridPlan, sec, t, pw, ph, style, pageNoOf, large });
       await new Promise((r) => setTimeout(r, 0));
     }
   }
   const total = doc.getNumberOfPages();
+  if (pagesPos) {
+    doc.setPage(coverPageNo);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10.5);
+    doc.setTextColor(...INK);
+    doc.text(String(total), pagesPos[0], pagesPos[1]);
+  }
   for (let p = 1; p <= total; p++) {
     doc.setPage(p);
-    footer(doc, pw, ph, t, p, total);
+    if (!(gift && p === 1)) footer(doc, pw, ph, t, p, total);
     if (!paid) watermark(doc, pw, ph, t('pdf.watermark'));
   }
   return doc.output('blob');

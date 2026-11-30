@@ -2,6 +2,7 @@ import { useI18n } from '../i18n/index.jsx';
 import Logo from './Logo.jsx';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
 import { navigate } from '../App.jsx';
+import { newCount, TAB_EVENT } from './DesignCatalog.jsx';
 
 export function goToSection(e, id, route) {
   e.preventDefault();
@@ -16,13 +17,22 @@ export function goToSection(e, id, route) {
 
 export default function Header({ route }) {
   const { t } = useI18n();
+  const n = newCount();
+  const openNew = (e) => {
+    goToSection(e, 'catalog', route);
+    setTimeout(() => window.dispatchEvent(new CustomEvent(TAB_EVENT, { detail: n ? 'new' : 'christmas' })), 60);
+  };
   const links = [
+    ['catalog', t('nav.catalog')],
     ['how', t('nav.how')],
     ['pricing', t('nav.pricing')],
     ['faq', t('nav.faq')],
   ];
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-paper">
+      <a href="/#catalog" onClick={openNew} className="block bg-ink px-4 py-2 text-center text-[13px] font-medium text-white hover:bg-black" data-testid="weekly-banner">
+        {t('catalog.banner', { n })} <span className="ml-1 underline underline-offset-2">{t('catalog.bannerCta')} →</span>
+      </a>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5">
         <a href="/" onClick={(e) => { e.preventDefault(); navigate('/'); }} aria-label="PhotoPattern">
           <Logo />
