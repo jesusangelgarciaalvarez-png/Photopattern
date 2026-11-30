@@ -102,8 +102,12 @@ exists.
 
 ## Catalog rules
 
-- Only original illustrations or public-domain **CC0** museum images (record
-  artist/title/museum in `designs.js`). Never licensed characters.
+- Only public-domain **CC0** museum images (AIC / Cleveland / Met open access)
+  or artwork we own; never licensed characters (commercial anime, Disney…).
+  Credits live in `src/data/designs.json` and are shown on each card.
+- Images are color-restored with `scripts/catalog/enhance.py`; difficulty
+  (`easy|medium|hard`) from `scripts/catalog/difficulty.py`. Picking a design
+  pre-selects settings via `LEVEL_SETTINGS` (`src/lib/designs.js`).
 - New designs: add with an `added` date (shown as "New" for 14 days; feeds the
   weekly banner). Names in all 3 languages under `designs.<id>`.
 - Statistics are anonymous counters of design id + day only. Never send photos

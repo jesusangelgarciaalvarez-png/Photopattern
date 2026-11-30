@@ -59,3 +59,29 @@ export function fabricToBuy(pattern, type, settings = {}) {
   const cm = [Math.ceil(s.cm[0] + 2 * m), Math.ceil(s.cm[1] + 2 * m)];
   return { cm, in: [Math.ceil(cm[0] / 2.54), Math.ceil(cm[1] / 2.54)] };
 }
+
+/**
+ * Estimated difficulty of a generated pattern:
+ * grid crafts – colors, isolated stitches and size; paint by numbers – regions.
+ */
+export function patternDifficulty(pattern, type) {
+  if (!pattern) return null;
+  const { width: w, height: h, indices } = pattern;
+  if (type === 'pbn') {
+    const score = (pattern.regions?.length || 0) / 15 + pattern.palette.length * 0.5;
+    return score < 20 ? 'easy' : score < 32 ? 'medium' : 'hard';
+  }
+  let isolated = 0, cells = 0;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const v = indices[y * w + x];
+      if (v === 65535) continue;
+      cells++;
+      const same = (x > 0 && indices[y * w + x - 1] === v) || (x < w - 1 && indices[y * w + x + 1] === v)
+        || (y > 0 && indices[(y - 1) * w + x] === v) || (y < h - 1 && indices[(y + 1) * w + x] === v);
+      if (!same) isolated++;
+    }
+  }
+  const score = pattern.palette.length * 0.6 + (isolated / Math.max(1, cells)) * 100 + cells / 1000;
+  return score < 22 ? 'easy' : score < 34 ? 'medium' : 'hard';
+}

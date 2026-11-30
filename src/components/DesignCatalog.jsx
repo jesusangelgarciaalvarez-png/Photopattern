@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n/index.jsx';
-import { DESIGNS, seasonalThemes, designThumb } from '../lib/designs.js';
+import { DESIGNS, seasonalThemes, designThumb, LEVELS } from '../lib/designs.js';
 import { useStats, useLikes, isNew, score, catalogList } from '../lib/catalogStats.js';
 import { Spinner } from './ui.jsx';
 
@@ -14,6 +14,19 @@ export function pickDesign(design) {
 
 export const newCount = () => DESIGNS.filter((d) => isNew(d)).length;
 
+const LEVEL_COLOR = { easy: '#2F9E44', medium: '#F59F00', hard: '#E03131' };
+/** Difficulty shown as 1–3 filled dots. */
+export function LevelDots({ level, light = false }) {
+  const n = { easy: 1, medium: 2, hard: 3 }[level] || 1;
+  return (
+    <span className="inline-flex gap-0.5" aria-hidden="true">
+      {[0, 1, 2].map((i) => (
+        <span key={i} className="h-2 w-2 rounded-full" style={{ background: i < n ? (light ? '#fff' : LEVEL_COLOR[level]) : (light ? 'rgba(255,255,255,.35)' : '#D9D3CA') }} />
+      ))}
+    </span>
+  );
+}
+
 export default function DesignCatalog({ onPick, busyId, compact = false }) {
   const { t } = useI18n();
   const stats = useStats();
@@ -26,6 +39,7 @@ export default function DesignCatalog({ onPick, busyId, compact = false }) {
   }, [stats]);
   // Start on the theme of the season (what people stitch next).
   const [tab, setTab] = useState(() => seasonalThemes()[0]);
+  const [level, setLevel] = useState('all');
 
   useEffect(() => {
     const on = (e) => setTab(e.detail);
@@ -34,9 +48,9 @@ export default function DesignCatalog({ onPick, busyId, compact = false }) {
   }, []);
 
   const items = useMemo(() => {
-    if (tab === 'new') return DESIGNS.filter((d) => isNew(d));
-    return catalogList(DESIGNS, tab, stats);
-  }, [tab, stats]);
+    const list = tab === 'new' ? DESIGNS.filter((d) => isNew(d)) : catalogList(DESIGNS, tab, stats);
+    return level === 'all' ? list : list.filter((d) => d.level === level);
+  }, [tab, stats, level]);
 
   const topIds = useMemo(() => {
     if (!stats) return new Set();
@@ -58,6 +72,22 @@ export default function DesignCatalog({ onPick, busyId, compact = false }) {
             className={`min-h-10 shrink-0 rounded-full px-4 text-sm font-semibold transition ${tab === id ? 'bg-ink text-white' : 'border border-line bg-white text-muted hover:text-ink'}`}
           >
             {id === 'new' ? `✨ ${t('themes.new')}` : t(`themes.${id}`)}
+          </button>
+        ))}
+      </div>
+      <div role="group" aria-label={t('catalog.levelHint')} className="mt-1 flex flex-wrap items-center gap-1.5">
+        <span className="mr-1 text-xs font-semibold tracking-wide text-muted uppercase">{t('catalog.levelHint')}:</span>
+        {['all', ...LEVELS].map((l) => (
+          <button
+            key={l}
+            type="button"
+            aria-pressed={level === l}
+            onClick={() => setLevel(l)}
+            data-testid={`level-${l}`}
+            className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold transition ${level === l ? 'bg-brand text-white' : 'bg-paper text-muted hover:text-ink'}`}
+          >
+            {l !== 'all' && <LevelDots level={l} light={level === l} />}
+            {t(`catalog.levels.${l}`)}
           </button>
         ))}
       </div>
@@ -89,11 +119,12 @@ export default function DesignCatalog({ onPick, busyId, compact = false }) {
                     )}
                   </div>
                   <div className="px-3 pt-2 pb-3">
-                    <p className="truncate text-sm font-semibold">{title}</p>
-                    <p className="truncate text-[11px] text-muted">
-                      {d.kind === 'art'
-                        ? `${d.credit.artist ? d.credit.artist + ' · ' : ''}${t('catalog.publicDomain', { museum: d.credit.museum })}`
-                        : `${t('catalog.illustrationBadge')} · PhotoPattern`}
+                    <p className="line-clamp-2 min-h-10 text-sm leading-5 font-semibold">{title}</p>
+                    <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-semibold text-ink">
+                      <LevelDots level={d.level} />{t(`catalog.levels.${d.level}`)}
+                    </p>
+                    <p className="truncate text-[11px] text-muted" title={`${d.credit.artist} – ${d.credit.title} (${d.credit.museum})`}>
+                      {d.credit.artist ? d.credit.artist + ' · ' : ''}{t('catalog.publicDomain', { museum: d.credit.museum })}
                     </p>
                   </div>
                 </button>

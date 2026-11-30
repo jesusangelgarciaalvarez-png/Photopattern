@@ -20,7 +20,7 @@ export default function Header({ route }) {
   const n = newCount();
   const openNew = (e) => {
     goToSection(e, 'catalog', route);
-    setTimeout(() => window.dispatchEvent(new CustomEvent(TAB_EVENT, { detail: n ? 'new' : 'christmas' })), 60);
+    setTimeout(() => window.dispatchEvent(new CustomEvent(TAB_EVENT, { detail: n ? 'new' : 'winter' })), 60);
   };
   const links = [
     ['catalog', t('nav.catalog')],

@@ -10,9 +10,9 @@ import { pickDesign } from './DesignCatalog.jsx';
 
 // Real output of the engine, generated in the visitor's browser.
 const EXAMPLES = [
-  { design: 'lion', type: 'cross' },
-  { design: 'monet-pourville', type: 'pbn' },
-  { design: 'calavera', type: 'diamond' },
+  { design: 'hiroshige-cat', type: 'cross' },
+  { design: 'monet-poppy-field', type: 'pbn' },
+  { design: 'red-fuji', type: 'diamond' },
 ];
 
 function squareCrop(c) {
@@ -30,7 +30,7 @@ function Example({ ex, t }) {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const src = squareCrop(await blobToCanvas(await designToBlob(d, 600)));
+      const src = squareCrop(await blobToCanvas(await designToBlob(d)));
       if (cancelled) return;
       await new Promise((r) => setTimeout(r, 30));
       const pattern = ex.type === 'pbn'

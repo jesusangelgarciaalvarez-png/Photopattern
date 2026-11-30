@@ -8,7 +8,8 @@ import { estimatePages, hasGift } from '../../lib/layout.js';
 import { EMPTY } from '../../lib/quantize.js';
 import { renderRealistic, shareImage } from '../../lib/realistic.js';
 import { similarDmc, mergeTargets, colorKey } from '../../lib/edits.js';
-import { fabricToBuy } from '../../lib/materials.js';
+import { fabricToBuy, patternDifficulty } from '../../lib/materials.js';
+import { LevelDots } from '../DesignCatalog.jsx';
 import { usePayment, unlockPhoto, startCheckout, grantCredits, isDemoMode, PLANS } from '../../lib/payment.js';
 import { shopLink } from '../../lib/shop.js';
 import { track } from '../../lib/catalogStats.js';
@@ -467,7 +468,13 @@ export default function StepPreview({ photoId, designId, source, settings, updat
           </Button>
         </div>
         <div className="order-1 min-w-0 lg:order-2">
-          <p className="mb-2 text-sm font-semibold">{t('preview.pattern')}</p>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm font-semibold">{t('preview.pattern')}</p>
+            {pattern && !busy && (() => {
+              const lv = patternDifficulty(pattern, settings.type);
+              return <span className="inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1 text-xs font-semibold"><LevelDots level={lv} />{t('settings.patternLevel', { level: t(`catalog.levels.${lv}`) })}</span>;
+            })()}
+          </div>
           {pattern && !busy ? (
             <PatternViewer pattern={pattern} type={settings.type} paid={isPaid} t={t} drill={settings.drill} />
           ) : (

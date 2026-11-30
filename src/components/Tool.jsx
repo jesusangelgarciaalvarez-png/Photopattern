@@ -12,7 +12,8 @@ import { gridDims, PBN_SCALE } from '../lib/render.js';
 import { baseSize } from '../lib/layout.js';
 import { buildMaterials } from '../lib/materials.js';
 import { applyEdits } from '../lib/edits.js';
-import { designToBlob } from '../lib/designs.js';
+import { vivid } from '../lib/enhance.js';
+import { designToBlob, LEVEL_SETTINGS } from '../lib/designs.js';
 import { track } from '../lib/catalogStats.js';
 import { PICK_EVENT } from './DesignCatalog.jsx';
 import {
@@ -31,6 +32,7 @@ const defaultSettings = (lang) => ({
   fabric: 14,
   drill: 'square',
   largePrint: false,
+  vivid: true,
   paper: lang === 'en' ? 'letter' : 'a4',
   style: 'color',
 });
@@ -42,7 +44,7 @@ function usePattern(source, settings, enabled) {
   const job = useRef(0);
   const shape = source?.__shape || 'rect';
   const base = baseSize(settings);
-  const key = source ? `${source.__id}|${shape}|${settings.type}|${base}|${settings.colors}|${settings.ease}` : '';
+  const key = source ? `${source.__id}|${shape}|${settings.type}|${base}|${settings.colors}|${settings.ease}|${settings.vivid ? 'v' : ''}` : '';
   useEffect(() => {
     if (!enabled || !source || key === state.key) return;
     const id = ++job.current;
@@ -50,13 +52,14 @@ function usePattern(source, settings, enabled) {
     const timer = setTimeout(() => {
       if (id !== job.current) return;
       const [gw, gh] = gridDims(base, source.width, source.height);
+      const src = settings.vivid ? vivid(source) : source;
       const pattern = settings.type === 'pbn'
-        ? buildPbn(source, gw * PBN_SCALE, gh * PBN_SCALE, settings.colors, shape, settings.ease)
-        : buildGridPattern(source, gw, gh, settings.colors, shape, settings.ease);
+        ? buildPbn(src, gw * PBN_SCALE, gh * PBN_SCALE, settings.colors, shape, settings.ease)
+        : buildGridPattern(src, gw, gh, settings.colors, shape, settings.ease);
       if (id === job.current) setState({ pattern, busy: false, key });
     }, 80);
     return () => clearTimeout(timer);
-  }, [source, key, shape, base, enabled, settings.type, settings.colors, settings.ease, state.key]);
+  }, [source, key, shape, base, enabled, settings.type, settings.colors, settings.ease, settings.vivid, state.key]);
   return state.key === key ? state : { ...state, busy: !!source && enabled };
 }
 
@@ -164,6 +167,7 @@ export default function Tool() {
 
   // A ready-made design was chosen (landing catalog or step 1 catalog).
   const [designBusy, setDesignBusy] = useState(false);
+  const [suggested, setSuggested] = useState(null);
   useEffect(() => {
     const on = async (e) => {
       const d = e.detail;
@@ -177,6 +181,9 @@ export default function Tool() {
         setBg(defaultBg);
         setEdits([]);
         setSaved(null);
+        // Pre-select settings that match the design's difficulty.
+        setSettings((s) => ({ ...s, ...(LEVEL_SETTINGS[d.level] || {}) }));
+        setSuggested(d.level || null);
         setStep(0);
       } catch (err) {
         console.error('design load failed', err);
@@ -260,7 +267,7 @@ export default function Tool() {
           <StepUpload
             key={photo?.id || 'empty'}
             photo={photo}
-            setPhoto={(p) => { setPhoto(p); setCrop(null); setBg(defaultBg); setEdits([]); }}
+            setPhoto={(p) => { setPhoto(p); setCrop(null); setBg(defaultBg); setEdits([]); setSuggested(null); }}
             crop={crop}
             onDone={(c) => {
               setCrop(c);
@@ -275,6 +282,7 @@ export default function Tool() {
         )}
         {step === 2 && crop && (
           <StepSettings
+            suggested={suggested}
             settings={settings}
             update={updateSettings}
             pat={finalPat}

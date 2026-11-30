@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../../i18n/index.jsx';
 import { Button, ChoiceCards, Segmented, NavBar, Spinner, SectionTitle, Slider } from '../ui.jsx';
 import { renderColorImage, renderPbnOutline } from '../../lib/render.js';
 import { renderRealistic } from '../../lib/realistic.js';
 import { estimatePages, baseSize, CUSTOM_MIN, CUSTOM_MAX } from '../../lib/layout.js';
-import { finishedSize, FABRICS } from '../../lib/materials.js';
+import { finishedSize, FABRICS, patternDifficulty } from '../../lib/materials.js';
+import { LevelDots } from '../DesignCatalog.jsx';
 
 /** Static preview: chart colors or the realistic "how it will look" render. */
 export function PatternThumb({ pattern, type, mode = 'real', drill, className = '' }) {
@@ -30,7 +31,7 @@ export function PatternThumb({ pattern, type, mode = 'real', drill, className = 
 
 const fmt = (n, lang) => n.toLocaleString(lang, { maximumFractionDigits: 1 });
 
-export default function StepSettings({ settings, update, pat, onBack, onNext }) {
+export default function StepSettings({ settings, update, pat, onBack, onNext, suggested }) {
   const { t, lang } = useI18n();
   const { type, size, colors } = settings;
   const p = pat.pattern;
@@ -48,9 +49,15 @@ export default function StepSettings({ settings, update, pat, onBack, onNext }) 
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const fs = p && type !== 'pbn' ? finishedSize(p, type, settings) : null;
+  const level = useMemo(() => patternDifficulty(p, type), [p, type]);
 
   return (
     <div>
+      {suggested && (
+        <p className="mb-4 flex items-center gap-2 rounded-xl bg-sage-soft/70 px-3 py-2 text-sm text-ink" data-testid="suggested-note">
+          <LevelDots level={suggested} />{t('catalog.suggested', { level: t(`catalog.levels.${suggested}`) })}
+        </p>
+      )}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div className="space-y-6">
           <section>
@@ -164,6 +171,20 @@ export default function StepSettings({ settings, update, pat, onBack, onNext }) 
             <input
               type="checkbox"
               className="mt-1 h-5 w-5 accent-brand"
+              checked={!!settings.vivid}
+              onChange={(e) => update({ vivid: e.target.checked })}
+              data-testid="vivid"
+            />
+            <span>
+              <span className="block font-semibold">🌈 {t('settings.vivid')}</span>
+              <span className="block text-sm text-muted">{t('settings.vividHint')}</span>
+            </span>
+          </label>
+
+          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-line p-4">
+            <input
+              type="checkbox"
+              className="mt-1 h-5 w-5 accent-brand"
               checked={!!settings.largePrint}
               onChange={(e) => update({ largePrint: e.target.checked })}
               data-testid="large-print"
@@ -195,6 +216,11 @@ export default function StepSettings({ settings, update, pat, onBack, onNext }) 
           </div>
           {p && (
             <div className="mt-2 space-y-1 text-sm text-muted">
+              {level && (
+                <p className="inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1 text-sm font-semibold text-ink" data-testid="pattern-level">
+                  <LevelDots level={level} />{t('settings.patternLevel', { level: t(`catalog.levels.${level}`) })}
+                </p>
+              )}
               <p data-testid="summary">
                 {type === 'pbn'
                   ? t('settings.summaryPbn', { colors: p.palette.length, regions: p.regions.length, pages: estimatePages(p, settings) })

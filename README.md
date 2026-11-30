@@ -39,20 +39,19 @@ sin configuración extra.
 
 ## Catálogo de diseños listos
 
-`src/lib/designs.js` contiene el catálogo:
-- **Ilustraciones originales** dibujadas en código (Navidad, Día de Muertos, paisajes, animales, flores, amor).
-- **Obras maestras de dominio público (CC0)**, imágenes en `public/designs/`. Todas vienen de colecciones
-  de acceso abierto con licencia CC0 (uso comercial permitido, sin atribución obligatoria; igual las citamos):
-  - Art Institute of Chicago: Monet *Sandvika, Norway*; Cropsey *Niagara Falls in Winter*; Symons *The Winter Sun*; Doughty *Landscape with Dog*.
-  - Cleveland Museum of Art: Monet *Low Tide at Pourville*, *Gardener's House at Antibes*, *Spring Flowers*;
-    Hart *Autumn Scene in the Adirondacks*; Cole *View of Schroon Mountain*; Benouville *Capri*;
-    Gérôme *Lion on the Watch*; Bonheur *Stag Lying Down*, *Wild Boars in the Snow*; *Bird on a Flowering Branch*;
-    Bosschaert *Flowers in a Glass*; Verelst *Flowers in a Vase*; Redon *Vase of Flowers*.
+71 obras maestras de **dominio público (CC0)** de museos (Art Institute of Chicago, Cleveland Museum of Art
+y The Metropolitan Museum of Art), con el **color restaurado** (se quita el barniz amarillento y se avivan
+los colores) para que los patrones salgan vistosos. Temas: Navidad e invierno, Día de Muertos, Fe,
+Japón y estilo anime, Paisajes, Animales y mascotas, y Flores.
 
-**Agregar un diseño nuevo:** añade una entrada con `id`, `theme` y `added: 'AAAA-MM-DD'` (fecha de publicación),
-y su nombre en `designs.<id>` dentro de los 3 archivos de idioma. Durante 14 días aparece con la etiqueta "Nuevo"
-y cuenta para el aviso "Nuevos diseños cada semana". Regla: solo diseños propios o de dominio público (CC0),
-nunca personajes con licencia.
+- Datos y créditos (artista, obra, fecha, museo): `src/data/designs.json`. Los créditos se ven en cada tarjeta.
+- **Dificultad** (Fácil / Intermedio / Avanzado) medida en cada imagen: colores realmente distintos,
+  puntadas sueltas y cambios de color a la escala del patrón. Al elegir un diseño se preseleccionan
+  tamaño, colores y facilidad acordes al nivel. Cada patrón generado muestra también su dificultad.
+- Imágenes en `public/designs/` (cada una con su miniatura).
+- **Agregar diseños nuevos:** ver `scripts/catalog/README.md`. Con la fecha `added`, aparecen 14 días
+  como "Nuevo" y cuentan para el aviso "Nuevos diseños cada semana".
+- Regla: solo dominio público CC0 o arte propio; nunca personajes con licencia (anime comercial, Disney, etc.).
 
 ## Estadísticas del catálogo (calificación, populares y retiro automático) — preparado, apagado
 
