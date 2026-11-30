@@ -153,3 +153,17 @@ Y si solo quieres soltar imágenes en `raw\` y que se suban solas cada hora:
 ```powershell
 schtasks /Create /TN "PhotoPattern sync" /SC HOURLY /TR "cmd /c cd /d C:\photopattern-catalog && node sync-r2.mjs >> logs.txt 2>&1"
 ```
+
+## Catálogo grande de una sola vez (plan de 500)
+
+`plans/launch-500.json` dice cuántos diseños queremos por categoría (Navidad 150,
+animales 90, fe 40, invierno 40, flores 50, paisajes 50, amor 30, Día de Muertos 20,
+estilo anime original 20, bebés 10). Cada corrida solo hace lo que falta, así
+que se puede repetir hasta completar.
+
+- En GitHub: pestaña **Actions → Bulk designs (Gemini) → Run workflow**
+  (límite por corrida: 100). Repetir hasta que todo diga "complete".
+- En tu computadora: `node generate-gemini.mjs --plan plans/launch-500.json --limit 100`
+
+Cuando el catálogo propio llega a 100 diseños, la página deja de mostrar las
+obras de museo automáticamente.

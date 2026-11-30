@@ -98,11 +98,19 @@ export function loadRemoteCatalog() {
 }
 
 /** All designs (built-in + remote) and extra theme labels; re-renders when loaded. */
+// Museum artworks only fill the catalog until our own (Gemini) catalog is big
+// enough; after that only our own designs are shown.
+export const MUSEUM_CUTOFF = 100;
+export function mergeDesigns(remoteDesigns) {
+  const local = remoteDesigns.length >= MUSEUM_CUTOFF ? DESIGNS.filter((d) => d.kind !== 'art') : DESIGNS;
+  return [...remoteDesigns, ...local];
+}
+
 export function useDesigns() {
-  const [state, setState] = useState(() => ({ designs: [...remote.designs, ...DESIGNS], labels: remote.labels }));
+  const [state, setState] = useState(() => ({ designs: mergeDesigns(remote.designs), labels: remote.labels }));
   useEffect(() => {
     let alive = true;
-    loadRemoteCatalog().then((r) => { if (alive) setState({ designs: [...r.designs, ...DESIGNS], labels: r.labels }); });
+    loadRemoteCatalog().then((r) => { if (alive) setState({ designs: mergeDesigns(r.designs), labels: r.labels }); });
     return () => { alive = false; };
   }, []);
   return state;
