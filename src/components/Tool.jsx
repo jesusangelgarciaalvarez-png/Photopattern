@@ -15,6 +15,7 @@ import { applyEdits } from '../lib/edits.js';
 import { vivid } from '../lib/enhance.js';
 import { designToBlob, LEVEL_SETTINGS } from '../lib/designs.js';
 import { track } from '../lib/catalogStats.js';
+import { completeCheckout } from '../lib/payment.js';
 import { PICK_EVENT } from './DesignCatalog.jsx';
 import {
   saveProject, loadProject, clearProject, canvasToBlob, blobToCanvas, loadImage, makeCropCanvas, photoFromBlob,
@@ -88,6 +89,25 @@ export default function Tool() {
   useEffect(() => {
     loadProject().then((p) => { if (p?.photoBlob && p?.crop?.area) setSaved(p); });
   }, []);
+
+  // Back from Stripe Checkout: confirm the payment, then reopen the project.
+  const [checkout, setCheckout] = useState(() => {
+    try { return new URLSearchParams(window.location.search).has('session_id') ? { status: 'verifying' } : null; } catch { return null; }
+  });
+  useEffect(() => {
+    completeCheckout().then((r) => {
+      if (!r) return;
+      setCheckout(r);
+      if (r.status === 'paid') track(r.designId, 'purchase');
+    });
+  }, []);
+  const autoRestored = useRef(false);
+  useEffect(() => {
+    if (!checkout || checkout.status === 'verifying' || !saved || photo || autoRestored.current) return;
+    autoRestored.current = true;
+    restore();
+    document.getElementById('create')?.scrollIntoView({ block: 'start' });
+  }, [checkout, saved, photo]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const source = useMemo(() => {
     if (!crop?.canvas) return null;
@@ -256,6 +276,12 @@ export default function Tool() {
         <p className="-mt-1 mb-3 text-xs font-semibold uppercase tracking-wide text-muted sm:sr-only" aria-live="polite">
           {t('steps.stepOf', { n: step + 1 })} · {t(`steps.${STEPS[step]}`)}
         </p>
+        {checkout && (
+          <div role="status" data-testid="checkout-status" className={`mb-4 flex items-start justify-between gap-3 rounded-2xl border p-4 text-sm ${checkout.status === 'paid' ? 'border-sage/40 bg-sage-soft/60' : 'border-line bg-paper'}`}>
+            <p>{checkout.status === 'verifying' ? `⏳ ${t('unlock.verifying')}` : checkout.status === 'paid' ? `✅ ${t('unlock.paidOk')}` : checkout.status === 'cancel' ? t('unlock.cancelled') : t('unlock.verifyFailed')}</p>
+            {checkout.status !== 'verifying' && <button type="button" className="text-muted" aria-label={t('unlock.cancel')} onClick={() => setCheckout(null)}>✕</button>}
+          </div>
+        )}
         {saved && step === 0 && !photo && (
           <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-sage/40 bg-sage-soft/60 p-4 sm:flex-row sm:items-center sm:justify-between" data-testid="resume">
             <div>

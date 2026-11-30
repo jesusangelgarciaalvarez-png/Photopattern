@@ -410,7 +410,7 @@ export default function StepPreview({ photoId, designId, source, settings, updat
   const buy = async (plan) => {
     setMsg('');
     try {
-      const r = await startCheckout(plan);
+      const r = await startCheckout(plan, { lang, photoId, designId });
       if (r === 'demo') setDemoPlan(plan);
       else if (r === 'unavailable') setMsg(t('unlock.unavailable'));
     } catch {
