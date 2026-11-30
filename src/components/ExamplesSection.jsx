@@ -12,7 +12,7 @@ import { pickDesign } from './DesignCatalog.jsx';
 // Real output of the engine, generated in the visitor's browser.
 const EXAMPLES = [
   { design: 'fox-forest', type: 'cross' },
-  { design: 'mountain-cabin-river', type: 'pbn' },
+  { design: 'swans-heart-sunset', type: 'pbn' },
   { design: 'snowy-christmas-village', type: 'diamond' },
 ];
 
@@ -35,9 +35,9 @@ function Example({ ex, t }) {
       if (cancelled) return;
       await new Promise((r) => setTimeout(r, 30));
       const pattern = ex.type === 'pbn'
-        ? buildPbn(vivid(src), 320, 320, 25, 'rect', 'balanced')
+        ? buildPbn(vivid(src), 400, 400, 35, 'rect', 'detail')
         : buildGridPattern(vivid(src), 160, 160, 60, 'rect', 'photo');
-      const img = renderRealistic(pattern, ex.type, ex.type === 'pbn' ? 2 : 4);
+      const img = renderRealistic(pattern, ex.type, ex.type === 'pbn' ? 1.6 : 4);
       const c = ref.current;
       if (!c || cancelled) return;
       c.width = img.width; c.height = img.height;
