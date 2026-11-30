@@ -13,7 +13,8 @@ const { chromium, devices } = require('playwright');
 const OUT = path.resolve(process.argv[2] || 'e2e-output');
 fs.mkdirSync(OUT, { recursive: true });
 const PORT = 4173;
-const BASE = `http://localhost:${PORT}`;
+// E2E_BASE=https://photopattern.pages.dev tests the live site (no local server).
+const BASE = process.env.E2E_BASE || `http://localhost:${PORT}`;
 
 async function waitForServer() {
   for (let i = 0; i < 60; i++) {
@@ -24,7 +25,9 @@ async function waitForServer() {
 }
 
 async function run(name, contextOpts, { removeBg = true, lang = 'en', shape = 'square' } = {}) {
-  const browser = await chromium.launch();
+  // Behind an HTTPS proxy (CI/sandbox), Chromium needs it passed explicitly.
+  const px = process.env.E2E_BASE && (process.env.HTTPS_PROXY || process.env.https_proxy);
+  const browser = await chromium.launch(px ? { proxy: { server: px } } : {});
   const ctx = await browser.newContext({ ...contextOpts, acceptDownloads: true });
   const page = await ctx.newPage();
   const errors = [];
@@ -116,9 +119,9 @@ async function run(name, contextOpts, { removeBg = true, lang = 'en', shape = 's
   return { name, errors, pdfs };
 }
 
-const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
+const server = process.env.E2E_BASE ? { kill() {} } : spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
 try {
-  await waitForServer();
+  if (!process.env.E2E_BASE) await waitForServer();
   const results = [];
   results.push(await run('desktop', { viewport: { width: 1366, height: 900 } }, { shape: 'round' }));
   results.push(await run('iphone', { ...devices['iPhone 14'] }, { lang: 'es', shape: 'oval' }));
