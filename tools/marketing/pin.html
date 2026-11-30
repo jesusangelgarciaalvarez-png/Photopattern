@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#ddd;font-family:Inter,Arial,sans-serif}
+  #pin{width:1000px;height:1500px;background:#FBF7F1;position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:34px 48px 18px}
+  .logo{display:flex;align-items:center;gap:14px;font-weight:800;font-size:38px;color:#1f2328}
+  .logo b{color:#C4543C}
+  .url{font-size:26px;color:#6b6259;font-weight:500}
+  .art{position:relative;margin:0 48px;height:860px;border-radius:28px;overflow:hidden;box-shadow:0 12px 40px rgba(60,40,20,.25)}
+  .art canvas{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb{position:absolute;left:24px;bottom:24px;width:200px;height:200px;border-radius:18px;border:6px solid #fff;object-fit:cover;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+  .arrow{position:absolute;left:236px;bottom:96px;font-size:56px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);font-weight:800}
+  .tag{position:absolute;right:24px;top:24px;background:#C4543C;color:#fff;font-weight:800;font-size:28px;padding:12px 22px;border-radius:999px}
+  h1{font-family:'Playfair Display',Georgia,serif;font-size:58px;line-height:1.08;margin:34px 48px 10px;color:#1f2328}
+  .sub{margin:0 48px;font-size:29px;color:#5d554d;line-height:1.35}
+  .cta{margin:auto 48px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .btn{background:#1f2328;color:#fff;font-weight:800;font-size:30px;padding:22px 30px;border-radius:999px}
+  .code{border:3px dashed #C4543C;color:#C4543C;font-weight:800;font-size:26px;padding:14px 20px;border-radius:16px;text-align:center;line-height:1.2}
+</style></head>
+<body>
+<div id="pin">
+  <div class="top"><div class="logo"><svg width="56" height="56" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#C4543C"/><g fill="#FBF7F1"><rect x="6" y="6" width="5" height="5" rx="1"/><rect x="13.5" y="6" width="5" height="5" rx="1" opacity=".55"/><rect x="21" y="6" width="5" height="5" rx="1"/><rect x="6" y="13.5" width="5" height="5" rx="1" opacity=".55"/><rect x="13.5" y="13.5" width="5" height="5" rx="1"/><rect x="21" y="13.5" width="5" height="5" rx="1" opacity=".55"/><rect x="6" y="21" width="5" height="5" rx="1"/><rect x="13.5" y="21" width="5" height="5" rx="1" opacity=".55"/><rect x="21" y="21" width="5" height="5" rx="1"/></g></svg><span>Photo<b>Pattern</b></span></div><div class="url">photopattern.org</div></div>
+  <div class="art"><canvas id="real"></canvas><img id="thumb" class="thumb" alt=""><div class="arrow">→</div><div class="tag" id="tag"></div></div>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="cta"><div class="btn" id="btn"></div><div class="code" id="code"></div></div>
+</div>
+<script type="module">
+import { buildGridPattern } from '/src/lib/quantize.js';
+import { renderRealistic } from '/src/lib/realistic.js';
+import { vivid } from '/src/lib/enhance.js';
+const q = new URLSearchParams(location.search);
+const T = {
+  es: { tag: 'Punto de cruz', title: (t) => `Patrón de punto de cruz: ${t}`, sub: 'Colores DMC reales · PDF imprimible · También como diamond painting o pintura por números. ¡O hazlo con la foto de tu mascota!', btn: 'Hazlo en photopattern.org', code: 'NAVIDAD15<br>15% hasta el 24 dic' },
+  en: { tag: 'Cross-stitch', title: (t) => `Cross-stitch pattern: ${t}`, sub: 'Real DMC colors · Printable PDF · Also as diamond painting or paint by numbers. Or make one from your pet’s photo!', btn: 'Make it at photopattern.org', code: 'NAVIDAD15<br>15% off until Dec 24' },
+};
+const L = T[q.get('lang')] || T.es;
+const img = new Image(); img.crossOrigin = 'anonymous'; img.src = q.get('src');
+await img.decode();
+const s = Math.min(img.width, img.height), c = document.createElement('canvas'); c.width = c.height = 700;
+c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 700, 700);
+const pattern = buildGridPattern(vivid(c), 130, 130, 60, 'rect', 'photo');
+const real = renderRealistic(pattern, 'cross', 7);
+const out = document.getElementById('real'); out.width = real.width; out.height = real.height; out.getContext('2d').drawImage(real, 0, 0);
+document.getElementById('thumb').src = c.toDataURL('image/jpeg', 0.9);
+document.getElementById('tag').textContent = L.tag;
+document.getElementById('title').textContent = L.title(q.get('title') || '');
+document.getElementById('sub').textContent = L.sub;
+document.getElementById('btn').textContent = L.btn;
+document.getElementById('code').innerHTML = L.code;
+await document.fonts.ready;
+document.title = 'ready';
+</script>
+</body></html>
