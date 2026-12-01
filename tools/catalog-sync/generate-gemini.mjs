@@ -102,7 +102,7 @@ async function api(pathname, body, method = 'POST') {
       await new Promise((r) => setTimeout(r, wait * 1000));
       continue;
     }
-    const err = new Error(`Gemini ${res.status}: ${text.slice(0, 300)}`);
+    const err = new Error(`Gemini ${res.status}: ${text.slice(0, 700)}`);
     err.status = res.status;
     throw err;
   }
@@ -301,7 +301,9 @@ async function main() {
   if (existsSync(CATALOG)) {
     try { for (const d of JSON.parse(await fs.readFile(CATALOG, 'utf8')).designs || []) taken.add(d.id); } catch { /* ignore */ }
   }
+  let quotaFails = 0; // ideas in a row lost to quota errors even after long retries
   for (const idea of ideas) {
+    if (quotaFails >= 3) { log.warn('Gemini quota exhausted (daily or spending limit) – stopping here and publishing what was made.'); break; }
     if (ok >= LIMIT) { log.info(`Reached the limit of ${LIMIT} images for this run.`); break; }
     const category = slugify(idea.category || 'misc');
     if (QUOTA.has(category) && QUOTA.get(category) <= 0) continue; // category done for this run
@@ -323,11 +325,13 @@ async function main() {
         await fs.writeFile(path.join(dir, `${name}.json`), JSON.stringify({ title: idea.title, source: 'gemini', kind: idea.kind || 'design', prompt: idea.prompt, qa }, null, 2));
         log.ok(`${category}/${name}.png – score ${qa.score}/10`);
         saved = true;
+        quotaFails = 0;
         ok++;
         if (QUOTA.has(category)) QUOTA.set(category, QUOTA.get(category) - 1);
       } catch (e) {
         log.err(`${name}: ${e.message}`);
-        if (e.status && e.status < 500 && e.status !== 429) break; // bad request / safety block: next idea
+        if (e.status === 429) { quotaFails++; break; }
+        if (e.status && e.status < 500) break; // bad request / safety block: next idea
       }
     }
   }
