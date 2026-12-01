@@ -139,7 +139,12 @@ async function choose(kind) {
     if (/preview|exp/.test(n)) s -= 1;
     const v = parseFloat((n.match(/gemini-(\d+(\.\d+)?)/) || [])[1] || 0);
     s += v * 10;
-    if (kind === 'image') { if (/pro/.test(n)) s += 3; }
+    if (kind === 'image') {
+      // GEMINI_IMAGE_TIER=flash prefers the cheaper Flash image model ("Nano Banana").
+      const flash = process.env.GEMINI_IMAGE_TIER === 'flash';
+      if (/pro/.test(n)) s += flash ? -20 : 3;
+      if (flash && /flash/.test(n) && !/lite/.test(n)) s += 3;
+    }
     else if (/flash/.test(n) && !/lite/.test(n)) s += 2;
     return s;
   };
