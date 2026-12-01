@@ -4,7 +4,8 @@ import { navigate } from '../App.jsx';
 import { InstallButton } from './InstallApp.jsx';
 
 export default function Footer() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const seo = t('seo.pages');
   const link = (path, label) => (
     <a href={path} onClick={(e) => { e.preventDefault(); navigate(path); }} className="hover:text-ink">{label}</a>
   );
@@ -25,6 +26,16 @@ export default function Footer() {
           <InstallButton className="text-left font-medium text-ink hover:underline" />
         </nav>
       </div>
+      {seo && typeof seo === 'object' && (
+        <nav className="mx-auto mt-8 max-w-6xl px-4" aria-label={t('seo.nav.related')}>
+          <p className="mb-2 font-semibold">{t('seo.nav.related')}</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-muted">
+            {Object.values(seo).map((pg) => (
+              <li key={pg.slug}><a className="hover:text-ink hover:underline" href={`/${lang}/${pg.slug}/`}>{pg.h1}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
       <div className="mx-auto mt-8 max-w-6xl px-4 text-xs text-muted">
         <p>{t('footer.rights', { year: new Date().getFullYear() })}</p>
         <p className="mt-1">{t('footer.sampleCredit')}</p>

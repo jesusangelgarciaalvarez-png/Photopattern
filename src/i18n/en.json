@@ -789,5 +789,174 @@
     "cta": "Open my cart at Luca-S",
     "missing": "{n} color(s) were out of stock there when we last checked ({codes}): buy them with the Amazon button below.",
     "note": "Luca-S is an independent store; prices, stock and shipping are theirs. We never send your photo."
+  },
+  "seo": {
+    "nav": {
+      "home": "Home",
+      "make": "Make your pattern",
+      "faq": "Questions",
+      "related": "More ideas"
+    },
+    "common": {
+      "cta": "Try it free",
+      "ctaNote": "Free preview · pay only if you love it (US$4.99)",
+      "stepsTitle": "How it works",
+      "whyTitle": "Why PhotoPattern",
+      "faqTitle": "Frequently asked questions",
+      "steps": [
+        "Upload your photo (or pick a ready-made design).",
+        "Choose size, colors and background – see a free preview.",
+        "Download your printable PDF pattern instantly."
+      ],
+      "privacy": "Your photo never leaves your device: everything happens in your browser."
+    },
+    "pages": {
+      "pet-cross-stitch": {
+        "slug": "pet-cross-stitch-pattern",
+        "title": "Pet Cross-Stitch Pattern from Your Photo | PhotoPattern",
+        "desc": "Turn a photo of your dog or cat into a printable cross-stitch pattern with real DMC thread colors. Free preview, instant PDF.",
+        "h1": "Cross-stitch pattern of your pet, from a photo",
+        "intro": "Upload a photo of your dog, cat or any pet and get a detailed cross-stitch chart with real DMC thread codes, a shopping list and page-by-page grids. Remove the background and place them by the fireplace, in a garden or in your own living room – and stitch their name below.",
+        "why": [
+          "Real DMC colors, matched precisely to your photo",
+          "Background removal and scenes (fireplace, garden, Christmas…)",
+          "Add their name or a message stitched into the pattern",
+          "Easy-to-print grids with numbers every 10 squares"
+        ],
+        "faq": [
+          [
+            "What photo works best?",
+            "A sharp photo with your pet large in the frame and good light. Close-ups of the face give the most detail."
+          ],
+          [
+            "How big will it be?",
+            "You choose: from small (about 11 cm on 14-count Aida) to large or custom sizes up to about 45 cm."
+          ],
+          [
+            "Which threads do I need?",
+            "The PDF lists every DMC color with the number of skeins. You can buy them at any craft store or with our shopping links."
+          ]
+        ],
+        "type": "cross",
+        "img": "/designs/fox-forest.jpg"
+      },
+      "photo-diamond-painting": {
+        "slug": "custom-diamond-painting-from-photo",
+        "title": "Custom Diamond Painting from Your Photo | PhotoPattern",
+        "desc": "Create a custom diamond painting pattern from any photo: DMC drill codes, symbols and a full drill count. Free preview, instant PDF.",
+        "h1": "Custom diamond painting pattern from your photo",
+        "intro": "Turn any photo into a diamond painting chart with DMC drill codes, symbols, a drill count per color and canvas size – ready to print or take to a print shop. Square or round drills.",
+        "why": [
+          "DMC drill codes and exact drill counts (+10 %)",
+          "Square or round drills, canvas size calculated for you",
+          "Realistic preview of the finished sparkle",
+          "Pets, family, places or our seasonal designs"
+        ],
+        "faq": [
+          [
+            "Do you sell the drills?",
+            "We sell the pattern (PDF). The list tells you each DMC drill code and how many you need, with links to buy them."
+          ],
+          [
+            "Can I print it on a canvas?",
+            "Yes. Many print shops can print the PDF; you can also use a blank adhesive canvas."
+          ],
+          [
+            "How long does it take?",
+            "The pattern is ready in minutes. The project itself depends on the size and your pace."
+          ]
+        ],
+        "type": "diamond",
+        "img": "/designs/swans-heart-sunset.jpg"
+      },
+      "photo-paint-by-numbers": {
+        "slug": "paint-by-numbers-from-photo",
+        "title": "Paint by Numbers from Your Photo | PhotoPattern",
+        "desc": "Turn your photo into a custom paint-by-numbers pattern with numbered regions and an exact mixing guide using 7 basic acrylic colors.",
+        "h1": "Paint by numbers from your own photo",
+        "intro": "Get clean numbered regions and a mixing guide that tells you exactly how to make every color from 7 basic acrylics. Print on cardstock or trace onto canvas.",
+        "why": [
+          "Clean, paintable regions with numbers that fit",
+          "Exact mixing recipes from 7 basic acrylic paints",
+          "Works great with pets, portraits and landscapes",
+          "Tips for cardstock, canvas or print-shop printing"
+        ],
+        "faq": [
+          [
+            "Do I need special paper?",
+            "Regular paper wrinkles with paint. Use thick cardstock (200–250 gsm) or trace the outlines onto canvas."
+          ],
+          [
+            "Which paints do I need?",
+            "Only 7 basic acrylic colors; the guide tells you how to mix every shade."
+          ],
+          [
+            "How many colors can I choose?",
+            "15, 25 or 35 colors – fewer is easier, more is more detailed."
+          ]
+        ],
+        "type": "pbn",
+        "img": "/designs/mountain-cabin-river.jpg"
+      },
+      "guadalupe-pattern": {
+        "slug": "virgin-of-guadalupe-cross-stitch-pattern",
+        "title": "Virgin of Guadalupe Cross-Stitch & Diamond Painting Pattern | PhotoPattern",
+        "desc": "Printable Virgin of Guadalupe pattern for cross-stitch, diamond painting or paint by numbers, with real DMC colors. Perfect for December 12.",
+        "h1": "Virgin of Guadalupe pattern to stitch or paint",
+        "intro": "A beautiful Virgin of Guadalupe design ready to become a cross-stitch, diamond painting or paint-by-numbers pattern – with DMC colors, a shopping list and printable pages. Add a personal dedication.",
+        "why": [
+          "Respectful, high-quality artwork",
+          "Choose cross-stitch, diamond painting or paint by numbers",
+          "Add a dedication or family name",
+          "Instant PDF – ready for December 12"
+        ],
+        "faq": [
+          [
+            "Can I change the size?",
+            "Yes, choose small, medium, large or a custom size before downloading."
+          ],
+          [
+            "Can I add a message?",
+            "Yes – for example a family name or a prayer, stitched or painted into the pattern."
+          ],
+          [
+            "Is it a printable PDF?",
+            "Yes, a multi-page PDF with the legend and grids, ready to print at home."
+          ]
+        ],
+        "type": "cross",
+        "img": "/designs/virgen-guadalupe.jpg",
+        "design": "virgen-guadalupe"
+      },
+      "christmas-gift": {
+        "slug": "handmade-christmas-gift-photo-pattern",
+        "title": "Handmade Christmas Gift from a Photo | PhotoPattern",
+        "desc": "A last-minute handmade Christmas gift: turn a family or pet photo into a cross-stitch, diamond painting or paint-by-numbers pattern. Instant download.",
+        "h1": "A handmade Christmas gift made from your photo",
+        "intro": "Turn a favorite family or pet photo into a pattern they can stitch or paint – or make it yourself. Add “Merry Christmas” with their name, place the photo by a cozy fireplace, and download it instantly: perfect even at the last minute.",
+        "why": [
+          "Instant PDF – no shipping, no waiting",
+          "Christmas scenes and a personal message",
+          "A printable dedication page for the gift",
+          "Three crafts to choose from"
+        ],
+        "faq": [
+          [
+            "Is it a good last-minute gift?",
+            "Yes: the PDF is ready in minutes. Print it and give it with the materials, or as a promise of a handmade gift."
+          ],
+          [
+            "Can I add a dedication?",
+            "Yes – a gift page with “To / From / Message” is added to the PDF."
+          ],
+          [
+            "Is there a discount?",
+            "Use the code NAVIDAD15 for 15 % off until December 24."
+          ]
+        ],
+        "type": "cross",
+        "img": "/designs/fireplace-christmas-cat.jpg"
+      }
+    }
   }
 }

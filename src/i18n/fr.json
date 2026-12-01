@@ -789,5 +789,174 @@
     "cta": "Ouvrir mon panier chez Luca-S",
     "missing": "{n} couleur(s) étaient en rupture lors de notre dernière vérification ({codes}) : achetez-les avec le bouton Amazon ci-dessous.",
     "note": "Luca-S est une boutique indépendante ; prix, stock et livraison relèvent d’elle. Nous n’envoyons jamais votre photo."
+  },
+  "seo": {
+    "nav": {
+      "home": "Accueil",
+      "make": "Créer mon modèle",
+      "faq": "Questions",
+      "related": "Plus d’idées"
+    },
+    "common": {
+      "cta": "Essayer gratuitement",
+      "ctaNote": "Aperçu gratuit · vous ne payez que si vous l’adorez (4,99 USD)",
+      "stepsTitle": "Comment ça marche",
+      "whyTitle": "Pourquoi PhotoPattern",
+      "faqTitle": "Questions fréquentes",
+      "steps": [
+        "Importez votre photo (ou choisissez un modèle prêt).",
+        "Choisissez la taille, les couleurs et le fond : aperçu gratuit.",
+        "Téléchargez instantanément votre modèle PDF à imprimer."
+      ],
+      "privacy": "Votre photo ne quitte jamais votre appareil : tout se passe dans votre navigateur."
+    },
+    "pages": {
+      "pet-cross-stitch": {
+        "slug": "grille-point-de-croix-animal-photo",
+        "title": "Grille de point de croix de votre animal à partir d’une photo | PhotoPattern",
+        "desc": "Transformez la photo de votre chien ou chat en grille de point de croix imprimable avec de vraies couleurs DMC. Aperçu gratuit, PDF immédiat.",
+        "h1": "Grille de point de croix de votre animal, à partir d’une photo",
+        "intro": "Importez une photo de votre chien, chat ou autre animal et obtenez une grille détaillée avec de vrais codes DMC, une liste d’achats et des pages à imprimer. Supprimez le fond, placez-le près de la cheminée ou dans votre salon, et brodez son nom dessous.",
+        "why": [
+          "Vraies couleurs DMC, fidèles à votre photo",
+          "Suppression du fond et scènes (cheminée, jardin, Noël…)",
+          "Ajoutez son nom ou un message brodé",
+          "Grilles faciles à imprimer, numérotées tous les 10 points"
+        ],
+        "faq": [
+          [
+            "Quelle photo choisir ?",
+            "Une photo nette, bien éclairée, où l’animal occupe une grande partie de l’image."
+          ],
+          [
+            "Quelle taille ?",
+            "Au choix : de petit (environ 11 cm sur Aida 14) à grand ou sur mesure, jusqu’à environ 45 cm."
+          ],
+          [
+            "Quels fils faut-il ?",
+            "Le PDF liste chaque couleur DMC avec le nombre d’échevettes, avec des liens pour les acheter."
+          ]
+        ],
+        "type": "cross",
+        "img": "/designs/fox-forest.jpg"
+      },
+      "photo-diamond-painting": {
+        "slug": "broderie-diamant-personnalisee-photo",
+        "title": "Broderie diamant personnalisée à partir de votre photo | PhotoPattern",
+        "desc": "Créez un modèle de broderie diamant personnalisé : codes de diamants DMC, symboles et nombre de diamants. Aperçu gratuit, PDF immédiat.",
+        "h1": "Modèle de broderie diamant personnalisé avec votre photo",
+        "intro": "Transformez n’importe quelle photo en modèle de broderie diamant avec codes DMC, symboles, nombre de diamants par couleur et taille de toile, prêt à imprimer. Diamants carrés ou ronds.",
+        "why": [
+          "Codes de diamants DMC et quantités exactes (+10 %)",
+          "Diamants carrés ou ronds, taille de toile calculée",
+          "Aperçu réaliste du rendu final",
+          "Animaux, famille, lieux ou nos modèles de saison"
+        ],
+        "faq": [
+          [
+            "Vendez-vous les diamants ?",
+            "Nous vendons le modèle (PDF). La liste indique chaque code DMC et la quantité, avec des liens d’achat."
+          ],
+          [
+            "Puis-je l’imprimer sur toile ?",
+            "Oui, de nombreuses imprimeries impriment le PDF ; vous pouvez aussi utiliser une toile adhésive vierge."
+          ],
+          [
+            "Combien de temps ?",
+            "Le modèle est prêt en quelques minutes ; le projet dépend de la taille et de votre rythme."
+          ]
+        ],
+        "type": "diamond",
+        "img": "/designs/swans-heart-sunset.jpg"
+      },
+      "photo-paint-by-numbers": {
+        "slug": "peinture-par-numeros-photo",
+        "title": "Peinture par numéros à partir de votre photo | PhotoPattern",
+        "desc": "Transformez votre photo en peinture par numéros personnalisée, avec zones numérotées et guide de mélange exact à partir de 7 acryliques de base.",
+        "h1": "Peinture par numéros à partir de votre propre photo",
+        "intro": "Obtenez des zones numérotées nettes et un guide qui indique comment obtenir chaque couleur avec 7 acryliques de base. Imprimez sur papier cartonné ou décalquez sur toile.",
+        "why": [
+          "Zones nettes et faciles à peindre",
+          "Recettes de mélange exactes avec 7 peintures de base",
+          "Idéal pour animaux, portraits et paysages",
+          "Conseils pour papier cartonné, toile ou imprimerie"
+        ],
+        "faq": [
+          [
+            "Faut-il un papier spécial ?",
+            "Le papier ordinaire gondole. Utilisez du papier cartonné (200–250 g) ou décalquez sur toile."
+          ],
+          [
+            "Quelles peintures ?",
+            "Seulement 7 couleurs acryliques de base ; le guide indique chaque mélange."
+          ],
+          [
+            "Combien de couleurs ?",
+            "15, 25 ou 35 : moins, c’est plus simple ; plus, c’est plus détaillé."
+          ]
+        ],
+        "type": "pbn",
+        "img": "/designs/mountain-cabin-river.jpg"
+      },
+      "guadalupe-pattern": {
+        "slug": "grille-vierge-de-guadalupe-point-de-croix",
+        "title": "Grille de la Vierge de Guadalupe en point de croix et broderie diamant | PhotoPattern",
+        "desc": "Modèle imprimable de la Vierge de Guadalupe pour point de croix, broderie diamant ou peinture par numéros, avec de vraies couleurs DMC.",
+        "h1": "Modèle de la Vierge de Guadalupe à broder ou à peindre",
+        "intro": "Un magnifique visuel de la Vierge de Guadalupe prêt à devenir une grille de point de croix, broderie diamant ou peinture par numéros, avec couleurs DMC et pages à imprimer. Ajoutez une dédicace.",
+        "why": [
+          "Œuvre respectueuse et de grande qualité",
+          "Point de croix, broderie diamant ou peinture par numéros",
+          "Ajoutez une dédicace ou un nom de famille",
+          "PDF immédiat"
+        ],
+        "faq": [
+          [
+            "Puis-je changer la taille ?",
+            "Oui : petit, moyen, grand ou sur mesure avant de télécharger."
+          ],
+          [
+            "Puis-je ajouter un message ?",
+            "Oui, par exemple un nom de famille ou une prière, intégré au modèle."
+          ],
+          [
+            "Est-ce un PDF imprimable ?",
+            "Oui, un PDF de plusieurs pages avec légende et grilles."
+          ]
+        ],
+        "type": "cross",
+        "img": "/designs/virgen-guadalupe.jpg",
+        "design": "virgen-guadalupe"
+      },
+      "christmas-gift": {
+        "slug": "cadeau-noel-fait-main-photo",
+        "title": "Cadeau de Noël fait main à partir d’une photo | PhotoPattern",
+        "desc": "Un cadeau de Noël fait main, même de dernière minute : transformez une photo de famille ou de votre animal en modèle à broder ou à peindre. Téléchargement immédiat.",
+        "h1": "Un cadeau de Noël fait main à partir de votre photo",
+        "intro": "Transformez votre photo préférée en modèle à broder ou à peindre, à offrir ou à réaliser vous-même. Ajoutez « Joyeux Noël » et son prénom, placez la photo près d’une cheminée et téléchargez-le immédiatement.",
+        "why": [
+          "PDF immédiat : ni livraison ni attente",
+          "Scènes de Noël et message personnel",
+          "Page de dédicace imprimable",
+          "Trois loisirs créatifs au choix"
+        ],
+        "faq": [
+          [
+            "Est-ce un bon cadeau de dernière minute ?",
+            "Oui : le PDF est prêt en quelques minutes. Imprimez-le et offrez-le avec le matériel, ou comme promesse d’un cadeau fait main."
+          ],
+          [
+            "Puis-je ajouter une dédicace ?",
+            "Oui, une page cadeau « Pour / De / Message » est ajoutée au PDF."
+          ],
+          [
+            "Y a-t-il une réduction ?",
+            "Utilisez le code NAVIDAD15 pour 15 % de réduction jusqu’au 24 décembre."
+          ]
+        ],
+        "type": "cross",
+        "img": "/designs/fireplace-christmas-cat.jpg"
+      }
+    }
   }
 }

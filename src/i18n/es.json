@@ -789,5 +789,174 @@
     "cta": "Abrir mi carrito en Luca-S",
     "missing": "{n} color(es) estaban agotados allí la última vez que revisamos ({codes}): cómpralos con el botón de Amazon de abajo.",
     "note": "Luca-S es una tienda independiente; los precios, existencias y envíos son suyos. Nunca enviamos tu foto."
+  },
+  "seo": {
+    "nav": {
+      "home": "Inicio",
+      "make": "Haz tu patrón",
+      "faq": "Preguntas",
+      "related": "Más ideas"
+    },
+    "common": {
+      "cta": "Pruébalo gratis",
+      "ctaNote": "Vista previa gratis · pagas solo si te encanta (4,99 USD)",
+      "stepsTitle": "Cómo funciona",
+      "whyTitle": "Por qué PhotoPattern",
+      "faqTitle": "Preguntas frecuentes",
+      "steps": [
+        "Sube tu foto (o elige un diseño listo).",
+        "Elige tamaño, colores y fondo, y mira la vista previa gratis.",
+        "Descarga al instante tu patrón en PDF para imprimir."
+      ],
+      "privacy": "Tu foto nunca sale de tu dispositivo: todo ocurre en tu navegador."
+    },
+    "pages": {
+      "pet-cross-stitch": {
+        "slug": "patron-punto-de-cruz-mascota",
+        "title": "Patrón de punto de cruz de tu mascota con su foto | PhotoPattern",
+        "desc": "Convierte la foto de tu perro o gato en un patrón de punto de cruz imprimible con colores reales de hilo DMC. Vista previa gratis, PDF al instante.",
+        "h1": "Patrón de punto de cruz de tu mascota, a partir de una foto",
+        "intro": "Sube una foto de tu perro, gato o cualquier mascota y obtén un patrón de punto de cruz detallado con códigos reales de hilo DMC, lista de compras y cuadrículas página por página. Quita el fondo y ponlo junto a la chimenea, en un jardín o en tu propia sala, y borda su nombre debajo.",
+        "why": [
+          "Colores DMC reales, igualados con precisión a tu foto",
+          "Quitafondos y escenas (chimenea, jardín, Navidad…)",
+          "Agrega su nombre o un mensaje bordado en el patrón",
+          "Cuadrículas fáciles de imprimir, con números cada 10 cuadros"
+        ],
+        "faq": [
+          [
+            "¿Qué foto funciona mejor?",
+            "Una foto nítida, con tu mascota grande en la imagen y buena luz. Los acercamientos de la cara dan más detalle."
+          ],
+          [
+            "¿De qué tamaño queda?",
+            "Tú eliges: desde pequeño (unos 11 cm en Aida de 14) hasta grande o a medida, de hasta unos 45 cm."
+          ],
+          [
+            "¿Qué hilos necesito?",
+            "El PDF trae cada color DMC con el número de madejas. Puedes comprarlos en cualquier mercería o con nuestros enlaces de compra."
+          ]
+        ],
+        "type": "cross",
+        "img": "/designs/fox-forest.jpg"
+      },
+      "photo-diamond-painting": {
+        "slug": "diamond-painting-personalizado-con-foto",
+        "title": "Diamond painting personalizado con tu foto | PhotoPattern",
+        "desc": "Crea un patrón de diamond painting personalizado con cualquier foto: códigos de diamante DMC, símbolos y conteo de diamantes. Vista previa gratis.",
+        "h1": "Patrón de diamond painting personalizado con tu foto",
+        "intro": "Convierte cualquier foto en un patrón de diamond painting con códigos de diamante DMC, símbolos, la cantidad de diamantes de cada color y el tamaño del lienzo, listo para imprimir o llevar a una imprenta. Diamantes cuadrados o redondos.",
+        "why": [
+          "Códigos de diamante DMC y cantidades exactas (+10 %)",
+          "Diamantes cuadrados o redondos, con el tamaño del lienzo calculado",
+          "Vista previa realista del brillo terminado",
+          "Mascotas, familia, lugares o nuestros diseños de temporada"
+        ],
+        "faq": [
+          [
+            "¿Venden los diamantes?",
+            "Vendemos el patrón (PDF). La lista te dice cada código de diamante DMC y cuántos necesitas, con enlaces para comprarlos."
+          ],
+          [
+            "¿Puedo imprimirlo en un lienzo?",
+            "Sí. Muchas imprentas imprimen el PDF; también puedes usar un lienzo adhesivo en blanco."
+          ],
+          [
+            "¿Cuánto tarda?",
+            "El patrón está listo en minutos. El proyecto depende del tamaño y de tu ritmo."
+          ]
+        ],
+        "type": "diamond",
+        "img": "/designs/swans-heart-sunset.jpg"
+      },
+      "photo-paint-by-numbers": {
+        "slug": "pintura-por-numeros-con-tu-foto",
+        "title": "Pintura por números con tu foto | PhotoPattern",
+        "desc": "Convierte tu foto en un patrón de pintura por números personalizado, con zonas numeradas y una guía exacta para mezclar 7 colores acrílicos básicos.",
+        "h1": "Pintura por números con tu propia foto",
+        "intro": "Obtén zonas numeradas limpias y una guía de mezcla que te dice exactamente cómo lograr cada color con 7 acrílicos básicos. Imprímelo en cartulina o cálcalo sobre un lienzo.",
+        "why": [
+          "Zonas limpias y fáciles de pintar, con números que caben",
+          "Recetas exactas de mezcla con 7 pinturas acrílicas básicas",
+          "Funciona muy bien con mascotas, retratos y paisajes",
+          "Consejos para cartulina, lienzo o imprenta"
+        ],
+        "faq": [
+          [
+            "¿Necesito un papel especial?",
+            "El papel normal se arruga con la pintura. Usa cartulina gruesa (200–250 g) o calca el dibujo sobre un lienzo."
+          ],
+          [
+            "¿Qué pinturas necesito?",
+            "Solo 7 colores acrílicos básicos; la guía te dice cómo mezclar cada tono."
+          ],
+          [
+            "¿Cuántos colores puedo elegir?",
+            "15, 25 o 35 colores: menos es más fácil, más es más detallado."
+          ]
+        ],
+        "type": "pbn",
+        "img": "/designs/mountain-cabin-river.jpg"
+      },
+      "guadalupe-pattern": {
+        "slug": "patron-virgen-de-guadalupe-punto-de-cruz",
+        "title": "Patrón de la Virgen de Guadalupe en punto de cruz y diamond painting | PhotoPattern",
+        "desc": "Patrón imprimible de la Virgen de Guadalupe para punto de cruz, diamond painting o pintura por números, con colores DMC reales. Ideal para el 12 de diciembre.",
+        "h1": "Patrón de la Virgen de Guadalupe para bordar o pintar",
+        "intro": "Un hermoso diseño de la Virgen de Guadalupe listo para convertirse en patrón de punto de cruz, diamond painting o pintura por números, con colores DMC, lista de compras y páginas para imprimir. Agrégale una dedicatoria.",
+        "why": [
+          "Arte respetuoso y de alta calidad",
+          "Elige punto de cruz, diamond painting o pintura por números",
+          "Agrega una dedicatoria o el apellido de la familia",
+          "PDF al instante, listo para el 12 de diciembre"
+        ],
+        "faq": [
+          [
+            "¿Puedo cambiar el tamaño?",
+            "Sí, elige pequeño, mediano, grande o a medida antes de descargarlo."
+          ],
+          [
+            "¿Puedo agregar un mensaje?",
+            "Sí, por ejemplo el apellido de la familia o una oración, bordado o pintado dentro del patrón."
+          ],
+          [
+            "¿Es un PDF para imprimir?",
+            "Sí, un PDF de varias páginas con la leyenda y las cuadrículas, listo para imprimir en casa."
+          ]
+        ],
+        "type": "cross",
+        "img": "/designs/virgen-guadalupe.jpg",
+        "design": "virgen-guadalupe"
+      },
+      "christmas-gift": {
+        "slug": "regalo-navidad-hecho-a-mano-con-foto",
+        "title": "Regalo de Navidad hecho a mano con una foto | PhotoPattern",
+        "desc": "Un regalo de Navidad hecho a mano, incluso de último minuto: convierte una foto familiar o de tu mascota en un patrón para bordar o pintar. Descarga al instante.",
+        "h1": "Un regalo de Navidad hecho a mano con tu foto",
+        "intro": "Convierte tu foto favorita de la familia o de tu mascota en un patrón para bordar o pintar, para regalarlo o hacerlo tú. Agrega \"Feliz Navidad\" con su nombre, pon la foto junto a una chimenea y descárgalo al instante: perfecto incluso a último minuto.",
+        "why": [
+          "PDF al instante: sin envíos ni esperas",
+          "Escenas navideñas y mensaje personal",
+          "Página de dedicatoria imprimible para el regalo",
+          "Tres manualidades para elegir"
+        ],
+        "faq": [
+          [
+            "¿Sirve como regalo de último minuto?",
+            "Sí: el PDF está listo en minutos. Imprímelo y regálalo con los materiales, o como promesa de un regalo hecho a mano."
+          ],
+          [
+            "¿Puedo agregar una dedicatoria?",
+            "Sí, el PDF incluye una página de regalo con \"Para / De / Mensaje\"."
+          ],
+          [
+            "¿Hay descuento?",
+            "Usa el código NAVIDAD15 para tener 15 % de descuento hasta el 24 de diciembre."
+          ]
+        ],
+        "type": "cross",
+        "img": "/designs/fireplace-christmas-cat.jpg"
+      }
+    }
   }
 }
