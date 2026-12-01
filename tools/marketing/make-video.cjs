@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const OUT = path.resolve(process.argv[2] || 'marketing-output/video');
 const SRC = process.argv[3] || 'https://catalog.photopattern.org/catalog/christmas/golden-holiday-puppy.webp';
+const SUBJECT = process.argv[4] || 'pet'; // 'pet' or 'photo'
 const root = path.resolve(__dirname, '../..');
 const PORT = 5197;
 (async () => {
@@ -21,7 +22,7 @@ const PORT = 5197;
   });
   for (const lang of ['es', 'en']) {
     const dir = fs.mkdtempSync(path.join(OUT, `frames-${lang}-`));
-    await page.goto(`http://localhost:${PORT}/tools/marketing/video.html?lang=${lang}&src=${encodeURIComponent(SRC)}`);
+    await page.goto(`http://localhost:${PORT}/tools/marketing/video.html?lang=${lang}&subject=${SUBJECT}&src=${encodeURIComponent(SRC)}`);
     await page.waitForFunction(() => document.title === 'ready', null, { timeout: 120000 });
     const n = await page.evaluate(() => window.FRAMES);
     for (let i = 0; i < n; i++) {
