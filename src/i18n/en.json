@@ -394,7 +394,7 @@
         },
         {
           "h": "Links to shops",
-          "p": "The materials list links to searches on Amazon in your country. We only open the search (for example \"DMC 310\"); your photo and personal data are never shared. Once on Amazon, its own privacy policy applies. Some links may be affiliate links: we may earn a small commission at no extra cost to you."
+          "p": "The materials list links to searches on Amazon in your country and, for cross-stitch threads, to a pre-filled cart at Luca-S (luca-s.com). We only send product codes and quantities; your photo and personal data are never shared. Once on those stores, their own privacy policies apply. Some links may be affiliate links: we may earn a small commission at no extra cost to you."
         },
         {
           "h": "Hosting",
@@ -782,5 +782,12 @@
     "ios3": "Tap \"Add\" – done!",
     "ok": "Got it",
     "later": "Not now"
+  },
+  "lucas": {
+    "title": "All your threads in one cart",
+    "desc": "{added} of your {total} DMC colors (with the skeins you need) plus {ct}-count Aida fabric go straight into the cart at Luca-S, an embroidery store that ships worldwide. Approx. {price} before shipping.",
+    "cta": "Open my cart at Luca-S",
+    "missing": "{n} color(s) were out of stock there when we last checked ({codes}): buy them with the Amazon button below.",
+    "note": "Luca-S is an independent store; prices, stock and shipping are theirs. We never send your photo."
   }
 }

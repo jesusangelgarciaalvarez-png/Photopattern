@@ -394,7 +394,7 @@
         },
         {
           "h": "Liens vers des boutiques",
-          "p": "La liste du matériel renvoie à des recherches sur Amazon dans votre pays. Nous ouvrons seulement la recherche (par exemple « DMC 310 ») ; votre photo et vos données personnelles ne sont jamais partagées. Sur Amazon, sa propre politique de confidentialité s’applique. Certains liens peuvent être affiliés : nous pouvons percevoir une petite commission sans frais supplémentaires pour vous."
+          "p": "La liste du matériel renvoie à des recherches sur Amazon dans votre pays et, pour les fils de point de croix, à un panier prérempli chez Luca-S (luca-s.com). Nous n’envoyons que des codes produits et des quantités ; votre photo et vos données personnelles ne sont jamais partagées. Sur ces boutiques, leurs propres politiques de confidentialité s’appliquent. Certains liens peuvent être affiliés : nous pouvons percevoir une petite commission sans frais supplémentaires pour vous."
         },
         {
           "h": "Hébergement",
@@ -782,5 +782,12 @@
     "ios3": "Touchez « Ajouter » – c’est fait !",
     "ok": "Compris",
     "later": "Plus tard"
+  },
+  "lucas": {
+    "title": "Tous vos fils dans un seul panier",
+    "desc": "{added} de vos {total} couleurs DMC (avec les écheveaux nécessaires) et la toile Aida {ct} points sont ajoutés directement au panier de Luca-S, une boutique de broderie qui livre dans le monde entier. Environ {price} hors livraison.",
+    "cta": "Ouvrir mon panier chez Luca-S",
+    "missing": "{n} couleur(s) étaient en rupture lors de notre dernière vérification ({codes}) : achetez-les avec le bouton Amazon ci-dessous.",
+    "note": "Luca-S est une boutique indépendante ; prix, stock et livraison relèvent d’elle. Nous n’envoyons jamais votre photo."
   }
 }
