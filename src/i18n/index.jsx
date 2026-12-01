@@ -22,6 +22,11 @@ export function translate(lang, key, vars) {
 
 function initialLang() {
   try {
+    // ?lang=es (links from the SEO pages) wins and is remembered.
+    const q = new URLSearchParams(window.location.search).get('lang');
+    if (LANG_CODES.includes(q)) { localStorage.setItem(KEY, q); return q; }
+  } catch { /* ignore */ }
+  try {
     const saved = localStorage.getItem(KEY);
     if (LANG_CODES.includes(saved)) return saved;
   } catch { /* ignore */ }

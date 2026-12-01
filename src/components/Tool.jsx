@@ -14,7 +14,7 @@ import { buildMaterials } from '../lib/materials.js';
 import { applyEdits } from '../lib/edits.js';
 import { addMessage, defaultMessage } from '../lib/text.js';
 import { vivid } from '../lib/enhance.js';
-import { designToBlob, LEVEL_SETTINGS, loadRemoteCatalog } from '../lib/designs.js';
+import { designToBlob, LEVEL_SETTINGS, loadRemoteCatalog, DESIGNS } from '../lib/designs.js';
 import { track } from '../lib/catalogStats.js';
 import { completeCheckout } from '../lib/payment.js';
 import { PICK_EVENT } from './DesignCatalog.jsx';
@@ -90,6 +90,19 @@ export default function Tool() {
   // Look for an autosaved project once.
   useEffect(() => {
     loadProject().then((p) => { if (p?.photoBlob && p?.crop?.area) setSaved(p); });
+  }, []);
+
+  // Deep links from the SEO pages: ?type=cross|pbn|diamond and ?design=<id>.
+  useEffect(() => {
+    let q;
+    try { q = new URLSearchParams(window.location.search); } catch { return; }
+    const type = q.get('type');
+    if (['cross', 'pbn', 'diamond'].includes(type)) setSettings((st) => ({ ...st, type, colors: type === 'pbn' ? Math.min(st.colors, 35) : st.colors, ease: type === 'pbn' && st.ease === 'photo' ? 'detail' : st.ease }));
+    const id = q.get('design');
+    if (id) {
+      const d = DESIGNS.find((x) => x.id === id);
+      if (d) setTimeout(() => window.dispatchEvent(new CustomEvent(PICK_EVENT, { detail: d })), 300);
+    }
   }, []);
 
   // Back from Stripe Checkout: confirm the payment, then reopen the project.
