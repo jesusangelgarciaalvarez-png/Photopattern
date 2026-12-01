@@ -29,6 +29,11 @@ const i18n = { es: require(path.join(root, 'src/i18n/es.json')), en: require(pat
     if (d.source !== 'original') continue;
     designs.push({ id: d.id, src: `/designs/${d.id}.jpg`, title: { es: i18n.es.designs[d.id], en: i18n.en.designs[d.id] } });
   }
+  // PINS_ONLY=<regex> renders just the matching design ids (e.g. PINS_ONLY=guadalupe).
+  if (process.env.PINS_ONLY) {
+    const re = new RegExp(process.env.PINS_ONLY, 'i');
+    designs.splice(0, designs.length, ...designs.filter((d) => re.test(d.id)));
+  }
   console.log(`${designs.length} designs`);
 
   const vite = spawn(process.execPath, [path.join(root, 'node_modules/vite/bin/vite.js'), '--port', String(PORT), '--strictPort'], { cwd: root, stdio: 'ignore' });
