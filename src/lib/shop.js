@@ -1,3 +1,4 @@
+import lucas from '../data/lucas-dmc.json';
 // "Where to buy": links to Amazon searches for every material of the pattern
 // (threads, drills, paints, fabric/canvas, needles, brushes…), in the store of
 // the customer's country. Links are plain search URLs; nothing about the
@@ -102,4 +103,36 @@ export function setLink(type, store, colors) {
   const n = SET_SIZES.find((x) => x >= colors) || 447;
   const kind = type === 'cross' ? 'threadSet' : type === 'diamond' ? 'drillSet' : 'paintSet';
   return { n, href: link(store, q(kind, store, { n })) };
+}
+
+// --- Luca-S (luca-s.com): one link that fills the cart with every thread ---
+// Map built by tools/lucas/build-map.mjs (DMC code -> Shopify variant id).
+// Only threads in stock when the map was built are added; the rest are listed
+// so the customer can buy them elsewhere (e.g. Amazon). Optional affiliate
+// query string via VITE_LUCAS_QUERY (e.g. "ref=photopattern").
+
+export const LUCAS_ON = SHOP_ON && env.VITE_LUCAS !== 'off';
+
+/**
+ * @param {{code:string, skeins:number}[]} rows
+ * @param {number} fabricCt Aida count (11/14/16/18) or 0 for none
+ * @returns {null | {href:string, added:number, total:number, missing:string[], estimate:number, updated:string}}
+ */
+export function lucasCart(rows, fabricCt = 0) {
+  if (!LUCAS_ON || !rows?.length) return null;
+  const items = [], missing = [];
+  let estimate = 0;
+  for (const r of rows) {
+    const t = lucas.threads[r.code];
+    if (t && t.available) {
+      const q = Math.max(1, r.skeins || 1);
+      items.push(`${t.id}:${q}`);
+      estimate += t.price * q;
+    } else missing.push(r.code);
+  }
+  const f = fabricCt && lucas.fabric[fabricCt];
+  if (f) { items.push(`${f.id}:1`); estimate += f.price; }
+  if (!items.length) return null;
+  const q = env.VITE_LUCAS_QUERY ? `?${String(env.VITE_LUCAS_QUERY).replace(/^\?/, '')}` : '';
+  return { href: `https://luca-s.com/cart/${items.join(',')}${q}`, added: items.length - (f ? 1 : 0), total: rows.length, missing, estimate: Math.round(estimate * 100) / 100, updated: lucas.updated };
 }

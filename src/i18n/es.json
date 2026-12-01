@@ -394,7 +394,7 @@
         },
         {
           "h": "Enlaces a tiendas",
-          "p": "La lista de materiales enlaza a búsquedas en Amazon de tu país. Solo abrimos la búsqueda (por ejemplo «DMC 310»); nunca compartimos tu foto ni tus datos personales. Ya en Amazon, se aplica su propia política de privacidad. Algunos enlaces pueden ser de afiliado: podemos recibir una pequeña comisión sin costo extra para ti."
+          "p": "La lista de materiales enlaza a búsquedas en Amazon de tu país y, para los hilos de punto de cruz, a un carrito ya lleno en Luca-S (luca-s.com). Solo enviamos códigos de producto y cantidades; nunca compartimos tu foto ni tus datos personales. Ya en esas tiendas, se aplican sus propias políticas de privacidad. Algunos enlaces pueden ser de afiliado: podemos recibir una pequeña comisión sin costo extra para ti."
         },
         {
           "h": "Alojamiento",
@@ -782,5 +782,12 @@
     "ios3": "Pulsa \"Agregar\" y ¡listo!",
     "ok": "Entendido",
     "later": "Ahora no"
+  },
+  "lucas": {
+    "title": "Todos tus hilos en un solo carrito",
+    "desc": "{added} de tus {total} colores DMC (con las madejas necesarias) y la tela Aida de {ct} hilos se agregan directo al carrito de Luca-S, una tienda de bordado que envía a todo el mundo. Aprox. {price} más envío.",
+    "cta": "Abrir mi carrito en Luca-S",
+    "missing": "{n} color(es) estaban agotados allí la última vez que revisamos ({codes}): cómpralos con el botón de Amazon de abajo.",
+    "note": "Luca-S es una tienda independiente; los precios, existencias y envíos son suyos. Nunca enviamos tu foto."
   }
 }

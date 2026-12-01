@@ -14,7 +14,7 @@ import { similarDmc, mergeTargets, colorKey } from '../../lib/edits.js';
 import { fabricToBuy, patternDifficulty } from '../../lib/materials.js';
 import { LevelDots } from '../DesignCatalog.jsx';
 import { usePayment, unlockPhoto, startCheckout, grantCredits, isDemoMode, PLANS } from '../../lib/payment.js';
-import { shopLink, kitLinks, pickStore, storeInfo, hasAffiliate, SHOP_ON } from '../../lib/shop.js';
+import { shopLink, kitLinks, pickStore, storeInfo, hasAffiliate, SHOP_ON, lucasCart } from '../../lib/shop.js';
 import ShoppingAssistant from '../ShoppingAssistant.jsx';
 import { track } from '../../lib/catalogStats.js';
 
@@ -218,6 +218,23 @@ function Materials({ pattern, type, materials, settings, t, lang, onEdit, editsC
           </ul>
         </div>
       )}
+      {type === 'cross' && (() => {
+        const lc = lucasCart(materials.rows, settings.fabric);
+        if (!lc) return null;
+        return (
+          <div className="mb-4 rounded-2xl border-2 border-sage/40 bg-sage-soft/50 p-4" data-testid="lucas-cart">
+            <p className="font-semibold">🧺 {t('lucas.title')}</p>
+            <p className="mt-1 text-sm text-muted">{t('lucas.desc', { added: lc.added, total: lc.total, ct: settings.fabric, price: lc.estimate.toLocaleString(lang, { style: 'currency', currency: 'USD' }) })}</p>
+            <a href={lc.href} target="_blank" rel="sponsored noopener" className="mt-3 inline-flex min-h-12 items-center justify-center rounded-full bg-sage px-5 py-2.5 text-center font-semibold text-white hover:opacity-90" data-testid="lucas-cart-link">
+              {t('lucas.cta')} ↗
+            </a>
+            {lc.missing.length > 0 && (
+              <p className="mt-2 text-xs text-muted">{t('lucas.missing', { n: lc.missing.length, codes: lc.missing.slice(0, 12).join(', ') + (lc.missing.length > 12 ? '…' : '') })}</p>
+            )}
+            <p className="mt-1 text-xs text-muted">{t('lucas.note')}</p>
+          </div>
+        );
+      })()}
       {SHOP_ON && (
         <div className="mb-4 rounded-2xl border border-line bg-paper p-4" data-testid="shop-kit">
           <Button className="mb-3 w-full sm:w-auto" onClick={() => setShopping(true)} data-testid="shop-open">🛒 {t('shopAssist.cta')}</Button>
