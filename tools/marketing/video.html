@@ -1,0 +1,89 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head><body style="margin:0;background:#000"><canvas id="v" width="1080" height="1920"></canvas>
+<span style="font-family:Inter;font-weight:800">.</span><span style="font-family:'Playfair Display'">.</span>
+<script type="module">
+import { buildGridPattern } from '/src/lib/quantize.js';
+import { renderRealistic } from '/src/lib/realistic.js';
+import { drawGridPreview } from '/src/lib/render.js';
+import { addMessage } from '/src/lib/text.js';
+import { vivid } from '/src/lib/enhance.js';
+const q = new URLSearchParams(location.search);
+const T = {
+  es: { head: ['Tu mascota', 'convertida en patrón'], s1: '1. Sube su foto 📸', s2: '2. Patrón con colores DMC reales', s3: '3. Así se verá bordado 🧵', s4: 'Agrégale un mensaje 🎄', msg: 'Feliz Navidad, Max', crafts: 'Punto de cruz · Diamond painting\nPintura por números', code: 'NAVIDAD15 → 15% de descuento', until: 'hasta el 24 de diciembre' },
+  en: { head: ['Your pet', 'turned into a pattern'], s1: '1. Upload a photo 📸', s2: '2. Pattern with real DMC colors', s3: '3. What it looks like stitched 🧵', s4: 'Add a message 🎄', msg: 'Merry Christmas, Max', crafts: 'Cross-stitch · Diamond painting\nPaint by numbers', code: 'NAVIDAD15 → 15% off', until: 'until December 24' },
+};
+const L = T[q.get('lang')] || T.es;
+await document.fonts.load('800 40px Inter'); await document.fonts.load('700 40px "Playfair Display"');
+const img = new Image(); img.crossOrigin = 'anonymous'; img.src = q.get('src'); await img.decode();
+const s = Math.min(img.width, img.height), photo = document.createElement('canvas'); photo.width = photo.height = 960;
+photo.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 960, 960);
+const small = document.createElement('canvas'); small.width = small.height = 600; small.getContext('2d').drawImage(photo, 0, 0, 600, 600);
+const pat = buildGridPattern(vivid(small), 100, 100, 50, 'rect', 'photo');
+const chart = document.createElement('canvas'); chart.width = chart.height = 1200; drawGridPreview(chart.getContext('2d'), pat, 12, { symbols: true, colors: true });
+const real = renderRealistic(pat, 'cross', 12);
+const patMsg = addMessage(pat, 'cross', { text: L.msg, pos: 'bottom', color: '321', style: 'serif' });
+const realMsg = renderRealistic(patMsg, 'cross', 12);
+
+const c = document.getElementById('v'), g = c.getContext('2d');
+const W = 1080, H = 1920, BOX = { x: 60, y: 430, w: 960, h: 960 };
+const ease = (t) => (t < 0 ? 0 : t > 1 ? 1 : t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+function logo(x, y, sz) {
+  g.save(); g.translate(x, y); g.scale(sz / 32, sz / 32);
+  g.fillStyle = '#C4543C'; g.beginPath(); g.roundRect(0, 0, 32, 32, 7); g.fill();
+  g.fillStyle = '#FBF7F1';
+  for (let r = 0; r < 3; r++) for (let k = 0; k < 3; k++) { g.globalAlpha = (r + k) % 2 ? 0.55 : 1; g.beginPath(); g.roundRect(6 + k * 7.5, 6 + r * 7.5, 5, 5, 1); g.fill(); }
+  g.restore();
+}
+function brand(y = 90) {
+  logo(W / 2 - 230, y - 38, 76);
+  g.font = '800 64px Inter'; g.textBaseline = 'middle'; g.textAlign = 'left';
+  g.fillStyle = '#1f2328'; g.fillText('Photo', W / 2 - 138, y); const w = g.measureText('Photo').width;
+  g.fillStyle = '#C4543C'; g.fillText('Pattern', W / 2 - 138 + w, y);
+}
+function heading() {
+  g.textAlign = 'center'; g.fillStyle = '#1f2328'; g.font = '700 78px "Playfair Display"';
+  g.fillText(L.head[0], W / 2, 245); g.fillText(L.head[1], W / 2, 335);
+}
+function box(src, zoom = 1, alpha = 1, fitTall = false) {
+  g.save(); g.globalAlpha = alpha; g.beginPath(); g.roundRect(BOX.x, BOX.y, BOX.w, BOX.h, 40); g.clip();
+  g.fillStyle = '#fff'; g.fillRect(BOX.x, BOX.y, BOX.w, BOX.h);
+  const sc = (fitTall ? Math.min(BOX.w / src.width, BOX.h / src.height) : Math.max(BOX.w / src.width, BOX.h / src.height)) * zoom;
+  const dw = src.width * sc, dh = src.height * sc;
+  g.drawImage(src, BOX.x + (BOX.w - dw) / 2, BOX.y + (BOX.h - dh) / 2, dw, dh);
+  g.restore();
+}
+function caption(text, a = 1) {
+  g.save(); g.globalAlpha = a; g.font = '800 58px Inter'; g.textAlign = 'center';
+  const w = g.measureText(text).width + 80;
+  g.fillStyle = '#1f2328'; g.beginPath(); g.roundRect((W - w) / 2, 1450, w, 110, 55); g.fill();
+  g.fillStyle = '#fff'; g.fillText(text, W / 2, 1507); g.restore();
+}
+function footer() { g.font = '700 46px Inter'; g.fillStyle = '#6b6259'; g.textAlign = 'center'; g.fillText('photopattern.org', W / 2, 1720); }
+const FPS = 30, N = 15 * FPS;
+window.frame = (i) => {
+  const t = i / FPS;
+  g.fillStyle = '#FBF7F1'; g.fillRect(0, 0, W, H);
+  if (t < 12) {
+    brand(); heading();
+    if (t < 3) { box(photo, 1 + 0.06 * t / 3); caption(L.s1, ease(t / 0.4)); }
+    else if (t < 6) { const k = ease((t - 3) / 0.6); box(photo, 1.06, 1 - k); box(chart, 2.6 - 0.4 * ease((t - 3) / 3), k); caption(L.s2); }
+    else if (t < 9) { const z = 2.2 - 1.2 * ease((t - 6) / 1.6); const k = ease((t - 7.6) / 0.8); box(chart, z, 1 - k); box(real, 1, k); caption(t < 7.6 ? L.s2 : L.s3); }
+    else { const k = ease((t - 9) / 0.6); box(real, 1, 1 - k); box(realMsg, 1, k, true); caption(L.s4); }
+    footer();
+  } else {
+    const a = ease((t - 12) / 0.5); g.globalAlpha = a;
+    brand(560);
+    g.textAlign = 'center'; g.fillStyle = '#1f2328'; g.font = '700 58px "Playfair Display"';
+    L.crafts.split('\n').forEach((ln, k) => g.fillText(ln, W / 2, 760 + k * 92));
+    g.font = '800 92px Inter'; g.fillStyle = '#C4543C'; g.fillText('photopattern.org', W / 2, 1060);
+    g.strokeStyle = '#C4543C'; g.lineWidth = 6; g.setLineDash([18, 12]); g.beginPath(); g.roundRect(70, 1180, 940, 210, 30); g.stroke(); g.setLineDash([]);
+    g.font = '800 50px Inter'; g.fillText(L.code, W / 2, 1265); g.font = '600 44px Inter'; g.fillStyle = '#6b6259'; g.fillText(L.until, W / 2, 1335);
+    g.globalAlpha = 1;
+  }
+  return c.toDataURL('image/jpeg', 0.92);
+};
+window.FRAMES = N;
+document.title = 'ready';
+</script></body></html>
