@@ -38,6 +38,7 @@ const PLAN = arg('--plan', null);
 // Max approved images in one run (bulk plans run in several batches).
 const LIMIT = Math.max(1, Number(arg('--limit', process.env.BULK_LIMIT || 100)));
 const MIN_SCORE = Number(process.env.MIN_QA_SCORE || 8);
+const PACE_MS = Number(process.env.GEMINI_PACE_MS || 6000);
 const MAX_TRIES = 2; // attempts per idea before giving up on it
 
 // Seasonal calendar (crafters start 8–12 weeks ahead).
@@ -84,7 +85,8 @@ const BACKDROP_STYLE = [
 // Gemini REST helpers (model names change often: we auto-detect if needed)
 async function api(pathname, body, method = 'POST') {
   if (!KEY || KEY.startsWith('your_')) throw new Error('Missing GEMINI_API_KEY in .env (get one at aistudio.google.com → Get API key).');
-  for (let attempt = 1; attempt <= 4; attempt++) {
+  const TRIES = 7;
+  for (let attempt = 1; attempt <= TRIES; attempt++) {
     const res = await fetch(`${API}/${pathname}`, {
       method,
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': KEY },
@@ -92,9 +94,12 @@ async function api(pathname, body, method = 'POST') {
     });
     if (res.ok) return res.json();
     const text = await res.text();
-    if ((res.status === 429 || res.status >= 500) && attempt < 4) {
-      log.warn(`Gemini busy (${res.status}), retrying in ${5 * attempt}s…`);
-      await new Promise((r) => setTimeout(r, 5000 * attempt));
+    if ((res.status === 429 || res.status >= 500) && attempt < TRIES) {
+      // Per-minute quotas: wait long enough for the window to reset (honor Retry-After).
+      const ra = Number(res.headers.get('retry-after')) || 0;
+      const wait = Math.max(ra, res.status === 429 ? Math.min(120, 20 * attempt) : 5 * attempt);
+      log.warn(`Gemini busy (${res.status}), retrying in ${wait}s…`);
+      await new Promise((r) => setTimeout(r, wait * 1000));
       continue;
     }
     const err = new Error(`Gemini ${res.status}: ${text.slice(0, 300)}`);
@@ -134,7 +139,12 @@ async function choose(kind) {
     if (/preview|exp/.test(n)) s -= 1;
     const v = parseFloat((n.match(/gemini-(\d+(\.\d+)?)/) || [])[1] || 0);
     s += v * 10;
-    if (kind === 'image') { if (/pro/.test(n)) s += 3; }
+    if (kind === 'image') {
+      // GEMINI_IMAGE_TIER=flash prefers the cheaper Flash image model ("Nano Banana").
+      const flash = process.env.GEMINI_IMAGE_TIER === 'flash';
+      if (/pro/.test(n)) s += flash ? -20 : 3;
+      if (flash && /flash/.test(n) && !/lite/.test(n)) s += 3;
+    }
     else if (/flash/.test(n) && !/lite/.test(n)) s += 2;
     return s;
   };
@@ -302,6 +312,7 @@ async function main() {
     let saved = false;
     for (let attempt = 1; attempt <= MAX_TRIES && !saved; attempt++) {
       try {
+        await new Promise((r) => setTimeout(r, PACE_MS)); // stay under per-minute image quota
         const img = await generateImage(`${idea.prompt}. ${idea.kind === 'backdrop' ? BACKDROP_STYLE : STYLE}`);
         const qa = await rate(img.b64, img.mime, idea.kind);
         if (qa.score < MIN_SCORE) {

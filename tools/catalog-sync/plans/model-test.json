@@ -1,0 +1,20 @@
+{
+  "note": "Model comparison test: 10 designs in the categories still to do. Run with dry_run (nothing is published).",
+  "categories": [
+    {
+      "category": "animals",
+      "count": 4,
+      "brief": "Realistic pet and wildlife portraits: dog breeds, cats, horse, owl"
+    },
+    {
+      "category": "florals",
+      "count": 3,
+      "brief": "Rich flower arrangements and close-ups"
+    },
+    {
+      "category": "landscapes",
+      "count": 3,
+      "brief": "Beautiful landscapes: lighthouse, mountain lake, Mexican colonial town"
+    }
+  ]
+}

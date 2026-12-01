@@ -13,12 +13,20 @@ on:
       limit:
         description: 'Max approved images in this run'
         default: '100'
+      image_tier:
+        description: 'Image model: pro (best) or flash (cheaper)'
+        default: 'pro'
+      dry_run:
+        description: 'Test only: generate and keep a copy, do not publish'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: weekly-designs
+  # Test runs (dry_run) may run next to a real batch; real batches never overlap.
+  group: ${{ inputs.dry_run && format('model-test-{0}', github.run_id) || 'weekly-designs' }}
   cancel-in-progress: false
 
 jobs:
@@ -46,10 +54,11 @@ jobs:
           R2_PREFIX: ${{ vars.R2_PREFIX || 'catalog' }}
           PLAN: ${{ inputs.plan }}
           LIMIT: ${{ inputs.limit }}
+          GEMINI_IMAGE_TIER: ${{ inputs.image_tier }}
           MIN_QA_SCORE: ${{ vars.MIN_QA_SCORE || '8' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
           GEMINI_TEXT_MODEL: ${{ vars.GEMINI_TEXT_MODEL }}
-        run: node generate-gemini.mjs --plan "$PLAN" --limit "$LIMIT"
+        run: node generate-gemini.mjs --plan "$PLAN" --limit "$LIMIT" ${{ inputs.dry_run && '--dry-run' || '' }}
       - name: Keep a copy of this week's images (30 days)
         if: always()
         uses: actions/upload-artifact@v4
