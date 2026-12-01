@@ -9,5 +9,7 @@ node tools/marketing/make-video.cjs marketing-output/video   # video vertical 15
 
 - Los pines toman todos los diseños del catálogo (R2 + los originales) y crean `textos-es.txt` /
   `texts-en.txt` con título, descripción y enlace para Pinterest, Facebook e Instagram.
-- El video usa por defecto el cachorro navideño; pasa otra imagen como 2.º argumento.
+- `PINS_ONLY=guadalupe node tools/marketing/make-pins.cjs …` hace solo los diseños cuyo id coincide.
+- El video usa por defecto el cachorro navideño; pasa otra imagen como 2.º argumento y, como 3.º,
+  `pet` (mascota), `photo` (foto genérica) o `guadalupe` (versión 12 de diciembre).
 - Necesita `ffmpeg` para el video. El código de descuento y las fechas están en `pin.html` y `video.html`.
