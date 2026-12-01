@@ -15,6 +15,11 @@ const T = {
   en: { head: ['Your pet', 'turned into a pattern'], s1: '1. Upload a photo 📸', s2: '2. Pattern with real DMC colors', s3: '3. What it looks like stitched 🧵', s4: 'Add a message 🎄', msg: 'Merry Christmas, Max', crafts: 'Cross-stitch · Diamond painting\nPaint by numbers', code: 'NAVIDAD15 → 15% off', until: 'until December 24' },
 };
 const L = T[q.get('lang')] || T.es;
+// ?subject=photo: generic heading/message for non-pet images (Santa, landscapes…).
+if (q.get('subject') === 'photo') {
+  L.head = q.get('lang') === 'en' ? ['Your photo', 'turned into a pattern'] : ['Tu foto', 'convertida en patrón'];
+  L.msg = q.get('lang') === 'en' ? 'Merry Christmas' : 'Feliz Navidad';
+}
 await document.fonts.load('800 40px Inter'); await document.fonts.load('700 40px "Playfair Display"');
 const img = new Image(); img.crossOrigin = 'anonymous'; img.src = q.get('src'); await img.decode();
 const s = Math.min(img.width, img.height), photo = document.createElement('canvas'); photo.width = photo.height = 960;
