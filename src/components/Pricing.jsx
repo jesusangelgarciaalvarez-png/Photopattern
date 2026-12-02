@@ -1,8 +1,11 @@
 import { useI18n } from '../i18n/index.jsx';
 import { Button } from './ui.jsx';
+import { PLANS } from '../lib/payment.js';
+import { mxnApprox } from '../lib/price.js';
 
 function Plan({ k, featured }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const mxn = mxnApprox(PLANS[k].price, lang);
   return (
     <div className={`relative flex flex-col rounded-3xl border-2 bg-white p-6 ${featured ? 'border-brand shadow-lg' : 'border-line'}`}>
       {featured && (
@@ -13,6 +16,7 @@ function Plan({ k, featured }) {
         <span className="text-4xl font-semibold tracking-tight">{t(`pricing.${k}.price`)}</span>
         <span className="ml-2 text-sm text-muted">{t(`pricing.${k}.unit`)}</span>
       </p>
+      {mxn && <p className="mt-1 text-sm text-muted" data-testid={`mxn-${k}`}>{t('price.mxn', { n: mxn })}</p>}
       <ul className="mt-5 flex-1 space-y-2 text-sm">
         {t(`pricing.${k}.features`).map((f) => (
           <li key={f} className="flex gap-2"><span className="text-sage" aria-hidden="true">✓</span>{f}</li>

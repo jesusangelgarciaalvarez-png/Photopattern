@@ -124,7 +124,7 @@ try {
   if (!process.env.E2E_BASE) await waitForServer();
   const results = [];
   results.push(await run('desktop', { viewport: { width: 1366, height: 900 } }, { shape: 'round' }));
-  results.push(await run('iphone', { ...devices['iPhone 14'] }, { lang: 'es', shape: 'oval' }));
+  results.push(await run('iphone', { ...devices['iPhone 14'], locale: 'es-MX' }, { lang: 'es', shape: 'oval' }));
   for (const r of results) {
     console.log(`${r.name}: ${r.pdfs.length} PDFs, ${r.errors.length} console errors`);
     for (const e of r.errors) console.log('  !', e.slice(0, 300));

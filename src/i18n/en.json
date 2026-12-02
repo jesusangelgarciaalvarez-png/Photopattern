@@ -958,5 +958,9 @@
         "img": "/designs/fireplace-christmas-cat.jpg"
       }
     }
+  },
+  "price": {
+    "mxn": "≈ MX${n}",
+    "mxnNote": "Approximate price in Mexican pesos; you will see the exact amount at checkout."
   }
 }
