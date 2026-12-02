@@ -99,7 +99,7 @@ exists.
   image), `edits.js` (replace/merge colors), `designs.js` (catalog),
   `catalogStats.js` (anonymous stats, popular, retire after 90 days without
   purchases), `storage.js` (IndexedDB autosave – device only),
-  `backgroundRemoval.js`, `payment.js`, `paint.js` (mixing guide), `shop.js`
+  `backgroundRemoval.js`, `payment.js`, `price.js` (≈ MXN hint for Mexican visitors, `VITE_MXN_PER_USD`), `paint.js` (mixing guide), `shop.js`
   (Amazon search links per country for threads/drills/paints + kit; affiliate
   tags via `VITE_AMAZON_TAG_US|MX|ES|FR|UK`, `VITE_SHOP=off` hides).
 - `tools/catalog-sync/` – `generate-gemini.mjs` (weekly, via

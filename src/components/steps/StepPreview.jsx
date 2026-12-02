@@ -17,6 +17,7 @@ import { usePayment, unlockPhoto, startCheckout, grantCredits, isDemoMode, PLANS
 import { shopLink, kitLinks, pickStore, storeInfo, hasAffiliate, SHOP_ON, lucasCart } from '../../lib/shop.js';
 import ShoppingAssistant from '../ShoppingAssistant.jsx';
 import { track } from '../../lib/catalogStats.js';
+import { mxnApprox } from '../../lib/price.js';
 
 function drawWatermark(ctx, w, h, text) {
   ctx.save();
@@ -460,6 +461,8 @@ export default function StepPreview({ photoId, designId, source, settings, updat
   };
 
   const editKeyOf = (i) => colorKey(pattern.palette[i]);
+  // " (≈ MX$90)" after a USD price for visitors in Mexico.
+  const mxn = (usd) => { const v = mxnApprox(usd, lang); return v ? <> <span className="whitespace-nowrap">({t('price.mxn', { n: v })})</span></> : null; };
 
   const buy = async (plan) => {
     setMsg('');
@@ -564,8 +567,8 @@ export default function StepPreview({ photoId, designId, source, settings, updat
             <Button onClick={() => { if (unlockPhoto(photoId)) track(designId, 'purchase'); }} data-testid="use-credit">{t('unlock.useCredit')}</Button>
           ) : (
             <>
-              <Button onClick={() => buy('single')} data-testid="buy-single">{t('unlock.single')}</Button>
-              <Button variant="dark" onClick={() => buy('bundle')}>{t('unlock.bundle')}</Button>
+              <Button onClick={() => buy('single')} data-testid="buy-single"><span>{t('unlock.single')}{mxn(PLANS.single.price)}</span></Button>
+              <Button variant="dark" onClick={() => buy('bundle')}><span>{t('unlock.bundle')}{mxn(PLANS.bundle.price)}</span></Button>
             </>
           )}
           {!isPaid && (
@@ -576,6 +579,7 @@ export default function StepPreview({ photoId, designId, source, settings, updat
         </div>
         {credits > 0 && <p className="mt-2 text-xs text-muted">{t('unlock.credits', { n: credits })}</p>}
         <p className="mt-3 text-xs text-muted">{t('unlock.secure')}</p>
+        {!isPaid && mxnApprox(PLANS.single.price, lang) && <p className="mt-1 text-xs text-muted" data-testid="mxn-note">{t('price.mxnNote')}</p>}
         {msg && <p role="alert" className="mt-3 rounded-lg bg-white px-3 py-2 text-sm">{msg}</p>}
         <GiftForm gift={gift} setGift={setGift} t={t} />
       </section>
