@@ -18,6 +18,7 @@ import { shopLink, kitLinks, pickStore, storeInfo, hasAffiliate, SHOP_ON, lucasC
 import ShoppingAssistant from '../ShoppingAssistant.jsx';
 import { track } from '../../lib/catalogStats.js';
 import { mxnApprox } from '../../lib/price.js';
+import { funnel } from '../../lib/funnel.js';
 
 function drawWatermark(ctx, w, h, text) {
   ctx.save();
@@ -465,6 +466,7 @@ export default function StepPreview({ photoId, designId, source, settings, updat
   const mxn = (usd) => { const v = mxnApprox(usd, lang); return v ? <> <span className="whitespace-nowrap">({t('price.mxn', { n: v })})</span></> : null; };
 
   const buy = async (plan) => {
+    funnel(plan === 'bundle' ? 'buy_bundle' : 'buy_single');
     setMsg('');
     try {
       const r = await startCheckout(plan, { lang, photoId, designId });
@@ -497,6 +499,7 @@ export default function StepPreview({ photoId, designId, source, settings, updat
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
       window.dispatchEvent(new Event(DOWNLOADED));
+      if (!paid) funnel('sample_pdf');
     } catch (e) {
       console.error(e);
       setMsg(t('unlock.error'));

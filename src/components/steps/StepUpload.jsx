@@ -64,12 +64,12 @@ export default function StepUpload({ photo, setPhoto, crop, onDone }) {
   const input = useRef(null);
   const [catalogOpen, setCatalogOpen] = useState(false);
 
-  const accept = useCallback(async (blob) => {
+  const accept = useCallback(async (blob, extra = {}) => {
     setError('');
     if (!blob || !TYPES.includes(blob.type)) { setError(t('upload.errorType')); return; }
     setLoading(true);
     try {
-      const p = await photoFromBlob(blob);
+      const p = await photoFromBlob(blob, extra);
       setPos({ x: 0, y: 0 });
       setZoom(1);
       setPhoto(p);
@@ -84,7 +84,7 @@ export default function StepUpload({ photo, setPhoto, crop, onDone }) {
     setLoading(true);
     try {
       const res = await fetch('/sample-cat.jpg');
-      await accept(await res.blob());
+      await accept(await res.blob(), { sample: true });
     } catch {
       setError(t('upload.errorLoad'));
       setLoading(false);

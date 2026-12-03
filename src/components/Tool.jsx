@@ -16,6 +16,7 @@ import { addMessage, defaultMessage } from '../lib/text.js';
 import { vivid } from '../lib/enhance.js';
 import { designToBlob, LEVEL_SETTINGS, loadRemoteCatalog, DESIGNS } from '../lib/designs.js';
 import { track } from '../lib/catalogStats.js';
+import { funnel, visitSource } from '../lib/funnel.js';
 import { completeCheckout } from '../lib/payment.js';
 import { PICK_EVENT } from './DesignCatalog.jsx';
 import {
@@ -113,9 +114,11 @@ export default function Tool() {
     completeCheckout().then((r) => {
       if (!r) return;
       setCheckout(r);
-      if (r.status === 'paid') track(r.designId, 'purchase');
+      if (r.status === 'paid') { track(r.designId, 'purchase'); funnel('paid'); }
     });
   }, []);
+  // Anonymous step counter: one "land" per visit (source read before the URL changes).
+  useEffect(() => { visitSource(); funnel('land'); }, []);
   const autoRestored = useRef(false);
   useEffect(() => {
     if (!checkout || checkout.status === 'verifying' || !saved || photo || autoRestored.current) return;
@@ -243,6 +246,8 @@ export default function Tool() {
   }, []);
 
   const go = (n) => {
+    if (n === 1) funnel(photo?.designId ? 'design' : photo?.sample ? 'sample_photo' : 'own_photo');
+    funnel(['background', 'settings', 'preview'][n - 1]);
     setStep(n);
     requestAnimationFrame(() => {
       const el = top.current;

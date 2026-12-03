@@ -20,7 +20,11 @@
       "Vraies couleurs de fils DMC",
       "Impression à la maison en Letter ou A4",
       "Paiement unique, sans abonnement"
-    ]
+    ],
+    "before": "Votre photo",
+    "after": "Votre motif brodé",
+    "beforeAlt": "Photo d’un chiot golden retriever dans une boîte cadeau de Noël",
+    "afterAlt": "Le même chiot en motif de point de croix, tel qu’il rend une fois brodé"
   },
   "steps": {
     "upload": "Photo",
@@ -382,7 +386,7 @@
         },
         {
           "h": "Statistiques anonymes des modèles",
-          "p": "Pour afficher les modèles populaires et renouveler le catalogue, nous comptons combien de fois chaque modèle prêt à l’emploi est choisi, aimé ou acheté. Seuls le nom du modèle et la date sont enregistrés : pas de photo, pas de cookie, pas d’adresse IP, rien qui vous identifie."
+          "p": "Pour afficher les modèles populaires et renouveler le catalogue, nous comptons combien de fois chaque modèle prêt à l’emploi est choisi, aimé ou acheté. Seuls le nom du modèle et la date sont enregistrés : pas de photo, pas de cookie, pas d’adresse IP, rien qui vous identifie. Nous comptons aussi, de façon anonyme, combien de visites atteignent chaque étape de l’outil (par exemple « a importé une photo » ou « a cliqué sur payer ») et si la visite vient de l’une de nos publicités Facebook/Instagram. Seuls le nom de l’étape, cette origine et la date sont enregistrés, une fois par visite, mémorisés dans l’onglet de votre navigateur jusqu’à sa fermeture : aucune photo, aucun cookie, aucune adresse IP et rien qui vous identifie."
         },
         {
           "h": "Paiements",

@@ -20,7 +20,11 @@
       "Real DMC thread colors",
       "Print at home on Letter or A4",
       "One-time price, no subscription"
-    ]
+    ],
+    "before": "Your photo",
+    "after": "Your stitched pattern",
+    "beforeAlt": "Photo of a golden retriever puppy in a Christmas gift box",
+    "afterAlt": "The same puppy as a cross-stitch pattern, as it looks stitched"
   },
   "steps": {
     "upload": "Photo",
@@ -382,7 +386,7 @@
         },
         {
           "h": "Anonymous design statistics",
-          "p": "To show popular designs and refresh the catalog, we count how many times each ready-made design is chosen, liked or bought. Only the design name and the date are recorded – no photos, no cookies, no IP addresses and nothing that identifies you."
+          "p": "To show popular designs and refresh the catalog, we count how many times each ready-made design is chosen, liked or bought. Only the design name and the date are recorded – no photos, no cookies, no IP addresses and nothing that identifies you. We also count, anonymously, how many visits reach each step of the tool (for example “uploaded a photo” or “pressed pay”) and whether the visit came from one of our Facebook/Instagram ads. Only the step name, that source and the date are stored, once per visit, kept in your browser tab until you close it: no photos, no cookies, no IP addresses and nothing that identifies you."
         },
         {
           "h": "Payments",
