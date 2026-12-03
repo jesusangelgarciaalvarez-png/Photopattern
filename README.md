@@ -80,6 +80,13 @@ Para activarlo en Cloudflare:
 3. En el proyecto de Pages → **Settings → Bindings → D1**: nombre de variable `DB` → base `photopattern-stats`.
 4. Variable de entorno de build `VITE_STATS_ENABLED` = `true` y volver a desplegar.
 
+**Contadores por paso (embudo):** con lo mismo se cuentan, de forma anónima, cuántas visitas llegan a
+cada paso de la herramienta (entraron, subieron foto, vista previa, pulsaron pagar, pagaron), separando
+las que vienen del anuncio de Facebook/Instagram (`fbclid` / `utm_source`). Solo paso + origen + fecha.
+Para verlos: agrega en Pages el secreto `STATS_KEY` (una palabra secreta) y abre
+`https://photopattern.org/api/funnel-report?key=TU_PALABRA`. Si la base ya existía, crea la tabla nueva
+ejecutando otra vez `functions/schema.sql` (o pegándolo en la consola de D1).
+
 Las funciones están en `functions/api/` (Cloudflare Pages Functions). Para probar en tu computadora:
 `cp wrangler.example.toml wrangler.toml`, `npm run build`, aplicar el esquema con `--local` y
 `npx wrangler pages dev dist`.
