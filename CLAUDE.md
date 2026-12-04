@@ -44,7 +44,9 @@ clearly, without jargon.
    server calls allowed are anonymous catalog counters (design id + day),
    Cloudflare Web Analytics (cookieless visit counts, owner-approved
    2026-11-30, disclosed on /privacy) and, later, payments.
-2. **i18n:** English is the default; Spanish and French are complete.
+2. **i18n:** English is the default; Spanish and French are complete. First
+   visit uses the browser language (es/fr/en) when supported, `?lang=` wins,
+   then the saved choice.
    Every new user-facing string is born in all three files at once:
    `src/i18n/en.json`, `es.json`, `fr.json` (UI, backdrop names, PDF texts,
    legal pages). Preference is stored in `localStorage` (`pp_lang`).
@@ -98,7 +100,7 @@ exists.
   (skeins, drills, fabric to buy), `realistic.js` ("how it will look" + share
   image), `edits.js` (replace/merge colors), `designs.js` (catalog),
   `catalogStats.js` (anonymous stats, popular, retire after 90 days without
-  purchases), `storage.js` (IndexedDB autosave – device only),
+  purchases), `storage.js` (IndexedDB autosave – device only), `pattern.worker.js` (base pattern built in a Web Worker, fallback on the page; engine canvases via `canvas.js` so they work in workers),
   `backgroundRemoval.js`, `payment.js`, `price.js` (≈ MXN hint for Mexican visitors, `VITE_MXN_PER_USD`), `paint.js` (mixing guide), `shop.js`
   (Amazon search links per country for threads/drills/paints + kit; affiliate
   tags via `VITE_AMAZON_TAG_US|MX|ES|FR|UK`, `VITE_SHOP=off` hides).

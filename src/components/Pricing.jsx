@@ -1,7 +1,7 @@
 import { useI18n } from '../i18n/index.jsx';
 import { Button } from './ui.jsx';
 import { PLANS } from '../lib/payment.js';
-import { mxnApprox } from '../lib/price.js';
+import { mxnApprox, fmtUsd } from '../lib/price.js';
 
 function Plan({ k, featured }) {
   const { t, lang } = useI18n();
@@ -13,7 +13,7 @@ function Plan({ k, featured }) {
       )}
       <h3 className="text-lg font-semibold">{t(`pricing.${k}.name`)}</h3>
       <p className="mt-3">
-        <span className="text-4xl font-semibold tracking-tight">{t(`pricing.${k}.price`)}</span>
+        <span className="text-4xl font-semibold tracking-tight">{t(`pricing.${k}.price`, { price: fmtUsd(PLANS[k].price, lang) })}</span>
         <span className="ml-2 text-sm text-muted">{t(`pricing.${k}.unit`)}</span>
       </p>
       {mxn && <p className="mt-1 text-sm text-muted" data-testid={`mxn-${k}`}>{t('price.mxn', { n: mxn })}</p>}

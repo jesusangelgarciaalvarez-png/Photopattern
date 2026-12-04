@@ -1,11 +1,11 @@
 // Cloudflare Pages Function: GET /api/funnel-report?key=…
 // Owner-only page with the anonymous step counters of the last 14 days.
 // Protected by the Pages secret STATS_KEY (without it the page does not exist).
-const ORDER = ['land', 'own_photo', 'sample_photo', 'design', 'background', 'settings', 'preview', 'sample_pdf', 'buy_single', 'buy_bundle', 'paid'];
+const ORDER = ['land', 'own_photo', 'sample_photo', 'design', 'background', 'settings', 'preview', 'sample_pdf', 'buy_single', 'buy_bundle', 'to_checkout', 'paid'];
 const LABEL = {
   land: 'Entraron a la página', own_photo: 'Subieron su foto', sample_photo: 'Usaron la foto de ejemplo', design: 'Eligieron un diseño',
   background: 'Paso 2 (fondo)', settings: 'Paso 3 (ajustes)', preview: 'Paso 4 (vista previa)',
-  sample_pdf: 'Bajaron la muestra', buy_single: 'Pulsaron pagar 1', buy_bundle: 'Pulsaron pagar 3', paid: 'Pagaron',
+  sample_pdf: 'Bajaron la muestra', buy_single: 'Pulsaron pagar 1', buy_bundle: 'Pulsaron pagar 3', to_checkout: 'Fueron a la pantalla de pago', paid: 'Pagaron',
 };
 
 export async function onRequestGet({ request, env }) {

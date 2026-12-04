@@ -64,6 +64,7 @@ require('fs').mkdirSync(OUT, { recursive: true });
   await p.getByTestId('gift-from').fill('Jesús');
   await p.getByTestId('gift-message').fill('Para que bordes a tu compañero de paseos favorito. ¡Te quiero!');
   await p.getByTestId('buy-single').click();
+  await p.getByTestId('buy-continue').click();
   await p.getByTestId('demo-confirm').click();
   const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 120000 }), p.getByTestId('download').click()]);
   await dl.saveAs(OUT + '/gift-largeprint.pdf');

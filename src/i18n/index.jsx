@@ -30,7 +30,15 @@ function initialLang() {
     const saved = localStorage.getItem(KEY);
     if (LANG_CODES.includes(saved)) return saved;
   } catch { /* ignore */ }
-  return 'en'; // English is the default on first load
+  // First visit: the language of the visitor's phone/computer if we have it
+  // (a Spanish phone in Mexico opens in Spanish), otherwise English.
+  try {
+    for (const l of navigator.languages || [navigator.language]) {
+      const code = String(l || '').slice(0, 2).toLowerCase();
+      if (LANG_CODES.includes(code)) return code;
+    }
+  } catch { /* ignore */ }
+  return 'en';
 }
 
 const Ctx = createContext(null);

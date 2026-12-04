@@ -43,9 +43,56 @@ const defaultSettings = (lang) => ({
 const defaultGift = { to: '', from: '', message: '' };
 
 /** Compute the base pattern for the current composite + settings (debounced). */
+// The heavy work runs in a Web Worker when the browser supports it (keeps the
+// page responsive on phones); otherwise, or if the worker fails, on the page.
+const WORKER_OK = typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined' && typeof createImageBitmap !== 'undefined';
+let worker = null;
+let workerBroken = false;
+function getWorker() {
+  if (!WORKER_OK || workerBroken) return null;
+  if (!worker) {
+    try { worker = new Worker(new URL('../lib/pattern.worker.js', import.meta.url), { type: 'module' }); } catch { workerBroken = true; return null; }
+  }
+  return worker;
+}
+const pending = new Set(); // resolvers of jobs in flight
+function stopWorker() {
+  if (worker) { worker.terminate(); worker = null; }
+  for (const r of pending) r(null);
+  pending.clear();
+}
+
+function computeHere(source, settings, w, h, shape) {
+  const src = settings.vivid ? vivid(source) : source;
+  return settings.type === 'pbn'
+    ? buildPbn(src, w, h, settings.colors, shape, settings.ease)
+    : buildGridPattern(src, w, h, settings.colors, shape, settings.ease);
+}
+
+async function computeInWorker(source, settings, w, h, shape, id) {
+  const wk = getWorker();
+  if (!wk) return null;
+  const [image, subject] = await Promise.all([createImageBitmap(source), source.__subject ? createImageBitmap(source.__subject) : null]);
+  return new Promise((res) => {
+    const resolve = (v) => { pending.delete(res); res(v); };
+    pending.add(res);
+    const done = (e) => {
+      if (e.data?.id !== id) return;
+      wk.removeEventListener('message', done);
+      wk.removeEventListener('error', fail);
+      resolve(e.data.error ? null : e.data.pattern);
+    };
+    const fail = () => { wk.removeEventListener('message', done); wk.removeEventListener('error', fail); workerBroken = true; stopWorker(); resolve(null); };
+    wk.addEventListener('message', done);
+    wk.addEventListener('error', fail);
+    wk.postMessage({ id, image, subject, type: settings.type, w, h, colors: settings.colors, shape, ease: settings.ease, vivid: !!settings.vivid }, [image, ...(subject ? [subject] : [])]);
+  });
+}
+
 function usePattern(source, settings, enabled) {
   const [state, setState] = useState({ pattern: null, busy: false, key: '' });
   const job = useRef(0);
+  const running = useRef(false);
   const shape = source?.__shape || 'rect';
   const base = baseSize(settings);
   const key = source ? `${source.__id}|${shape}|${settings.type}|${base}|${settings.colors}|${settings.ease}|${settings.vivid ? 'v' : ''}` : '';
@@ -53,13 +100,18 @@ function usePattern(source, settings, enabled) {
     if (!enabled || !source || key === state.key) return;
     const id = ++job.current;
     setState((s) => ({ ...s, busy: true }));
-    const timer = setTimeout(() => {
+    const timer = setTimeout(async () => {
       if (id !== job.current) return;
       const [gw, gh] = gridDims(base, source.width, source.height);
-      const src = settings.vivid ? vivid(source) : source;
-      const pattern = settings.type === 'pbn'
-        ? buildPbn(src, gw * PBN_SCALE, gh * PBN_SCALE, settings.colors, shape, settings.ease)
-        : buildGridPattern(src, gw, gh, settings.colors, shape, settings.ease);
+      const [w, h] = settings.type === 'pbn' ? [gw * PBN_SCALE, gh * PBN_SCALE] : [gw, gh];
+      // A newer request replaces one still computing (no queue of stale work).
+      if (running.current) stopWorker();
+      running.current = true;
+      let pattern = null;
+      try { pattern = await computeInWorker(source, settings, w, h, shape, id); } catch { pattern = null; }
+      if (id !== job.current) return;
+      if (!pattern) pattern = computeHere(source, settings, w, h, shape);
+      running.current = false;
       if (id === job.current) setState({ pattern, busy: false, key });
     }, 80);
     return () => clearTimeout(timer);

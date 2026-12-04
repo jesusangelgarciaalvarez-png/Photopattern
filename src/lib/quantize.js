@@ -2,6 +2,7 @@
 // thread colors using CIEDE2000.
 import dmcRaw from '../data/dmc.json';
 import { rgbToLab, labToRgb, deltaE2000, deltaE76 } from './color.js';
+import { makeCanvas } from './canvas.js';
 
 export const DMC = dmcRaw.map(([code, name, r, g, b]) => ({
   code: String(code),
@@ -51,8 +52,7 @@ function insideLab(lab, count, mask, weights = null) {
 export function importanceWeights(source, w, h) {
   const out = new Float32Array(w * h);
   if (source.__subject) {
-    const c = document.createElement('canvas');
-    c.width = w; c.height = h;
+    const c = makeCanvas(w, h);
     const ctx = c.getContext('2d', { willReadFrequently: true });
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(source.__subject, 0, 0, w, h);
@@ -162,8 +162,7 @@ export function rng(seed = 1) {
  */
 export function resampleToGrid(source, w, h) {
   const sw = source.width, sh = source.height;
-  const c = document.createElement('canvas');
-  c.width = sw; c.height = sh;
+  const c = makeCanvas(sw, sh);
   const ctx = c.getContext('2d', { willReadFrequently: true });
   ctx.drawImage(source, 0, 0);
   const src = ctx.getImageData(0, 0, sw, sh).data;

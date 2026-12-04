@@ -249,8 +249,8 @@
     "title": "Descarga tu PDF imprimible",
     "lockedDesc": "La vista previa lleva marca de agua. Desbloquea esta foto para descargar el PDF completo sin marca de agua; después aún puedes cambiar el tipo, el tamaño y los colores.",
     "paidDesc": "Esta foto está desbloqueada. Descarga tu PDF todas las veces que quieras.",
-    "single": "Desbloquear – 4,99 USD",
-    "bundle": "3 patrones – 11,99 USD",
+    "single": "Desbloquear – {price}",
+    "bundle": "3 patrones – {price}",
     "credits": "Patrones pagados disponibles: {n}.",
     "useCredit": "Desbloquear con 1 de mis patrones pagados",
     "download": "Descargar PDF",
@@ -272,7 +272,28 @@
     "creditsLeft": "🎁 Patrones pagados disponibles: {n}",
     "creditsHow": "Sube otra foto o elige un diseño y desbloquéalo sin volver a pagar. No caducan.",
     "creditsDevice": "Se guardan en este navegador: usa el mismo teléfono o computadora.",
-    "startAnother": "Empezar otro patrón"
+    "startAnother": "Empezar otro patrón",
+    "buy": {
+      "continue": "Continuar al pago seguro",
+      "stripe": "Pagas en la página segura de Stripe (con tarjeta; desde México, en pesos). ¿Tienes cupón? Escríbelo ahí.",
+      "single": {
+        "title": "Desbloquear este patrón",
+        "points": [
+          "PDF completo de este patrón, listo para imprimir y sin marca de agua",
+          "Puedes cambiar tipo, tamaño o colores después y volver a descargar",
+          "Pago único, sin suscripción"
+        ]
+      },
+      "bundle": {
+        "title": "Paquete de 3 patrones",
+        "points": [
+          "Desbloquea este patrón ahora mismo",
+          "Y te quedan 2 patrones más para otras fotos o diseños, cuando quieras: no caducan",
+          "Se guardan en este teléfono o computadora: usa el mismo navegador",
+          "Pago único, sin suscripción"
+        ]
+      }
+    }
   },
   "how": {
     "title": "Cómo funciona",
@@ -301,7 +322,7 @@
     "subtitle": "Sin suscripciones. La vista previa es gratis: paga solo cuando te encante.",
     "single": {
       "name": "Patrón individual",
-      "price": "4,99 USD",
+      "price": "{price}",
       "unit": "pago único",
       "features": [
         "1 foto o diseño",
@@ -313,7 +334,7 @@
     },
     "bundle": {
       "name": "Paquete de 3 patrones",
-      "price": "11,99 USD",
+      "price": "{price}",
       "unit": "pago único",
       "badge": "Mejor precio",
       "features": [
@@ -808,7 +829,7 @@
     },
     "common": {
       "cta": "Pruébalo gratis",
-      "ctaNote": "Vista previa gratis · pagas solo si te encanta (4,99 USD)",
+      "ctaNote": "Vista previa gratis · pagas solo si te encanta (4.99 USD)",
       "stepsTitle": "Cómo funciona",
       "whyTitle": "Por qué PhotoPattern",
       "faqTitle": "Preguntas frecuentes",

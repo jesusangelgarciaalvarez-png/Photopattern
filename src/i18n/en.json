@@ -249,8 +249,8 @@
     "title": "Download your printable PDF",
     "lockedDesc": "The preview is watermarked. Unlock this photo to download the full PDF without watermark – you can still change the type, size and colors afterwards.",
     "paidDesc": "This photo is unlocked. Download your PDF as many times as you like.",
-    "single": "Unlock – $4.99",
-    "bundle": "3 patterns – $11.99",
+    "single": "Unlock – {price}",
+    "bundle": "3 patterns – {price}",
     "credits": "Paid patterns available: {n}.",
     "useCredit": "Unlock with 1 of my paid patterns",
     "download": "Download PDF",
@@ -272,7 +272,28 @@
     "creditsLeft": "🎁 Paid patterns available: {n}",
     "creditsHow": "Upload another photo or pick a design and unlock it without paying again. They never expire.",
     "creditsDevice": "They're saved in this browser: use the same phone or computer.",
-    "startAnother": "Start another pattern"
+    "startAnother": "Start another pattern",
+    "buy": {
+      "continue": "Continue to secure payment",
+      "stripe": "You pay on Stripe’s secure page (card; in pesos from Mexico). Got a coupon? Enter it there.",
+      "single": {
+        "title": "Unlock this pattern",
+        "points": [
+          "Full printable PDF of this pattern, without watermark",
+          "Change type, size or colors later and download again",
+          "One-time payment, no subscription"
+        ]
+      },
+      "bundle": {
+        "title": "3-pattern pack",
+        "points": [
+          "Unlocks this pattern right now",
+          "Plus 2 more patterns for other photos or designs, whenever you like – they never expire",
+          "They are saved on this phone or computer: use the same browser",
+          "One-time payment, no subscription"
+        ]
+      }
+    }
   },
   "how": {
     "title": "How it works",
@@ -301,7 +322,7 @@
     "subtitle": "No subscriptions. Preview for free – pay only when you love it.",
     "single": {
       "name": "Single Pattern",
-      "price": "$4.99",
+      "price": "{price}",
       "unit": "USD · one time",
       "features": [
         "1 photo or design",
@@ -313,7 +334,7 @@
     },
     "bundle": {
       "name": "3-Pattern Bundle",
-      "price": "$11.99",
+      "price": "{price}",
       "unit": "USD · one time",
       "badge": "Best value",
       "features": [
