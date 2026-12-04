@@ -272,7 +272,28 @@
     "creditsLeft": "🎁 Paid patterns available: {n}",
     "creditsHow": "Upload another photo or pick a design and unlock it without paying again. They never expire.",
     "creditsDevice": "They're saved in this browser: use the same phone or computer.",
-    "startAnother": "Start another pattern"
+    "startAnother": "Start another pattern",
+    "buy": {
+      "continue": "Continue to secure payment",
+      "stripe": "You pay on Stripe’s secure page (card; in pesos from Mexico). Got a coupon? Enter it there.",
+      "single": {
+        "title": "Unlock this pattern",
+        "points": [
+          "Full printable PDF of this pattern, without watermark",
+          "Change type, size or colors later and download again",
+          "One-time payment, no subscription"
+        ]
+      },
+      "bundle": {
+        "title": "3-pattern pack",
+        "points": [
+          "Unlocks this pattern right now",
+          "Plus 2 more patterns for other photos or designs, whenever you like – they never expire",
+          "They are saved on this phone or computer: use the same browser",
+          "One-time payment, no subscription"
+        ]
+      }
+    }
   },
   "how": {
     "title": "How it works",

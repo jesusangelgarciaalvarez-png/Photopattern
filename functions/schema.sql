@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS design_daily (
 CREATE TABLE IF NOT EXISTS funnel_daily (
   day TEXT NOT NULL,          -- YYYY-MM-DD (UTC)
   src TEXT NOT NULL,          -- ad | other
-  step TEXT NOT NULL,         -- land | own_photo | sample_photo | design | background | settings | preview | sample_pdf | buy_single | buy_bundle | paid
+  step TEXT NOT NULL,         -- land | own_photo | sample_photo | design | background | settings | preview | sample_pdf | buy_single | buy_bundle | to_checkout | paid
   count INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, src, step)
 );

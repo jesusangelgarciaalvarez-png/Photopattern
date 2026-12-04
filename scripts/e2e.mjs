@@ -76,6 +76,7 @@ async function run(name, contextOpts, { removeBg = true, lang = 'en', shape = 's
     await dl.saveAs(path.join(OUT, `${name}-sample-watermarked.pdf`));
   }
   await page.getByTestId('buy-single').click();
+  await page.getByTestId('buy-continue').click();
   await page.getByTestId('demo-confirm').click();
   await page.getByTestId('download').waitFor();
   await shot('4d-unlocked');

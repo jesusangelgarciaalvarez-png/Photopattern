@@ -98,7 +98,7 @@ exists.
   (skeins, drills, fabric to buy), `realistic.js` ("how it will look" + share
   image), `edits.js` (replace/merge colors), `designs.js` (catalog),
   `catalogStats.js` (anonymous stats, popular, retire after 90 days without
-  purchases), `storage.js` (IndexedDB autosave – device only),
+  purchases), `storage.js` (IndexedDB autosave – device only), `pattern.worker.js` (base pattern built in a Web Worker, fallback on the page; engine canvases via `canvas.js` so they work in workers),
   `backgroundRemoval.js`, `payment.js`, `price.js` (≈ MXN hint for Mexican visitors, `VITE_MXN_PER_USD`), `paint.js` (mixing guide), `shop.js`
   (Amazon search links per country for threads/drills/paints + kit; affiliate
   tags via `VITE_AMAZON_TAG_US|MX|ES|FR|UK`, `VITE_SHOP=off` hides).

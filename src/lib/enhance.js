@@ -1,3 +1,4 @@
+import { makeCanvas } from './canvas.js';
 // "Vivid colors": the same restoration used for the catalog, in the browser.
 // Per-channel levels (removes yellow/grey casts), light contrast and
 // vibrance (dull pixels get more saturation than already-bright ones).
@@ -6,8 +7,7 @@ const cache = new WeakMap();
 export function vivid(source) {
   if (cache.has(source)) return cache.get(source);
   const w = source.width, h = source.height;
-  const c = document.createElement('canvas');
-  c.width = w; c.height = h;
+  const c = makeCanvas(w, h);
   const ctx = c.getContext('2d', { willReadFrequently: true });
   ctx.drawImage(source, 0, 0);
   const img = ctx.getImageData(0, 0, w, h);

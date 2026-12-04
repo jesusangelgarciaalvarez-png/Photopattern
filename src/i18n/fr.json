@@ -272,7 +272,28 @@
     "creditsLeft": "🎁 Motifs payés disponibles : {n}",
     "creditsHow": "Importez une autre photo ou choisissez un modèle et débloquez-le sans repayer. Ils n'expirent jamais.",
     "creditsDevice": "Ils sont enregistrés dans ce navigateur : utilisez le même téléphone ou ordinateur.",
-    "startAnother": "Commencer un autre motif"
+    "startAnother": "Commencer un autre motif",
+    "buy": {
+      "continue": "Continuer vers le paiement sécurisé",
+      "stripe": "Vous payez sur la page sécurisée de Stripe (par carte). Un code promo ? Saisissez-le là-bas.",
+      "single": {
+        "title": "Débloquer ce motif",
+        "points": [
+          "PDF complet de ce motif, prêt à imprimer et sans filigrane",
+          "Vous pouvez changer le type, la taille ou les couleurs ensuite et retélécharger",
+          "Paiement unique, sans abonnement"
+        ]
+      },
+      "bundle": {
+        "title": "Pack de 3 motifs",
+        "points": [
+          "Débloque ce motif tout de suite",
+          "Plus 2 autres motifs pour d’autres photos ou modèles, quand vous voulez : ils n’expirent jamais",
+          "Ils sont enregistrés sur ce téléphone ou cet ordinateur : utilisez le même navigateur",
+          "Paiement unique, sans abonnement"
+        ]
+      }
+    }
   },
   "how": {
     "title": "Comment ça marche",

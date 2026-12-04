@@ -272,7 +272,28 @@
     "creditsLeft": "🎁 Patrones pagados disponibles: {n}",
     "creditsHow": "Sube otra foto o elige un diseño y desbloquéalo sin volver a pagar. No caducan.",
     "creditsDevice": "Se guardan en este navegador: usa el mismo teléfono o computadora.",
-    "startAnother": "Empezar otro patrón"
+    "startAnother": "Empezar otro patrón",
+    "buy": {
+      "continue": "Continuar al pago seguro",
+      "stripe": "Pagas en la página segura de Stripe (con tarjeta; desde México, en pesos). ¿Tienes cupón? Escríbelo ahí.",
+      "single": {
+        "title": "Desbloquear este patrón",
+        "points": [
+          "PDF completo de este patrón, listo para imprimir y sin marca de agua",
+          "Puedes cambiar tipo, tamaño o colores después y volver a descargar",
+          "Pago único, sin suscripción"
+        ]
+      },
+      "bundle": {
+        "title": "Paquete de 3 patrones",
+        "points": [
+          "Desbloquea este patrón ahora mismo",
+          "Y te quedan 2 patrones más para otras fotos o diseños, cuando quieras: no caducan",
+          "Se guardan en este teléfono o computadora: usa el mismo navegador",
+          "Pago único, sin suscripción"
+        ]
+      }
+    }
   },
   "how": {
     "title": "Cómo funciona",

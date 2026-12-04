@@ -408,6 +408,27 @@ function GiftForm({ gift, setGift, t }) {
   );
 }
 
+/** What you get, before leaving for Stripe (owner: "no explica nada, se va directo al cobro"). */
+function BuyModal({ plan, price, onContinue, onCancel, t }) {
+  const points = t(`unlock.buy.${plan}.points`);
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-end bg-black/40 p-0 sm:place-items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="buy-title" onClick={onCancel}>
+      <div className="w-full max-w-md rounded-t-3xl bg-white p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-xl sm:rounded-3xl" onClick={(e) => e.stopPropagation()} data-testid="buy-modal">
+        <h3 id="buy-title" className="text-lg font-semibold">{t(`unlock.buy.${plan}.title`)}</h3>
+        <p className="mt-1 text-2xl font-semibold">{price}</p>
+        <ul className="mt-4 space-y-2 text-sm">
+          {points.map((x) => <li key={x} className="flex gap-2"><span className="text-sage" aria-hidden="true">✓</span>{x}</li>)}
+        </ul>
+        <p className="mt-4 rounded-xl bg-paper px-3 py-2 text-xs text-muted">🔒 {t('unlock.buy.stripe')}</p>
+        <div className="mt-5 flex flex-col gap-2">
+          <Button onClick={onContinue} data-testid="buy-continue">{t('unlock.buy.continue')} →</Button>
+          <Button variant="ghost" onClick={onCancel}>{t('unlock.cancel')}</Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function DemoModal({ plan, onConfirm, onCancel, t }) {
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-labelledby="demo-title">
@@ -440,6 +461,7 @@ export default function StepPreview({ photoId, designId, source, settings, updat
   const { t, lang } = useI18n();
   const { credits, isPaid } = usePayment(photoId);
   const [demoPlan, setDemoPlan] = useState(null);
+  const [askPlan, setAskPlan] = useState(null);
   const [msg, setMsg] = useState('');
   const [busyPdf, setBusyPdf] = useState(false);
   const [editing, setEditing] = useState(null);
@@ -465,8 +487,14 @@ export default function StepPreview({ photoId, designId, source, settings, updat
   // " (≈ MX$90)" after a USD price for visitors in Mexico.
   const mxn = (usd) => { const v = mxnApprox(usd, lang); return v ? <> <span className="whitespace-nowrap">({t('price.mxn', { n: v })})</span></> : null; };
 
-  const buy = async (plan) => {
+  // Pay buttons first explain what is included; Stripe opens from the sheet.
+  const buy = (plan) => {
     funnel(plan === 'bundle' ? 'buy_bundle' : 'buy_single');
+    setAskPlan(plan);
+  };
+  const goPay = async (plan) => {
+    setAskPlan(null);
+    funnel('to_checkout');
     setMsg('');
     try {
       const r = await startCheckout(plan, { lang, photoId, designId });
@@ -610,6 +638,15 @@ export default function StepPreview({ photoId, designId, source, settings, updat
           onClose={() => setEditing(null)}
           onReplace={(code) => { setEdits((e) => [...e, { op: 'replace', from: editKeyOf(editing), to: code }]); setEditing(null); }}
           onMerge={(into) => { setEdits((e) => [...e, { op: 'merge', from: editKeyOf(editing), into }]); setEditing(null); }}
+        />
+      )}
+      {askPlan && (
+        <BuyModal
+          plan={askPlan}
+          price={<>{PLANS[askPlan].price.toLocaleString(lang, { minimumFractionDigits: 2 })} USD<span className="text-base font-normal text-muted">{mxn(PLANS[askPlan].price)}</span></>}
+          onContinue={() => goPay(askPlan)}
+          onCancel={() => setAskPlan(null)}
+          t={t}
         />
       )}
       {demoPlan && <DemoModal plan={demoPlan} onConfirm={confirmDemo} onCancel={() => setDemoPlan(null)} t={t} />}
