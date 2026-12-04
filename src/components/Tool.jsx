@@ -279,7 +279,7 @@ export default function Tool() {
   };
 
   return (
-    <div ref={top} className="scroll-mt-28 overflow-hidden rounded-3xl border border-line bg-card shadow-[0_10px_40px_-20px_rgba(60,40,20,0.35)]">
+    <div ref={top} className="scroll-mt-28 overflow-clip rounded-3xl border border-line bg-card shadow-[0_10px_40px_-20px_rgba(60,40,20,0.35)]">
       {/* Stepper */}
       <ol className="grid grid-cols-4 border-b border-line bg-paper/60 text-xs sm:text-sm">
         {STEPS.map((s, i) => {
