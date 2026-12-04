@@ -55,17 +55,18 @@ function drillSprite(rgb, s, round) {
   return c;
 }
 
-function aida(ctx, w, h, s) {
-  ctx.fillStyle = '#F2ECE1';
-  ctx.fillRect(0, 0, w, h);
+/** One Aida cell (s×s): fabric, the 4 corner holes and the light weave line. */
+function aidaTile(g, s) {
+  g.fillStyle = '#F2ECE1';
+  g.fillRect(0, 0, s, s);
   if (s < 5) return;
-  ctx.fillStyle = 'rgba(150,130,100,0.28)';
+  g.fillStyle = 'rgba(150,130,100,0.28)';
   const r = Math.max(0.6, s * 0.09);
-  for (let y = 0; y <= h; y += s) for (let x = 0; x <= w; x += s) {
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  for (const [x, y] of [[0, 0], [s, 0], [0, s], [s, s]]) {
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
   }
-  ctx.fillStyle = 'rgba(255,255,255,0.35)';
-  for (let y = s / 2; y < h; y += s) ctx.fillRect(0, y - s * 0.08, w, s * 0.16);
+  g.fillStyle = 'rgba(255,255,255,0.35)';
+  g.fillRect(0, s / 2 - s * 0.08, s, s * 0.16);
 }
 
 function canvasTexture(ctx, w, h) {
@@ -96,22 +97,39 @@ export function renderRealistic(pattern, type, cell, { drill = 'square' } = {}) 
     return img;
   }
   const s = Math.max(3, Math.round(cell));
+  // Every cell is one of a few identical s×s blocks (fabric + stitch of one
+  // color, or empty fabric). Build those blocks once and copy their pixels
+  // into a single image: tens of thousands of canvas draw calls become one
+  // putImageData, which matters a lot on phones.
+  const tile = document.createElement('canvas');
+  tile.width = tile.height = s;
+  const tg = tile.getContext('2d', { willReadFrequently: true });
+  if (type === 'cross') aidaTile(tg, s);
+  else { tg.fillStyle = '#6b6560'; tg.fillRect(0, 0, s, s); }
+  const base = tg.getImageData(0, 0, s, s);
+  const block = (sprite, fill) => {
+    tg.putImageData(base, 0, 0);
+    if (fill) { tg.fillStyle = fill; tg.fillRect(0, 0, s, s); }
+    if (sprite) tg.drawImage(sprite, 0, 0);
+    return new Uint32Array(tg.getImageData(0, 0, s, s).data.buffer.slice(0));
+  };
+  const blocks = palette.map((p) => block(type === 'cross' ? stitchSprite(p.rgb, s) : drillSprite(p.rgb, s, drill === 'round')));
+  const empty = type === 'diamond' ? block(null, '#F4F1EC') : block(null);
   const c = document.createElement('canvas');
-  c.width = W * s; c.height = H * s;
+  const PW = W * s, PH = H * s;
+  c.width = PW; c.height = PH;
   const ctx = c.getContext('2d');
-  if (type === 'cross') aida(ctx, c.width, c.height, s);
-  else { ctx.fillStyle = '#6b6560'; ctx.fillRect(0, 0, c.width, c.height); }
-  const sprites = palette.map((p) => (type === 'cross' ? stitchSprite(p.rgb, s) : drillSprite(p.rgb, s, drill === 'round')));
+  const out = ctx.createImageData(PW, PH);
+  const o32 = new Uint32Array(out.data.buffer);
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
       const v = indices[y * W + x];
-      if (v === EMPTY) {
-        if (type === 'diamond') { ctx.fillStyle = '#F4F1EC'; ctx.fillRect(x * s, y * s, s, s); }
-        continue;
-      }
-      ctx.drawImage(sprites[v], x * s, y * s);
+      const b = v === EMPTY ? empty : blocks[v];
+      let dst = y * s * PW + x * s;
+      for (let r = 0; r < s; r++, dst += PW) o32.set(b.subarray(r * s, r * s + s), dst);
     }
   }
+  ctx.putImageData(out, 0, 0);
   return c;
 }
 
