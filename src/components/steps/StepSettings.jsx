@@ -36,6 +36,10 @@ export default function StepSettings({ settings, update, pat, onBack, onNext, su
   const { t, lang } = useI18n();
   const { type, size, colors } = settings;
   const p = pat.pattern;
+  // Right after switching type the previous pattern is still shown while the
+  // new one is computed: a cross/diamond grid has no paint-by-numbers regions.
+  const shownType = !p ? type : p.regions ? 'pbn' : type === 'pbn' ? 'cross' : type;
+  const shownSettings = shownType === type ? settings : { ...settings, type: shownType };
   const typeIcons = { cross: '🧵', pbn: '🎨', diamond: '💎' };
   const [mode, setMode] = useState('real');
 
@@ -50,8 +54,8 @@ export default function StepSettings({ settings, update, pat, onBack, onNext, su
   };
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const fs = p && type !== 'pbn' ? finishedSize(p, type, settings) : null;
-  const level = useMemo(() => patternDifficulty(p, type), [p, type]);
+  const fs = p && shownType !== 'pbn' ? finishedSize(p, shownType, shownSettings) : null;
+  const level = useMemo(() => patternDifficulty(p, shownType), [p, shownType]);
 
   return (
     <div>
@@ -223,7 +227,7 @@ export default function StepSettings({ settings, update, pat, onBack, onNext, su
             />
           </div>
           <div className="relative overflow-hidden rounded-2xl border border-line bg-paper">
-            {p ? <PatternThumb pattern={p} type={type} mode={mode} drill={settings.drill} className={mode === 'chart' ? 'pixelated' : ''} /> : <div className="aspect-square" />}
+            {p ? <PatternThumb pattern={p} type={shownType} mode={mode} drill={settings.drill} className={mode === 'chart' ? 'pixelated' : ''} /> : <div className="aspect-square" />}
             {pat.busy && (
               <div className="absolute inset-0 grid place-items-center bg-white/60">
                 <Spinner className="h-8 w-8 text-brand" />
@@ -238,9 +242,9 @@ export default function StepSettings({ settings, update, pat, onBack, onNext, su
                 </p>
               )}
               <p data-testid="summary">
-                {type === 'pbn'
-                  ? t('settings.summaryPbn', { colors: p.palette.length, regions: p.regions.length, pages: estimatePages(p, settings) })
-                  : t('settings.summary', { w: p.width, h: p.height, colors: p.palette.length, pages: estimatePages(p, settings) })}
+                {shownType === 'pbn'
+                  ? t('settings.summaryPbn', { colors: p.palette.length, regions: p.regions.length, pages: estimatePages(p, shownSettings) })
+                  : t('settings.summary', { w: p.width, h: p.height, colors: p.palette.length, pages: estimatePages(p, shownSettings) })}
               </p>
               {fs && (
                 <p className="font-medium text-ink" data-testid="finished-size">

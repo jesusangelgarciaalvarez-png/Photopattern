@@ -966,5 +966,11 @@
   "price": {
     "mxn": "≈ MX${n}",
     "mxnNote": "Approximate price in Mexican pesos; you will see the exact amount at checkout."
+  },
+  "errorBoundary": {
+    "title": "Oops, something went wrong.",
+    "desc": "Your photo is still on your device. Try again – your progress is saved.",
+    "retry": "Try again",
+    "reload": "Reload the page"
   }
 }

@@ -966,5 +966,11 @@
   "price": {
     "mxn": "≈ {n} MXN",
     "mxnNote": "Prix approximatif en pesos mexicains ; le montant exact s’affiche au paiement."
+  },
+  "errorBoundary": {
+    "title": "Oups, un problème est survenu.",
+    "desc": "Votre photo reste sur votre appareil. Réessayez : votre progression est enregistrée.",
+    "retry": "Réessayer",
+    "reload": "Recharger la page"
   }
 }

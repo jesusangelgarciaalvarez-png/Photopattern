@@ -966,5 +966,11 @@
   "price": {
     "mxn": "≈ MX${n}",
     "mxnNote": "Precio aproximado en pesos mexicanos; en el pago verás el monto exacto."
+  },
+  "errorBoundary": {
+    "title": "Uy, algo salió mal.",
+    "desc": "Tu foto sigue en tu dispositivo. Inténtalo de nuevo: tu avance está guardado.",
+    "retry": "Intentar de nuevo",
+    "reload": "Recargar la página"
   }
 }
