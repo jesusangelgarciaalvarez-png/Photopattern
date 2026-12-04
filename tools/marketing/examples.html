@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>examples</title></head>
+<body style="margin:0;background:#fff">
+<!-- Renders the 3 landing-page examples with the real engine (used by make-examples.cjs). -->
+<script type="module">
+import { DESIGNS, designToBlob } from '/src/lib/designs.js';
+import { buildGridPattern } from '/src/lib/quantize.js';
+import { buildPbn } from '/src/lib/pbn.js';
+import { renderRealistic } from '/src/lib/realistic.js';
+import { blobToCanvas } from '/src/lib/storage.js';
+import { vivid } from '/src/lib/enhance.js';
+
+const EXAMPLES = [
+  { design: 'fox-forest', type: 'cross' },
+  { design: 'swans-heart-sunset', type: 'pbn' },
+  { design: 'snowy-christmas-village', type: 'diamond' },
+];
+
+function squareCrop(c) {
+  const s = Math.min(c.width, c.height);
+  const out = document.createElement('canvas');
+  out.width = out.height = Math.min(600, s);
+  out.getContext('2d').drawImage(c, (c.width - s) / 2, (c.height - s) / 2, s, s, 0, 0, out.width, out.height);
+  return out;
+}
+
+const result = [];
+for (const ex of EXAMPLES) {
+  const d = DESIGNS.find((x) => x.id === ex.design);
+  const src = squareCrop(await blobToCanvas(await designToBlob(d)));
+  const pattern = ex.type === 'pbn'
+    ? buildPbn(vivid(src), 400, 400, 35, 'rect', 'detail')
+    : buildGridPattern(vivid(src), 160, 160, 60, 'rect', 'photo');
+  const img = renderRealistic(pattern, ex.type, ex.type === 'pbn' ? 1.6 : 4);
+  result.push({ name: `${ex.design}-${ex.type}`, png: img.toDataURL('image/png') });
+}
+window.__examples = result;
+document.title = 'ready';
+</script>
+</body></html>
