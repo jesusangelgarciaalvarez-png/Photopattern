@@ -97,7 +97,7 @@ export function SectionTitle({ children, hint }) {
 export function NavBar({ children, sticky = false }) {
   const base = 'mt-6 flex gap-2 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between';
   const mobile = sticky
-    ? 'sticky bottom-0 z-30 flex-row items-center justify-between bg-white/95 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:static sm:bg-transparent sm:pb-0 sm:backdrop-blur-none'
+    ? 'sticky bottom-0 z-30 flex-row items-center justify-between bg-white pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-6px_16px_-10px_rgba(0,0,0,0.25)] sm:static sm:bg-transparent sm:pb-0 sm:shadow-none'
     : 'flex-col-reverse';
   return <div className={`${base} ${mobile}`} data-testid={sticky ? 'navbar-sticky' : undefined}>{children}</div>;
 }

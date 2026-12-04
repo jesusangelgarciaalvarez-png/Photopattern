@@ -51,6 +51,11 @@ export default function DesignCatalog({ onPick, busyId, compact = false }) {
   // Start on the theme of the season (what people stitch next).
   const [tab, setTab] = useState(() => seasonalThemes()[0]);
   const [level, setLevel] = useState('all');
+  // Render the grid in pages: hundreds of cards (image + watermark each) at
+  // once made phones stutter for seconds while scrolling.
+  const PAGE = 24;
+  const [shown, setShown] = useState(PAGE);
+  useEffect(() => { setShown(PAGE); }, [tab, level]);
 
   useEffect(() => {
     const on = (e) => setTab(e.detail);
@@ -106,7 +111,7 @@ export default function DesignCatalog({ onPick, busyId, compact = false }) {
         <p className="rounded-2xl bg-paper p-6 text-center text-sm text-muted">{t('catalog.empty')}</p>
       ) : (
         <ul className={`mt-2 grid gap-3 ${compact ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4'}`}>
-          {items.map((d) => {
+          {items.slice(0, shown).map((d) => {
             const liked = likes.has(d.id);
             const title = designTitle(d, t, lang);
             return (
@@ -158,6 +163,13 @@ export default function DesignCatalog({ onPick, busyId, compact = false }) {
             );
           })}
         </ul>
+      )}
+      {items.length > shown && (
+        <div className="mt-4 text-center">
+          <button type="button" onClick={() => setShown((n) => n + PAGE * 2)} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-5 text-sm font-semibold text-ink hover:border-brand" data-testid="catalog-more">
+            {t('catalog.showMore', { n: items.length - shown })}
+          </button>
+        </div>
       )}
     </div>
   );

@@ -143,7 +143,9 @@ function PatternViewer({ pattern, type, paid, t, drill }) {
           <input type="checkbox" checked={showColor} onChange={(e) => setShowColor(e.target.checked)} className="accent-brand" />{t('preview.colors')}
         </label>}
       </div>
-      <div ref={wrap} className="max-h-[70vh] overflow-auto rounded-2xl border border-line bg-white" style={{ overscrollBehavior: 'contain' }}>
+      {/* No overscroll containment: a finger sliding over the pattern must
+          still scroll the page on phones (it used to "stop" the page there). */}
+      <div ref={wrap} className="max-h-[70vh] overflow-auto rounded-2xl border border-line bg-white">
         <canvas ref={canvas} className="block" onPointerMove={onMove} onPointerDown={onMove} data-testid="pattern-canvas" />
       </div>
       <p className="mt-1.5 min-h-5 text-xs text-muted" aria-live="polite">{info || t('preview.tapHint')}</p>

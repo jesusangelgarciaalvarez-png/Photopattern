@@ -654,7 +654,8 @@
     },
     "levelHint": "Difficulté",
     "suggested": "Nous avons présélectionné des réglages pour le niveau « {level} ». Vous pouvez les modifier.",
-    "original": "Création originale PhotoPattern"
+    "original": "Création originale PhotoPattern",
+    "showMore": "Voir plus de modèles ({n} de plus)"
   },
   "designs": {
     "monet-sandvika": "Village enneigé en Norvège",
