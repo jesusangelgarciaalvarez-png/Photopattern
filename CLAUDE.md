@@ -91,7 +91,9 @@ exists.
 - `src/components/` – Header, Hero, Tool (stepper) + `steps/`, Pricing, FAQ,
   Footer, LegalPage.
 - `src/components/` also: DesignCatalog + CatalogSection (ready-made designs),
-  WhySection, ExamplesSection (live examples generated in the browser).
+  WhySection, ExamplesSection (3 real engine outputs pre-rendered to
+  `public/examples/` by `tools/marketing/make-examples.cjs`; never generate
+  them live – it froze slow phones while scrolling to the prices).
 - `src/lib/` – `color.js` (Lab/ΔE), `quantize.js` (weighted k-means + DMC
   mapping, ease presets, confetti cleanup), `pbn.js` (paint-by-numbers regions),
   `backdrops.js` (procedural backdrops incl. seasonal), `symbols.js` (symbols for

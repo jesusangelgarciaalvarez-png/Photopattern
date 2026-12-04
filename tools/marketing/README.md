@@ -13,3 +13,5 @@ node tools/marketing/make-video.cjs marketing-output/video   # video vertical 15
 - El video usa por defecto el cachorro navideño; pasa otra imagen como 2.º argumento y, como 3.º,
   `pet` (mascota), `photo` (foto genérica) o `guadalupe` (versión 12 de diciembre).
 - Necesita `ffmpeg` para el video. El código de descuento y las fechas están en `pin.html` y `video.html`.
+- `node tools/marketing/make-examples.cjs` regenera las 3 imágenes de "Ejemplos reales" de la portada
+  (`public/examples/`). Se hacen aquí una vez y no en el teléfono del visitante (lo congelaba).
