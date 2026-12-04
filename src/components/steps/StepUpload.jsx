@@ -164,7 +164,7 @@ export default function StepUpload({ photo, setPhoto, crop, onDone }) {
         <div>
           <h2 className="text-lg font-semibold">{t('upload.cropTitle')}</h2>
           <p className="mb-3 text-sm text-muted">{t('upload.cropHint')}</p>
-          <div className="relative h-[min(62vh,460px)] min-h-72 overflow-hidden rounded-2xl bg-ink">
+          <div className="relative h-[min(52vh,420px)] min-h-64 overflow-hidden rounded-2xl bg-ink sm:h-[min(62vh,460px)] sm:min-h-72">
             <Cropper
               image={photo.url}
               crop={pos}
@@ -190,7 +190,7 @@ export default function StepUpload({ photo, setPhoto, crop, onDone }) {
           <Button variant="link" className="self-start !px-0" onClick={() => setPhoto(null)}>{t('upload.change')}</Button>
         </div>
       </div>
-      <NavBar>
+      <NavBar sticky>
         <span />
         <Button onClick={finish} data-testid="next">{t('common.next')} →</Button>
       </NavBar>

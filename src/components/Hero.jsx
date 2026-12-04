@@ -4,7 +4,7 @@ import Tool from './Tool.jsx';
 export default function Hero() {
   const { t } = useI18n();
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-clip">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-brand-soft/70 to-transparent" />
       <div className="relative mx-auto max-w-6xl px-4 pt-8 pb-6 text-center sm:pt-12">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand sm:text-sm">{t('hero.eyebrow')}</p>

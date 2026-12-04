@@ -254,7 +254,7 @@ export default function StepSettings({ settings, update, pat, onBack, onNext, su
         </aside>
       </div>
 
-      <NavBar>
+      <NavBar sticky>
         <Button variant="ghost" onClick={onBack}>← {t('common.back')}</Button>
         <Button onClick={onNext} disabled={!p} data-testid="next">{t('common.next')} →</Button>
       </NavBar>

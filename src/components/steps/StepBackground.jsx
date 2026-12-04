@@ -306,7 +306,7 @@ export default function StepBackground({ photo, crop, bg, setBg, preview, onBack
         </div>
       </div>
 
-      <NavBar>
+      <NavBar sticky>
         <Button variant="ghost" onClick={onBack}>← {t('common.back')}</Button>
         <Button onClick={onNext} disabled={!ready} data-testid="next">{t('common.next')} →</Button>
       </NavBar>
