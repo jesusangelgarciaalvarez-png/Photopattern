@@ -205,7 +205,9 @@ export default function Tool() {
     return c;
   }, [crop, bg]);
 
-  const pat = usePattern(source, settings, step >= 2);
+  // Start building the pattern already on step 2 (in the background worker),
+  // so step 3 is usually ready on arrival. Without a worker, wait for step 3.
+  const pat = usePattern(source, settings, step >= 2 || (step >= 1 && WORKER_OK && !workerBroken));
 
   // Edits belong to one generated pattern; a new pattern starts clean.
   const editKey = useRef('');
