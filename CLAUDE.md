@@ -44,7 +44,9 @@ clearly, without jargon.
    server calls allowed are anonymous catalog counters (design id + day),
    Cloudflare Web Analytics (cookieless visit counts, owner-approved
    2026-11-30, disclosed on /privacy) and, later, payments.
-2. **i18n:** English is the default; Spanish and French are complete.
+2. **i18n:** English is the default; Spanish and French are complete. First
+   visit uses the browser language (es/fr/en) when supported, `?lang=` wins,
+   then the saved choice.
    Every new user-facing string is born in all three files at once:
    `src/i18n/en.json`, `es.json`, `fr.json` (UI, backdrop names, PDF texts,
    legal pages). Preference is stored in `localStorage` (`pp_lang`).

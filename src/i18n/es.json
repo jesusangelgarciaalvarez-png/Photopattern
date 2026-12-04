@@ -249,8 +249,8 @@
     "title": "Descarga tu PDF imprimible",
     "lockedDesc": "La vista previa lleva marca de agua. Desbloquea esta foto para descargar el PDF completo sin marca de agua; después aún puedes cambiar el tipo, el tamaño y los colores.",
     "paidDesc": "Esta foto está desbloqueada. Descarga tu PDF todas las veces que quieras.",
-    "single": "Desbloquear – 4,99 USD",
-    "bundle": "3 patrones – 11,99 USD",
+    "single": "Desbloquear – {price}",
+    "bundle": "3 patrones – {price}",
     "credits": "Patrones pagados disponibles: {n}.",
     "useCredit": "Desbloquear con 1 de mis patrones pagados",
     "download": "Descargar PDF",
@@ -322,7 +322,7 @@
     "subtitle": "Sin suscripciones. La vista previa es gratis: paga solo cuando te encante.",
     "single": {
       "name": "Patrón individual",
-      "price": "4,99 USD",
+      "price": "{price}",
       "unit": "pago único",
       "features": [
         "1 foto o diseño",
@@ -334,7 +334,7 @@
     },
     "bundle": {
       "name": "Paquete de 3 patrones",
-      "price": "11,99 USD",
+      "price": "{price}",
       "unit": "pago único",
       "badge": "Mejor precio",
       "features": [
@@ -829,7 +829,7 @@
     },
     "common": {
       "cta": "Pruébalo gratis",
-      "ctaNote": "Vista previa gratis · pagas solo si te encanta (4,99 USD)",
+      "ctaNote": "Vista previa gratis · pagas solo si te encanta (4.99 USD)",
       "stepsTitle": "Cómo funciona",
       "whyTitle": "Por qué PhotoPattern",
       "faqTitle": "Preguntas frecuentes",

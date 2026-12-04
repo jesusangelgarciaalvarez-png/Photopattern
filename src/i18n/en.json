@@ -249,8 +249,8 @@
     "title": "Download your printable PDF",
     "lockedDesc": "The preview is watermarked. Unlock this photo to download the full PDF without watermark – you can still change the type, size and colors afterwards.",
     "paidDesc": "This photo is unlocked. Download your PDF as many times as you like.",
-    "single": "Unlock – $4.99",
-    "bundle": "3 patterns – $11.99",
+    "single": "Unlock – {price}",
+    "bundle": "3 patterns – {price}",
     "credits": "Paid patterns available: {n}.",
     "useCredit": "Unlock with 1 of my paid patterns",
     "download": "Download PDF",
@@ -322,7 +322,7 @@
     "subtitle": "No subscriptions. Preview for free – pay only when you love it.",
     "single": {
       "name": "Single Pattern",
-      "price": "$4.99",
+      "price": "{price}",
       "unit": "USD · one time",
       "features": [
         "1 photo or design",
@@ -334,7 +334,7 @@
     },
     "bundle": {
       "name": "3-Pattern Bundle",
-      "price": "$11.99",
+      "price": "{price}",
       "unit": "USD · one time",
       "badge": "Best value",
       "features": [

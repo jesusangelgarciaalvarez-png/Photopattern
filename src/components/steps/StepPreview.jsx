@@ -17,7 +17,7 @@ import { usePayment, unlockPhoto, startCheckout, grantCredits, isDemoMode, PLANS
 import { shopLink, kitLinks, pickStore, storeInfo, hasAffiliate, SHOP_ON, lucasCart } from '../../lib/shop.js';
 import ShoppingAssistant from '../ShoppingAssistant.jsx';
 import { track } from '../../lib/catalogStats.js';
-import { mxnApprox } from '../../lib/price.js';
+import { mxnApprox, fmtUsd } from '../../lib/price.js';
 import { funnel } from '../../lib/funnel.js';
 
 function drawWatermark(ctx, w, h, text) {
@@ -598,10 +598,10 @@ export default function StepPreview({ photoId, designId, source, settings, updat
             <Button onClick={() => { if (unlockPhoto(photoId)) track(designId, 'purchase'); }} data-testid="use-credit">{t('unlock.useCredit')}</Button>
           ) : (
             <>
-              <Button onClick={() => buy('single')} data-testid="buy-single"><span>{t('unlock.single')}{mxn(PLANS.single.price)}</span></Button>
+              <Button onClick={() => buy('single')} data-testid="buy-single"><span>{t('unlock.single', { price: fmtUsd(PLANS.single.price, lang) })}{mxn(PLANS.single.price)}</span></Button>
               <Button variant="dark" onClick={() => buy('bundle')} data-testid="buy-bundle">
                 <span className="flex flex-col leading-tight">
-                  <span>{t('unlock.bundle')}{mxn(PLANS.bundle.price)}</span>
+                  <span>{t('unlock.bundle', { price: fmtUsd(PLANS.bundle.price, lang) })}{mxn(PLANS.bundle.price)}</span>
                   <span className="mt-0.5 text-xs font-normal opacity-80">{t('unlock.bundleHint')}</span>
                 </span>
               </Button>
@@ -643,7 +643,7 @@ export default function StepPreview({ photoId, designId, source, settings, updat
       {askPlan && (
         <BuyModal
           plan={askPlan}
-          price={<>{PLANS[askPlan].price.toLocaleString(lang, { minimumFractionDigits: 2 })} USD<span className="text-base font-normal text-muted">{mxn(PLANS[askPlan].price)}</span></>}
+          price={<>{fmtUsd(PLANS[askPlan].price, lang)}<span className="text-base font-normal text-muted">{mxn(PLANS[askPlan].price)}</span></>}
           onContinue={() => goPay(askPlan)}
           onCancel={() => setAskPlan(null)}
           t={t}
