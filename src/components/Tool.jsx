@@ -17,7 +17,7 @@ import { vivid } from '../lib/enhance.js';
 import { designToBlob, LEVEL_SETTINGS, loadRemoteCatalog, DESIGNS } from '../lib/designs.js';
 import { track } from '../lib/catalogStats.js';
 import { funnel, visitSource } from '../lib/funnel.js';
-import { completeCheckout } from '../lib/payment.js';
+import { completeCheckout, usePayment } from '../lib/payment.js';
 import { PICK_EVENT } from './DesignCatalog.jsx';
 import {
   saveProject, loadProject, clearProject, canvasToBlob, blobToCanvas, loadImage, makeCropCanvas, photoFromBlob,
@@ -75,6 +75,8 @@ export default function Tool() {
   const stepRef = useRef(0);
   stepRef.current = step;
   const [photo, setPhoto] = useState(null); // { id, url, img, blob }
+  // Paid patterns left (bundle credits) and whether the current photo is already unlocked.
+  const { credits, isPaid: creditPaid } = usePayment(photo?.id);
   const [crop, setCrop] = useState(null); // { canvas, aspect, shapeId, shape, area, zoom, position }
   const [bg, setBg] = useState(defaultBg);
   const [settings, setSettings] = useState(() => defaultSettings(lang));
@@ -329,6 +331,18 @@ export default function Tool() {
           <div role="status" data-testid="checkout-status" className={`mb-4 flex items-start justify-between gap-3 rounded-2xl border p-4 text-sm ${checkout.status === 'paid' ? 'border-sage/40 bg-sage-soft/60' : 'border-line bg-paper'}`}>
             <p>{checkout.status === 'verifying' ? `⏳ ${t('unlock.verifying')}` : checkout.status === 'paid' ? `✅ ${t('unlock.paidOk')}` : checkout.status === 'cancel' ? t('unlock.cancelled') : t('unlock.verifyFailed')}</p>
             {checkout.status !== 'verifying' && <button type="button" className="text-muted" aria-label={t('unlock.cancel')} onClick={() => setCheckout(null)}>✕</button>}
+          </div>
+        )}
+        {credits > 0 && checkout?.status !== 'verifying' && (
+          <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-brand/30 bg-brand-soft/50 p-4 text-sm sm:flex-row sm:items-center sm:justify-between" data-testid="credits-banner">
+            <div>
+              <p className="font-semibold">{t('unlock.creditsLeft', { n: credits })}</p>
+              <p className="text-muted">{t('unlock.creditsHow')}</p>
+              <p className="mt-1 text-xs text-muted">{t('unlock.creditsDevice')}</p>
+            </div>
+            {photo && creditPaid && (
+              <Button variant="dark" onClick={reset} data-testid="start-another">{t('unlock.startAnother')} →</Button>
+            )}
           </div>
         )}
         {saved && step === 0 && !photo && (

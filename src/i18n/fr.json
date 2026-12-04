@@ -251,8 +251,8 @@
     "paidDesc": "Cette photo est débloquée. Téléchargez votre PDF autant de fois que vous le souhaitez.",
     "single": "Débloquer – 4,99 $ US",
     "bundle": "3 modèles – 11,99 $ US",
-    "credits": "Vous avez {n} crédit(s) de modèle.",
-    "useCredit": "Utiliser 1 crédit pour débloquer",
+    "credits": "Motifs payés disponibles : {n}.",
+    "useCredit": "Débloquer avec 1 de mes motifs payés",
     "download": "Télécharger le PDF",
     "downloadSample": "Télécharger un exemple avec filigrane",
     "pagesInfo": "{pages} pages · {paper}",
@@ -267,7 +267,12 @@
     "verifying": "Confirmation de votre paiement…",
     "paidOk": "Paiement reçu, merci ! Votre modèle est débloqué. Téléchargez votre PDF ci-dessous.",
     "cancelled": "Paiement annulé. Vous n'avez pas été débité.",
-    "verifyFailed": "Nous n'avons pas pu confirmer votre paiement. Si vous avez été débité, écrivez à contact@photopattern.org avec l'e-mail de votre achat et nous réglerons cela rapidement."
+    "verifyFailed": "Nous n'avons pas pu confirmer votre paiement. Si vous avez été débité, écrivez à contact@photopattern.org avec l'e-mail de votre achat et nous réglerons cela rapidement.",
+    "bundleHint": "Ce motif + 2 autres quand vous voulez",
+    "creditsLeft": "🎁 Motifs payés disponibles : {n}",
+    "creditsHow": "Importez une autre photo ou choisissez un modèle et débloquez-le sans repayer. Ils n'expirent jamais.",
+    "creditsDevice": "Ils sont enregistrés dans ce navigateur : utilisez le même téléphone ou ordinateur.",
+    "startAnother": "Commencer un autre motif"
   },
   "how": {
     "title": "Comment ça marche",
