@@ -196,7 +196,8 @@
     "vivid": "Couleurs éclatantes",
     "vividHint": "Ravive automatiquement les couleurs ternes ou jaunies avant de créer le modèle.",
     "proTitle": "Qualité kit professionnel",
-    "proDesc": "Comme les meilleurs kits du commerce : 200 points de large, 70 couleurs DMC et des dégradés mêlés pour le pelage, la peau et le ciel. Idéal avec une photo en gros plan."
+    "proDesc": "Comme les meilleurs kits du commerce : 200 points de large, 70 couleurs DMC et des dégradés mêlés pour le pelage, la peau et le ciel. Idéal avec une photo en gros plan.",
+    "preparing": "Préparation de votre motif…"
   },
   "preview": {
     "processed": "Votre photo",

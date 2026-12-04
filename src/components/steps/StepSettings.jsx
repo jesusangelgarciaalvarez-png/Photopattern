@@ -259,8 +259,10 @@ export default function StepSettings({ settings, update, pat, onBack, onNext, su
       </div>
 
       <NavBar sticky>
-        <Button variant="ghost" onClick={onBack}>← {t('common.back')}</Button>
-        <Button onClick={onNext} disabled={!p} data-testid="next">{t('common.next')} →</Button>
+        <Button variant="ghost" className="shrink-0 whitespace-nowrap" onClick={onBack}>← {t('common.back')}</Button>
+        <Button onClick={onNext} disabled={!p} data-testid="next" aria-busy={!p || undefined}>
+          {p ? <>{t('common.next')} →</> : <><Spinner />{t('settings.preparing')}</>}
+        </Button>
       </NavBar>
     </div>
   );
