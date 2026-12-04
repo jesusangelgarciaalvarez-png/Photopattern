@@ -654,7 +654,8 @@
     },
     "levelHint": "Difficulty",
     "suggested": "We pre-selected settings for the “{level}” level. You can change them.",
-    "original": "Original PhotoPattern design"
+    "original": "Original PhotoPattern design",
+    "showMore": "Show more designs ({n} more)"
   },
   "designs": {
     "monet-sandvika": "Snowy Village in Norway",

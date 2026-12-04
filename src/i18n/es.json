@@ -654,7 +654,8 @@
     },
     "levelHint": "Dificultad",
     "suggested": "Preseleccionamos ajustes para el nivel «{level}». Puedes cambiarlos.",
-    "original": "Diseño original de PhotoPattern"
+    "original": "Diseño original de PhotoPattern",
+    "showMore": "Ver más diseños ({n} más)"
   },
   "designs": {
     "monet-sandvika": "Pueblo nevado en Noruega",
