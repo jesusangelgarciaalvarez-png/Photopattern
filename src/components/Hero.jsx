@@ -1,5 +1,6 @@
 import { useI18n } from '../i18n/index.jsx';
 import Tool from './Tool.jsx';
+import ErrorBoundary from './ErrorBoundary.jsx';
 
 export default function Hero() {
   const { t } = useI18n();
@@ -34,7 +35,7 @@ export default function Hero() {
         </div>
       </div>
       <div id="create" className="relative mx-auto max-w-6xl scroll-mt-24 px-3 pb-14 sm:px-4">
-        <Tool />
+        <ErrorBoundary><Tool /></ErrorBoundary>
       </div>
     </section>
   );

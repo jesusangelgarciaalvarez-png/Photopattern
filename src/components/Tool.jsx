@@ -72,6 +72,8 @@ let compositeSeq = 0;
 export default function Tool() {
   const { t, lang } = useI18n();
   const [step, setStep] = useState(0);
+  const stepRef = useRef(0);
+  stepRef.current = step;
   const [photo, setPhoto] = useState(null); // { id, url, img, blob }
   const [crop, setCrop] = useState(null); // { canvas, aspect, shapeId, shape, area, zoom, position }
   const [bg, setBg] = useState(defaultBg);
@@ -245,15 +247,30 @@ export default function Tool() {
     return () => window.removeEventListener(PICK_EVENT, on);
   }, []);
 
-  const go = (n) => {
-    if (n === 1) funnel(photo?.designId ? 'design' : photo?.sample ? 'sample_photo' : 'own_photo');
-    funnel(['background', 'settings', 'preview'][n - 1]);
+  const show = (n) => {
     setStep(n);
     requestAnimationFrame(() => {
       const el = top.current;
       if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   };
+  const go = (n) => {
+    if (n === 1) funnel(photo?.designId ? 'design' : photo?.sample ? 'sample_photo' : 'own_photo');
+    funnel(['background', 'settings', 'preview'][n - 1]);
+    // One browser-history entry per step, so the phone's Back button goes to
+    // the previous step instead of leaving the site.
+    try { window.history.pushState({ ppStep: n }, ''); } catch { /* ignore */ }
+    show(n);
+  };
+  useEffect(() => {
+    const onPop = (e) => {
+      const s = e.state?.ppStep;
+      if (typeof s === 'number') show(s);
+      else if (stepRef.current > 0) show(0);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   const reset = () => {
     setPhoto(null);
