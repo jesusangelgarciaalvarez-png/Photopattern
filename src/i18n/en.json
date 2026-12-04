@@ -251,8 +251,8 @@
     "paidDesc": "This photo is unlocked. Download your PDF as many times as you like.",
     "single": "Unlock – $4.99",
     "bundle": "3 patterns – $11.99",
-    "credits": "You have {n} pattern credit(s).",
-    "useCredit": "Use 1 credit to unlock",
+    "credits": "Paid patterns available: {n}.",
+    "useCredit": "Unlock with 1 of my paid patterns",
     "download": "Download PDF",
     "downloadSample": "Download watermarked sample",
     "pagesInfo": "{pages} pages · {paper}",
@@ -267,7 +267,12 @@
     "verifying": "Confirming your payment…",
     "paidOk": "Payment received – thank you! Your pattern is unlocked. Download your PDF below.",
     "cancelled": "Payment cancelled. You were not charged.",
-    "verifyFailed": "We couldn't confirm your payment. If you were charged, write to contact@photopattern.org with your purchase email and we'll fix it right away."
+    "verifyFailed": "We couldn't confirm your payment. If you were charged, write to contact@photopattern.org with your purchase email and we'll fix it right away.",
+    "bundleHint": "This pattern + 2 more whenever you like",
+    "creditsLeft": "🎁 Paid patterns available: {n}",
+    "creditsHow": "Upload another photo or pick a design and unlock it without paying again. They never expire.",
+    "creditsDevice": "They're saved in this browser: use the same phone or computer.",
+    "startAnother": "Start another pattern"
   },
   "how": {
     "title": "How it works",

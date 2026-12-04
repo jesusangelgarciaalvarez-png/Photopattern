@@ -251,8 +251,8 @@
     "paidDesc": "Esta foto está desbloqueada. Descarga tu PDF todas las veces que quieras.",
     "single": "Desbloquear – 4,99 USD",
     "bundle": "3 patrones – 11,99 USD",
-    "credits": "Tienes {n} crédito(s) de patrón.",
-    "useCredit": "Usar 1 crédito para desbloquear",
+    "credits": "Patrones pagados disponibles: {n}.",
+    "useCredit": "Desbloquear con 1 de mis patrones pagados",
     "download": "Descargar PDF",
     "downloadSample": "Descargar muestra con marca de agua",
     "pagesInfo": "{pages} páginas · {paper}",
@@ -267,7 +267,12 @@
     "verifying": "Confirmando tu pago…",
     "paidOk": "¡Pago recibido, gracias! Tu patrón está desbloqueado. Descarga tu PDF abajo.",
     "cancelled": "Pago cancelado. No se te cobró nada.",
-    "verifyFailed": "No pudimos confirmar tu pago. Si se te cobró, escríbenos a contact@photopattern.org con el correo de tu compra y lo resolvemos de inmediato."
+    "verifyFailed": "No pudimos confirmar tu pago. Si se te cobró, escríbenos a contact@photopattern.org con el correo de tu compra y lo resolvemos de inmediato.",
+    "bundleHint": "Este patrón + 2 más cuando quieras",
+    "creditsLeft": "🎁 Patrones pagados disponibles: {n}",
+    "creditsHow": "Sube otra foto o elige un diseño y desbloquéalo sin volver a pagar. No caducan.",
+    "creditsDevice": "Se guardan en este navegador: usa el mismo teléfono o computadora.",
+    "startAnother": "Empezar otro patrón"
   },
   "how": {
     "title": "Cómo funciona",

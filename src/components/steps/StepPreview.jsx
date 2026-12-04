@@ -571,7 +571,12 @@ export default function StepPreview({ photoId, designId, source, settings, updat
           ) : (
             <>
               <Button onClick={() => buy('single')} data-testid="buy-single"><span>{t('unlock.single')}{mxn(PLANS.single.price)}</span></Button>
-              <Button variant="dark" onClick={() => buy('bundle')}><span>{t('unlock.bundle')}{mxn(PLANS.bundle.price)}</span></Button>
+              <Button variant="dark" onClick={() => buy('bundle')} data-testid="buy-bundle">
+                <span className="flex flex-col leading-tight">
+                  <span>{t('unlock.bundle')}{mxn(PLANS.bundle.price)}</span>
+                  <span className="mt-0.5 text-xs font-normal opacity-80">{t('unlock.bundleHint')}</span>
+                </span>
+              </Button>
             </>
           )}
           {!isPaid && (
