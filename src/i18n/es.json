@@ -302,7 +302,8 @@
           "Pago único, sin suscripción"
         ]
       },
-      "notIncluded": "📦 Es un PDF descargable: los hilos, la tela y la pintura no se incluyen. Te damos la lista exacta de materiales con enlaces para comprarlos."
+      "notIncluded": "📦 Es un PDF descargable: los hilos, la tela y la pintura no se incluyen. Te damos la lista exacta de materiales con enlaces para comprarlos.",
+      "pbnHow": "🎨 Pintura por números: imprímelo en cartulina gruesa y pinta encima, o cálcalo al lienzo con papel de transferencia de grafito. Te lo explicamos en Preguntas frecuentes."
     }
   },
   "how": {
@@ -368,6 +369,10 @@
       {
         "q": "¿Envían los hilos y la tela?",
         "a": "No: PhotoPattern es un patrón digital. Descargas el PDF justo después de pagar y lo imprimes en casa. Los hilos, la tela, los diamantes o la pintura no se incluyen, pero la página te da la lista exacta (códigos DMC y cuántas madejas de cada uno, tamaño de tela Aida, diamantes o pinturas) con enlaces para comprarlos en Amazon o, para los hilos, un carrito de un clic en Luca-S."
+      },
+      {
+        "q": "¿Cómo paso la pintura por números al lienzo?",
+        "a": "Hay 3 formas, de la más fácil a la más profesional: 1) Imprime las hojas en cartulina gruesa (250 g), únelas con cinta por detrás usando las marcas de unión y pinta directo encima. 2) Pon papel de transferencia de grafito sobre el lienzo, encima la hoja impresa, y repasa las líneas con una pluma; luego escribe los números a lápiz. 3) Pega la hoja detrás de un lienzo delgado, ponlo contra una ventana con sol (o una tableta de luz) y calca las líneas con lápiz. El PDF trae el dibujo numerado, la lista de colores y una guía de mezcla; en la lista de materiales hay enlaces para comprar cartulina, lienzo, papel de transferencia y pinceles."
       },
       {
         "q": "¿Los códigos de hilo DMC son reales?",

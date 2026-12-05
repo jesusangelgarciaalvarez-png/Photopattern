@@ -302,7 +302,8 @@
           "One-time payment, no subscription"
         ]
       },
-      "notIncluded": "📦 It’s a downloadable PDF: threads, fabric and paints are not included. You get the exact materials list with links to buy them."
+      "notIncluded": "📦 It’s a downloadable PDF: threads, fabric and paints are not included. You get the exact materials list with links to buy them.",
+      "pbnHow": "🎨 Paint by numbers: print on heavy cardstock and paint on it, or trace it onto canvas with graphite transfer paper. All explained in the FAQ."
     }
   },
   "how": {
@@ -368,6 +369,10 @@
       {
         "q": "Do you send the threads and fabric?",
         "a": "No – PhotoPattern is a digital pattern: you download the PDF right after paying and print it at home. Threads, fabric, drills or paints are not included, but the page gives you the exact list (DMC codes and how many skeins of each, Aida fabric size, drills or paints) with links to buy them on Amazon or, for threads, a one-click cart at Luca-S."
+      },
+      {
+        "q": "How do I get the paint by numbers onto a canvas?",
+        "a": "Three ways, from easiest: 1) Print the pages on heavy cardstock (250 gsm), tape them together from behind using the join marks, and paint right on them. 2) Lay graphite transfer paper on the canvas, the printed page on top, and go over the lines with a pen; then write the numbers in pencil. 3) Tape the page behind a thin canvas against a sunny window (or a light pad) and trace the lines in pencil. The PDF includes the numbered outline, the color list and a mixing guide; the materials list has links to buy cardstock, canvas, transfer paper and brushes."
       },
       {
         "q": "Are the DMC thread codes real?",
