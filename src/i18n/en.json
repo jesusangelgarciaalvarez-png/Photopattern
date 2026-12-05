@@ -301,7 +301,8 @@
           "They are saved on this phone or computer: use the same browser",
           "One-time payment, no subscription"
         ]
-      }
+      },
+      "notIncluded": "📦 It’s a downloadable PDF: threads, fabric and paints are not included. You get the exact materials list with links to buy them."
     }
   },
   "how": {
@@ -354,7 +355,8 @@
         "Save 20%"
       ]
     },
-    "cta": "Start with your photo"
+    "cta": "Start with your photo",
+    "note": "You get a downloadable PDF right away. Threads, fabric and paints are not included – we give you the exact list and links to buy them."
   },
   "faq": {
     "title": "Frequently asked questions",
@@ -362,6 +364,10 @@
       {
         "q": "Can I print the pattern at home?",
         "a": "Yes. Choose US Letter or A4 and print on any home printer. Larger patterns are split across several pages with overlap and join marks, and rows and columns are numbered every 10 squares so it's easy to follow."
+      },
+      {
+        "q": "Do you send the threads and fabric?",
+        "a": "No – PhotoPattern is a digital pattern: you download the PDF right after paying and print it at home. Threads, fabric, drills or paints are not included, but the page gives you the exact list (DMC codes and how many skeins of each, Aida fabric size, drills or paints) with links to buy them on Amazon or, for threads, a one-click cart at Luca-S."
       },
       {
         "q": "Are the DMC thread codes real?",

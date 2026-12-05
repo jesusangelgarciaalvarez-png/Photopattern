@@ -44,6 +44,7 @@ export default function Pricing() {
           <Plan k="single" />
           <Plan k="bundle" featured />
         </div>
+        <p className="mx-auto mt-5 max-w-2xl text-center text-sm text-muted" data-testid="pricing-note">📦 {t('pricing.note')}</p>
       </div>
     </section>
   );
