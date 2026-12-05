@@ -16,13 +16,15 @@ function setSession(key, value) {
   try { sessionStorage.setItem(key, value); } catch { /* private mode */ }
 }
 
-/** 'ad' when the visit came from a Facebook/Instagram ad (fbclid / utm_source), else 'other'. */
+/** 'ad' = Facebook/Instagram ad (fbclid / utm_source), 'google' = Google Ads (gclid / utm_source=google), else 'other'. */
 export function visitSource(search = typeof location !== 'undefined' ? location.search : '') {
   const saved = session(SRC, null);
   if (saved) return saved;
   const q = new URLSearchParams(search);
-  const ad = q.has('fbclid') || /^(fb|facebook|instagram|ig|meta)$/i.test(q.get('utm_source') || q.get('src') || '');
-  const src = ad ? 'ad' : 'other';
+  const tag = q.get('utm_source') || q.get('src') || '';
+  const ad = q.has('fbclid') || /^(fb|facebook|instagram|ig|meta)$/i.test(tag);
+  const google = q.has('gclid') || q.has('gbraid') || q.has('wbraid') || /^(google|gads|adwords)$/i.test(tag);
+  const src = ad ? 'ad' : google ? 'google' : 'other';
   setSession(SRC, src);
   return src;
 }

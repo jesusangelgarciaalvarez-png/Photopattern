@@ -2,7 +2,7 @@
 // Anonymous daily counters of how many visits reach each step of the tool.
 // No IP addresses, cookies or personal data are stored.
 const STEPS = new Set(['land', 'ad_cta_photo', 'ad_cta_design', 'photo_loaded', 'own_photo', 'sample_photo', 'design', 'background', 'settings', 'preview', 'sample_pdf', 'buy_single', 'buy_bundle', 'to_checkout', 'paid']);
-const SOURCES = new Set(['ad', 'other']);
+const SOURCES = new Set(['ad', 'google', 'other']);
 
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return new Response('stats disabled', { status: 503 });
