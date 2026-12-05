@@ -24,6 +24,6 @@ export async function onRequestGet({ request, env }) {
 <title>PhotoPattern · pasos</title>
 <style>body{font:15px system-ui,sans-serif;margin:16px;color:#222}table{border-collapse:collapse;margin-bottom:24px}th,td{border:1px solid #ddd;padding:6px 10px;text-align:right}th:first-child{text-align:left}h2{font-size:17px}</style>
 <h1>Cuántas visitas llegan a cada paso</h1><p>Conteos anónimos (sin fotos ni datos personales), una vez por visita.</p>
-${table('ad', 'Desde el anuncio de Facebook/Instagram')}${table('other', 'Otras visitas')}${table(null, 'Todas')}`;
+${table('ad', 'Desde el anuncio de Facebook/Instagram')}${table('google', 'Desde Google Ads')}${table('other', 'Otras visitas')}${table(null, 'Todas')}`;
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 }
