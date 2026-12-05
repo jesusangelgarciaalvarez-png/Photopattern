@@ -24,7 +24,15 @@
     "before": "Tu foto",
     "after": "Tu patrón bordado",
     "beforeAlt": "Foto de un cachorro golden retriever en una caja de regalo navideña",
-    "afterAlt": "El mismo cachorro convertido en patrón de punto de cruz, como se ve bordado"
+    "afterAlt": "El mismo cachorro convertido en patrón de punto de cruz, como se ve bordado",
+    "ad": {
+      "eyebrow": "PhotoPattern · Punto de cruz",
+      "title": "Tu mascota en punto de cruz 🐶",
+      "subtitle": "Sube su foto y mira gratis cómo queda bordada. Listo en 2 minutos.",
+      "cta": "Subir la foto de mi mascota",
+      "ctaDesign": "o prueba con un diseño listo",
+      "note": "Vista previa gratis · pagas solo si te encanta ({price})"
+    }
   },
   "steps": {
     "upload": "Foto",

@@ -1,7 +1,9 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Cropper from 'react-easy-crop';
 import { useI18n } from '../../i18n/index.jsx';
 import { Button, Slider, NavBar, Spinner } from '../ui.jsx';
+import { OPEN_UPLOAD, OPEN_DESIGNS } from '../../lib/events.js';
+import { funnel } from '../../lib/funnel.js';
 import { makeCropCanvas, photoFromBlob } from '../../lib/storage.js';
 import DesignCatalog, { pickDesign } from '../DesignCatalog.jsx';
 
@@ -63,6 +65,15 @@ export default function StepUpload({ photo, setPhoto, crop, onDone }) {
   const area = useRef(crop?.area || null);
   const input = useRef(null);
   const [catalogOpen, setCatalogOpen] = useState(false);
+  // Big buttons of the ad landing (Hero) open the picker / catalog right here.
+  useEffect(() => {
+    if (photo) return undefined;
+    const up = (e) => { e.preventDefault(); input.current?.click(); };
+    const des = (e) => { e.preventDefault(); setCatalogOpen(true); };
+    window.addEventListener(OPEN_UPLOAD, up);
+    window.addEventListener(OPEN_DESIGNS, des);
+    return () => { window.removeEventListener(OPEN_UPLOAD, up); window.removeEventListener(OPEN_DESIGNS, des); };
+  }, [photo]);
 
   const accept = useCallback(async (blob, extra = {}) => {
     setError('');
@@ -70,6 +81,7 @@ export default function StepUpload({ photo, setPhoto, crop, onDone }) {
     setLoading(true);
     try {
       const p = await photoFromBlob(blob, extra);
+      funnel('photo_loaded');
       setPos({ x: 0, y: 0 });
       setZoom(1);
       setPhoto(p);
