@@ -301,7 +301,8 @@
           "Ils sont enregistrés sur ce téléphone ou cet ordinateur : utilisez le même navigateur",
           "Paiement unique, sans abonnement"
         ]
-      }
+      },
+      "notIncluded": "📦 C’est un PDF téléchargeable : les fils, la toile et la peinture ne sont pas inclus. Vous recevez la liste exacte du matériel avec des liens pour l’acheter."
     }
   },
   "how": {
@@ -354,7 +355,8 @@
         "20 % d’économie"
       ]
     },
-    "cta": "Commencer avec votre photo"
+    "cta": "Commencer avec votre photo",
+    "note": "Vous recevez un PDF téléchargeable immédiatement. Les fils, la toile et la peinture ne sont pas inclus : nous vous donnons la liste exacte et des liens pour les acheter."
   },
   "faq": {
     "title": "Questions fréquentes",
@@ -362,6 +364,10 @@
       {
         "q": "Puis-je imprimer le modèle chez moi ?",
         "a": "Oui. Choisissez US Letter ou A4 et imprimez sur n'importe quelle imprimante. Les grands modèles sont répartis sur plusieurs pages avec chevauchement et repères d'assemblage, et les rangées et colonnes sont numérotées toutes les 10 cases pour un suivi facile."
+      },
+      {
+        "q": "Envoyez-vous les fils et la toile ?",
+        "a": "Non : PhotoPattern est un motif numérique. Vous téléchargez le PDF juste après le paiement et l’imprimez chez vous. Les fils, la toile, les strass ou la peinture ne sont pas inclus, mais la page vous donne la liste exacte (codes DMC et nombre d’échevettes, taille de toile Aïda, strass ou peintures) avec des liens pour les acheter sur Amazon ou, pour les fils, un panier en un clic chez Luca-S."
       },
       {
         "q": "Les codes de fils DMC sont-ils réels ?",

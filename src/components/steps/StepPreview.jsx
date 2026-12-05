@@ -421,7 +421,8 @@ function BuyModal({ plan, price, onContinue, onCancel, t }) {
         <ul className="mt-4 space-y-2 text-sm">
           {points.map((x) => <li key={x} className="flex gap-2"><span className="text-sage" aria-hidden="true">✓</span>{x}</li>)}
         </ul>
-        <p className="mt-4 rounded-xl bg-paper px-3 py-2 text-xs text-muted">🔒 {t('unlock.buy.stripe')}</p>
+        <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm" data-testid="buy-not-included">{t('unlock.buy.notIncluded')}</p>
+        <p className="mt-2 rounded-xl bg-paper px-3 py-2 text-xs text-muted">🔒 {t('unlock.buy.stripe')}</p>
         <div className="mt-5 flex flex-col gap-2">
           <Button onClick={onContinue} data-testid="buy-continue">{t('unlock.buy.continue')} →</Button>
           <Button variant="ghost" onClick={onCancel}>{t('unlock.cancel')}</Button>

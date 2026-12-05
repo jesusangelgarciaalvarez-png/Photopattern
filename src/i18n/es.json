@@ -301,7 +301,8 @@
           "Se guardan en este teléfono o computadora: usa el mismo navegador",
           "Pago único, sin suscripción"
         ]
-      }
+      },
+      "notIncluded": "📦 Es un PDF descargable: los hilos, la tela y la pintura no se incluyen. Te damos la lista exacta de materiales con enlaces para comprarlos."
     }
   },
   "how": {
@@ -354,7 +355,8 @@
         "Ahorra un 20 %"
       ]
     },
-    "cta": "Empieza con tu foto"
+    "cta": "Empieza con tu foto",
+    "note": "Recibes un PDF descargable al instante. Los hilos, la tela y la pintura no se incluyen: te damos la lista exacta y enlaces para comprarlos."
   },
   "faq": {
     "title": "Preguntas frecuentes",
@@ -362,6 +364,10 @@
       {
         "q": "¿Puedo imprimir el patrón en casa?",
         "a": "Sí. Elige Carta o A4 e imprime en cualquier impresora doméstica. Los patrones grandes se dividen en varias páginas con zona de solapamiento y marcas de unión, y las filas y columnas están numeradas cada 10 cuadros para que sea fácil seguirlo."
+      },
+      {
+        "q": "¿Envían los hilos y la tela?",
+        "a": "No: PhotoPattern es un patrón digital. Descargas el PDF justo después de pagar y lo imprimes en casa. Los hilos, la tela, los diamantes o la pintura no se incluyen, pero la página te da la lista exacta (códigos DMC y cuántas madejas de cada uno, tamaño de tela Aida, diamantes o pinturas) con enlaces para comprarlos en Amazon o, para los hilos, un carrito de un clic en Luca-S."
       },
       {
         "q": "¿Los códigos de hilo DMC son reales?",
