@@ -411,7 +411,7 @@ function GiftForm({ gift, setGift, t }) {
 }
 
 /** What you get, before leaving for Stripe (owner: "no explica nada, se va directo al cobro"). */
-function BuyModal({ plan, price, onContinue, onCancel, t }) {
+function BuyModal({ plan, price, onContinue, onCancel, t, isPbn = false }) {
   const points = t(`unlock.buy.${plan}.points`);
   return (
     <div className="fixed inset-0 z-50 grid place-items-end bg-black/40 p-0 sm:place-items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="buy-title" onClick={onCancel}>
@@ -422,6 +422,7 @@ function BuyModal({ plan, price, onContinue, onCancel, t }) {
           {points.map((x) => <li key={x} className="flex gap-2"><span className="text-sage" aria-hidden="true">✓</span>{x}</li>)}
         </ul>
         <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm" data-testid="buy-not-included">{t('unlock.buy.notIncluded')}</p>
+        {isPbn && <p className="mt-2 rounded-xl bg-sage-soft/60 px-3 py-2 text-sm" data-testid="buy-pbn-how">{t('unlock.buy.pbnHow')}</p>}
         <p className="mt-2 rounded-xl bg-paper px-3 py-2 text-xs text-muted">🔒 {t('unlock.buy.stripe')}</p>
         <div className="mt-5 flex flex-col gap-2">
           <Button onClick={onContinue} data-testid="buy-continue">{t('unlock.buy.continue')} →</Button>
@@ -649,6 +650,7 @@ export default function StepPreview({ photoId, designId, source, settings, updat
           price={<>{fmtUsd(PLANS[askPlan].price, lang)}<span className="text-base font-normal text-muted">{mxn(PLANS[askPlan].price)}</span></>}
           onContinue={() => goPay(askPlan)}
           onCancel={() => setAskPlan(null)}
+          isPbn={settings.type === 'pbn'}
           t={t}
         />
       )}

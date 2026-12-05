@@ -302,7 +302,8 @@
           "Paiement unique, sans abonnement"
         ]
       },
-      "notIncluded": "📦 C’est un PDF téléchargeable : les fils, la toile et la peinture ne sont pas inclus. Vous recevez la liste exacte du matériel avec des liens pour l’acheter."
+      "notIncluded": "📦 C’est un PDF téléchargeable : les fils, la toile et la peinture ne sont pas inclus. Vous recevez la liste exacte du matériel avec des liens pour l’acheter.",
+      "pbnHow": "🎨 Peinture par numéros : imprimez sur papier cartonné épais et peignez dessus, ou décalquez sur toile avec du papier carbone graphite. Tout est expliqué dans la FAQ."
     }
   },
   "how": {
@@ -368,6 +369,10 @@
       {
         "q": "Envoyez-vous les fils et la toile ?",
         "a": "Non : PhotoPattern est un motif numérique. Vous téléchargez le PDF juste après le paiement et l’imprimez chez vous. Les fils, la toile, les strass ou la peinture ne sont pas inclus, mais la page vous donne la liste exacte (codes DMC et nombre d’échevettes, taille de toile Aïda, strass ou peintures) avec des liens pour les acheter sur Amazon ou, pour les fils, un panier en un clic chez Luca-S."
+      },
+      {
+        "q": "Comment reporter la peinture par numéros sur une toile ?",
+        "a": "Trois façons, de la plus simple à la plus pro : 1) Imprimez les pages sur papier cartonné épais (250 g), assemblez-les au dos avec du ruban adhésif grâce aux repères, et peignez directement dessus. 2) Posez du papier carbone graphite sur la toile, la feuille imprimée par-dessus, et repassez les lignes au stylo ; écrivez ensuite les numéros au crayon. 3) Fixez la feuille derrière une toile fine contre une fenêtre ensoleillée (ou une tablette lumineuse) et décalquez les lignes au crayon. Le PDF contient le dessin numéroté, la liste des couleurs et un guide de mélange ; la liste du matériel propose des liens pour acheter papier cartonné, toile, papier carbone et pinceaux."
       },
       {
         "q": "Les codes de fils DMC sont-ils réels ?",
