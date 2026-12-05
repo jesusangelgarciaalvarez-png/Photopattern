@@ -24,7 +24,15 @@
     "before": "Your photo",
     "after": "Your stitched pattern",
     "beforeAlt": "Photo of a golden retriever puppy in a Christmas gift box",
-    "afterAlt": "The same puppy as a cross-stitch pattern, as it looks stitched"
+    "afterAlt": "The same puppy as a cross-stitch pattern, as it looks stitched",
+    "ad": {
+      "eyebrow": "PhotoPattern · Cross-stitch",
+      "title": "Your pet in cross-stitch 🐶",
+      "subtitle": "Upload their photo and see for free how it looks stitched. Ready in 2 minutes.",
+      "cta": "Upload my pet’s photo",
+      "ctaDesign": "or try a ready-made design",
+      "note": "Free preview · pay only if you love it ({price})"
+    }
   },
   "steps": {
     "upload": "Photo",

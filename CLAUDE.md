@@ -119,6 +119,9 @@ exists.
   counters (`src/lib/funnel.js` → `/api/funnel`, step + source ad/other + day,
   once per tab via sessionStorage) and owner report `/api/funnel-report?key=`
   (Pages secret `STATS_KEY`). Disclosed on /privacy.
+- Ad landing: visits from the Facebook/Instagram ad (`fbclid`/`utm_source`, or
+  `?promo=pet`) get `AdHero` in `Hero.jsx` (pet promise + one big button that
+  opens the photo picker via `src/lib/events.js`); everyone else the normal hero.
 
 ## Catalog rules
 

@@ -5,7 +5,7 @@
 // switch as the catalog statistics (VITE_STATS_ENABLED + D1 binding DB).
 import { STATS_ENABLED } from './catalogStats.js';
 
-export const FUNNEL_STEPS = ['land', 'own_photo', 'sample_photo', 'design', 'background', 'settings', 'preview', 'sample_pdf', 'buy_single', 'buy_bundle', 'to_checkout', 'paid'];
+export const FUNNEL_STEPS = ['land', 'ad_cta_photo', 'ad_cta_design', 'photo_loaded', 'own_photo', 'sample_photo', 'design', 'background', 'settings', 'preview', 'sample_pdf', 'buy_single', 'buy_bundle', 'to_checkout', 'paid'];
 const SEEN = 'pp_funnel_seen';
 const SRC = 'pp_funnel_src';
 
