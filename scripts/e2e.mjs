@@ -75,6 +75,12 @@ async function run(name, contextOpts, { removeBg = true, lang = 'en', shape = 's
     const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 120000 }), page.getByTestId('download-sample').click()]);
     await dl.saveAs(path.join(OUT, `${name}-sample-watermarked.pdf`));
   }
+  await page.getByTestId('kit-interest').scrollIntoViewIfNeeded();
+  await shot('4e-kit');
+  await page.getByTestId('kit-want').click();
+  await page.getByTestId('kit-thanks').waitFor();
+  await shot('4f-kit-thanks');
+  await page.getByTestId('unlock').scrollIntoViewIfNeeded();
   await page.getByTestId('buy-single').click();
   await page.getByTestId('buy-continue').click();
   await page.getByTestId('demo-confirm').click();

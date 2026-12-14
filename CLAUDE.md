@@ -117,6 +117,7 @@ exists.
 - `functions/api/` – Cloudflare Pages Functions for catalog stats (D1 binding
   `DB`); off unless `VITE_STATS_ENABLED=true`. Same switch: anonymous funnel
   counters (`src/lib/funnel.js` → `/api/funnel`, step + source ad/google/other + day,
+  incl. `kit_<type>` = "I'd buy the physical kit" votes from `KitInterest` in step 4,
   once per tab via sessionStorage) and owner report `/api/funnel-report?key=`
   (Pages secret `STATS_KEY`). Disclosed on /privacy.
 - Ad landing: visits from the Facebook/Instagram ad (`fbclid`/`utm_source`, or
