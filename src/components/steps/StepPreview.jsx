@@ -411,6 +411,29 @@ function GiftForm({ gift, setGift, t }) {
 }
 
 /** What you get, before leaving for Stripe (owner: "no explica nada, se va directo al cobro"). */
+// "Would you buy a ready-to-make kit?" – only an anonymous counter (kit_<type>)
+// to measure demand before we sell physical kits. No form, no personal data.
+const KIT_PRICE = { cross: { mxn: 1299, usd: 69.99 }, pbn: { mxn: 699, usd: 39.99 }, diamond: { mxn: 699, usd: 39.99 } };
+function KitInterest({ type, t, lang }) {
+  const [sent, setSent] = useState(false);
+  const p = KIT_PRICE[type] || KIT_PRICE.cross;
+  const price = mxnApprox(1, lang) ? t('kitInterest.priceMxn', { n: p.mxn.toLocaleString('es-MX') }) : fmtUsd(p.usd, lang);
+  return (
+    <section className="mt-4 rounded-3xl border border-line bg-paper p-5 sm:p-6" data-testid="kit-interest">
+      <h3 className="text-lg font-semibold">📦 {t('kitInterest.title')}</h3>
+      <p className="mt-1 text-sm text-muted">{t(`kitInterest.desc.${type}`)}</p>
+      {sent ? (
+        <p role="status" className="mt-3 rounded-xl bg-sage-soft/60 px-3 py-2 text-sm" data-testid="kit-thanks">{t('kitInterest.thanks')}</p>
+      ) : (
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <Button variant="dark" onClick={() => { funnel(`kit_${type}`); setSent(true); }} data-testid="kit-want">{t('kitInterest.cta', { price })}</Button>
+          <span className="text-xs text-muted">{t('kitInterest.soon')}</span>
+        </div>
+      )}
+    </section>
+  );
+}
+
 function BuyModal({ plan, price, onContinue, onCancel, t, isPbn = false }) {
   const points = t(`unlock.buy.${plan}.points`);
   return (
@@ -623,6 +646,8 @@ export default function StepPreview({ photoId, designId, source, settings, updat
         {msg && <p role="alert" className="mt-3 rounded-lg bg-white px-3 py-2 text-sm">{msg}</p>}
         <GiftForm gift={gift} setGift={setGift} t={t} />
       </section>
+
+      {pattern && !busy && <KitInterest type={settings.type} t={t} lang={lang} />}
 
       {pattern && materials && !busy && (
         <Materials

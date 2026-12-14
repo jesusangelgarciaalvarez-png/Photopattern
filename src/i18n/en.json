@@ -1019,5 +1019,17 @@
     "desc": "Your photo is still on your device. Try again – your progress is saved.",
     "retry": "Try again",
     "reload": "Reload the page"
+  },
+  "kitInterest": {
+    "title": "Prefer a complete kit delivered to your door?",
+    "desc": {
+      "cross": "Fabric, the exact DMC threads, needle, hoop and your pattern printed in color – everything ready to start.",
+      "pbn": "Canvas printed with your numbered picture, the paints already mixed and brushes – everything ready to start.",
+      "diamond": "Canvas printed with your picture, all the drills sorted by color and the tools – everything ready to start."
+    },
+    "cta": "Yes, I want it (about {price})",
+    "priceMxn": "MX${n}",
+    "soon": "Coming soon – tap to tell us you'd buy it.",
+    "thanks": "Thank you! We're preparing the kits and your vote helps us launch them sooner. Meanwhile you can get the PDF above."
   }
 }

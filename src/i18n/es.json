@@ -1019,5 +1019,17 @@
     "desc": "Tu foto sigue en tu dispositivo. Inténtalo de nuevo: tu avance está guardado.",
     "retry": "Intentar de nuevo",
     "reload": "Recargar la página"
+  },
+  "kitInterest": {
+    "title": "¿Prefieres el kit completo a tu casa?",
+    "desc": {
+      "cross": "Tela, los hilos DMC exactos, aguja, bastidor y tu patrón impreso a color: todo listo para empezar.",
+      "pbn": "Lienzo impreso con tu imagen numerada, las pinturas ya mezcladas y pinceles: todo listo para empezar.",
+      "diamond": "Lienzo impreso con tu imagen, todos los diamantes separados por color y las herramientas: todo listo para empezar."
+    },
+    "cta": "Sí, lo quiero (aprox. {price})",
+    "priceMxn": "MX${n}",
+    "soon": "Muy pronto: tócalo para decirnos que lo comprarías.",
+    "thanks": "¡Gracias! Estamos preparando los kits y tu voto nos ayuda a lanzarlos antes. Mientras tanto puedes obtener el PDF de arriba."
   }
 }

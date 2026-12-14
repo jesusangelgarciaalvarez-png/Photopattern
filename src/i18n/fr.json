@@ -1019,5 +1019,17 @@
     "desc": "Votre photo reste sur votre appareil. Réessayez : votre progression est enregistrée.",
     "retry": "Réessayer",
     "reload": "Recharger la page"
+  },
+  "kitInterest": {
+    "title": "Vous préférez un kit complet livré chez vous ?",
+    "desc": {
+      "cross": "Toile, les fils DMC exacts, aiguille, tambour et votre grille imprimée en couleur : tout est prêt pour commencer.",
+      "pbn": "Toile imprimée avec votre image numérotée, les peintures déjà mélangées et les pinceaux : tout est prêt pour commencer.",
+      "diamond": "Toile imprimée avec votre image, tous les diamants triés par couleur et les outils : tout est prêt pour commencer."
+    },
+    "cta": "Oui, je le veux (env. {price})",
+    "priceMxn": "{n} MXN",
+    "soon": "Bientôt disponible : touchez pour nous dire que vous l'achèteriez.",
+    "thanks": "Merci ! Nous préparons les kits et votre vote nous aide à les lancer plus tôt. En attendant, vous pouvez obtenir le PDF ci-dessus."
   }
 }
