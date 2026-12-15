@@ -1,12 +1,12 @@
 // Cloudflare Pages Function: GET /api/funnel-report?key=…
 // Owner-only page with the anonymous step counters of the last 14 days.
 // Protected by the Pages secret STATS_KEY (without it the page does not exist).
-const ORDER = ['land', 'ad_cta_photo', 'ad_cta_design', 'photo_loaded', 'own_photo', 'sample_photo', 'design', 'background', 'settings', 'preview', 'sample_pdf', 'buy_single', 'buy_bundle', 'to_checkout', 'paid', 'kit_cross', 'kit_pbn', 'kit_diamond'];
+const ORDER = ['land', 'ad_cta_photo', 'ad_cta_design', 'photo_loaded', 'own_photo', 'sample_photo', 'design', 'background', 'settings', 'preview', 'sample_pdf', 'buy_single', 'buy_bundle', 'to_checkout', 'paid', 'kit_cross', 'kit_pbn', 'kit_diamond', 'kit_checkout', 'kit_paid'];
 const LABEL = {
   land: 'Entraron a la página', ad_cta_photo: 'Tocaron "Subir foto" (portada anuncio)', ad_cta_design: 'Tocaron "Diseño listo" (portada anuncio)', photo_loaded: 'Cargaron una foto o diseño', own_photo: 'Subieron su foto', sample_photo: 'Usaron la foto de ejemplo', design: 'Eligieron un diseño',
   background: 'Paso 2 (fondo)', settings: 'Paso 3 (ajustes)', preview: 'Paso 4 (vista previa)',
   sample_pdf: 'Bajaron la muestra', buy_single: 'Pulsaron pagar 1', buy_bundle: 'Pulsaron pagar 3', to_checkout: 'Fueron a la pantalla de pago', paid: 'Pagaron',
-  kit_cross: 'Quieren kit punto de cruz', kit_pbn: 'Quieren kit pintura por números', kit_diamond: 'Quieren kit diamantes',
+  kit_cross: 'Quieren kit punto de cruz', kit_pbn: 'Quieren kit pintura por números', kit_diamond: 'Quieren kit diamantes', kit_checkout: 'Fueron a pagar un kit', kit_paid: 'Pagaron un kit',
 };
 
 export async function onRequestGet({ request, env }) {

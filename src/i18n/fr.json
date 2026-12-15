@@ -420,11 +420,15 @@
       "sections": [
         {
           "h": "En résumé",
-          "p": "PhotoPattern traite vos photos uniquement dans votre propre navigateur. Vos photos ne sont jamais envoyées sur nos serveurs ni partagées avec qui que ce soit."
+          "p": "PhotoPattern traite vos photos uniquement dans votre propre navigateur. Vos photos ne sont jamais envoyées sur nos serveurs ni partagées avec qui que ce soit. Si vous commandez un kit physique, seule l'image de ce kit est envoyée pour le fabriquer (voir « Kits physiques »)."
         },
         {
           "h": "Photos",
           "p": "Le recadrage, la suppression de l'arrière-plan, l'association des couleurs et la création du PDF s'exécutent localement sur votre appareil. Le modèle d'IA de détourage est téléchargé depuis notre site vers votre navigateur ; votre image n'est envoyée nulle part."
+        },
+        {
+          "h": "Kits physiques",
+          "p": "Uniquement si vous commandez un kit physique (et cochez la case d'accord), l'image préparée de votre kit est envoyée à notre serveur et à notre atelier d'impression (PrintKK) pour le fabriquer et l'expédier. Vos nom, adresse, téléphone et courriel sont recueillis par Stripe au paiement et servent uniquement à la livraison et au suivi. L'image est supprimée automatiquement après 60 jours. Les patrons PDF n'envoient toujours jamais votre photo."
         },
         {
           "h": "Données stockées sur votre appareil",
@@ -476,6 +480,10 @@
           "p": "Les couleurs de fils et de peinture sont associées automatiquement et peuvent paraître différentes à l'écran, à l'impression et en réalité. Les recettes de mélange sont approximatives."
         },
         {
+          "h": "Kits physiques",
+          "p": "Les kits (broderie diamant 30×40 cm et peinture par numéros 40×50 cm) sont fabriqués sur commande à partir de votre image et expédiés par notre atelier. Le prix comprend la livraison et les taxes d'importation. La livraison prend généralement 2 à 4 semaines. Les couleurs imprimées peuvent varier légèrement par rapport à l'écran."
+        },
+        {
           "h": "Responsabilité",
           "p": "Le service est fourni « en l'état ». Dans la mesure permise par la loi, notre responsabilité est limitée au montant payé pour le modèle concerné."
         },
@@ -499,6 +507,10 @@
         {
           "h": "Changement d'avis",
           "p": "Les modèles étant des produits numériques livrés immédiatement, nous ne pouvons généralement pas rembourser un changement d'avis une fois le PDF téléchargé, sauf lorsque la loi l'exige."
+        },
+        {
+          "h": "Kits physiques",
+          "p": "Chaque kit étant fabriqué à partir de votre image, nous n'acceptons pas les retours pour changement d'avis. Si votre kit arrive endommagé, incomplet ou n'arrive pas, écrivez-nous dans les 30 jours suivant la livraison (ou la date prévue) avec une photo : nous vous en enverrons un nouveau ou vous rembourserons."
         },
         {
           "h": "Comment demander",
@@ -1031,5 +1043,30 @@
     "priceMxn": "{n} MXN",
     "soon": "Bientôt disponible : touchez pour nous dire que vous l'achèteriez.",
     "thanks": "Merci ! Nous préparons les kits et votre vote nous aide à les lancer plus tôt. En attendant, vous pouvez obtenir le PDF ci-dessus."
+  },
+  "kitOffer": {
+    "title": "Recevez-le en kit complet chez vous",
+    "printed": "Ce qui sera imprimé · {size}",
+    "shipTo": "Livrer au",
+    "countries": {
+      "MX": "Mexique",
+      "CA": "Canada",
+      "US": "États-Unis"
+    },
+    "notHere": {
+      "diamond": "Pour l'instant, nous livrons ce kit au Mexique, au Canada et aux États-Unis.",
+      "pbn": "Les kits de peinture par numéros sont livrés uniquement au Canada et aux États-Unis. Pour le Mexique, nous avons le kit de broderie diamant : choisissez « Broderie diamant » à l'étape 3."
+    },
+    "priceNote": "Livraison et taxes d'importation incluses · arrive en 2 à 4 semaines",
+    "lowRes": "Votre photo recadrée est trop petite pour imprimer un kit de bonne qualité. Revenez à l'étape 1 et recadrez moins, ou utilisez une photo plus grande.",
+    "consent": "J'accepte que mon image soit envoyée à notre atelier pour fabriquer le kit. Elle sert uniquement à ma commande et est supprimée après 60 jours.",
+    "cta": "Commander mon kit · {price}",
+    "opening": "Ouverture du paiement sécurisé…",
+    "error": "Impossible de lancer la commande. Réessayez dans un instant.",
+    "footnote": "Paiement sécurisé avec Stripe. Nous vous demanderons l'adresse de livraison à l'étape suivante.",
+    "demoDone": "Mode test : le paiement sécurisé Stripe s'ouvrirait ici.",
+    "paidTitle": "Merci ! Votre kit part en fabrication.",
+    "paidText": "Numéro de commande : {order}. Nous vous enverrons le numéro de suivi par courriel à l'expédition (il arrive généralement en 2 à 4 semaines).",
+    "cancelled": "Le paiement du kit n'a pas abouti. Vous pouvez réessayer quand vous voulez."
   }
 }

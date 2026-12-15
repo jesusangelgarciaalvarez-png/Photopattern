@@ -19,6 +19,8 @@ import ShoppingAssistant from '../ShoppingAssistant.jsx';
 import { track } from '../../lib/catalogStats.js';
 import { mxnApprox, fmtUsd } from '../../lib/price.js';
 import { funnel } from '../../lib/funnel.js';
+import { KITS, kitsVisible } from '../../lib/kits.js';
+import KitOffer from '../KitOffer.jsx';
 
 function drawWatermark(ctx, w, h, text) {
   ctx.save();
@@ -647,7 +649,9 @@ export default function StepPreview({ photoId, designId, source, settings, updat
         <GiftForm gift={gift} setGift={setGift} t={t} />
       </section>
 
-      {pattern && !busy && <KitInterest type={settings.type} t={t} lang={lang} />}
+      {pattern && !busy && (kitsVisible() && KITS[settings.type]
+        ? <KitOffer kit={settings.type} source={source} t={t} lang={lang} />
+        : <KitInterest type={settings.type} t={t} lang={lang} />)}
 
       {pattern && materials && !busy && (
         <Materials
