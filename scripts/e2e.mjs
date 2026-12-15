@@ -75,6 +75,12 @@ async function run(name, contextOpts, { removeBg = true, lang = 'en', shape = 's
     const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 120000 }), page.getByTestId('download-sample').click()]);
     await dl.saveAs(path.join(OUT, `${name}-sample-watermarked.pdf`));
   }
+  await page.getByTestId('kit-interest').scrollIntoViewIfNeeded();
+  await shot('4e-kit');
+  await page.getByTestId('kit-want').click();
+  await page.getByTestId('kit-thanks').waitFor();
+  await shot('4f-kit-thanks');
+  await page.getByTestId('unlock').scrollIntoViewIfNeeded();
   await page.getByTestId('buy-single').click();
   await page.getByTestId('buy-continue').click();
   await page.getByTestId('demo-confirm').click();
@@ -102,11 +108,22 @@ async function run(name, contextOpts, { removeBg = true, lang = 'en', shape = 's
   await quick(0, T[1]);
   await page.getByTestId('pattern-canvas').scrollIntoViewIfNeeded();
   await shot('5-pbn');
+  await page.getByTestId('kit-preview').waitFor({ timeout: 30000 });
+  await page.getByTestId('kit-offer').scrollIntoViewIfNeeded();
+  await shot('5b-kit-pbn');
   await grab('pbn-large');
   await quick(1, T[3]);
   await quick(0, T[2]);
   await page.getByTestId('pattern-canvas').scrollIntoViewIfNeeded();
   await shot('6-diamond');
+  await page.getByTestId('kit-preview').waitFor({ timeout: 30000 });
+  await page.getByTestId('kit-offer').scrollIntoViewIfNeeded();
+  await page.getByTestId('kit-country-MX').click();
+  await page.getByTestId('kit-consent').check();
+  await shot('6b-kit-diamond');
+  // The sample photo is small (451×300): the kit must refuse it for quality.
+  await page.getByTestId('kit-lowres').waitFor();
+  if (await page.getByTestId('kit-order').isEnabled()) throw new Error('kit order allowed with a low-res photo');
   await grab('diamond-medium');
 
   // Legal page + language switch

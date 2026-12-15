@@ -44,6 +44,10 @@ clearly, without jargon.
    server calls allowed are anonymous catalog counters (design id + day),
    Cloudflare Web Analytics (cookieless visit counts, owner-approved
    2026-11-30, disclosed on /privacy) and, later, payments.
+   **Only exception (owner-approved 2026-12-15): physical kit orders.** After
+   the customer ticks the consent box, the prepared kit image (not the
+   original photo) is uploaded to R2 so the owner can order the kit from
+   PrintKK; it is deleted after 60 days. Disclosed on /privacy.
 2. **i18n:** English is the default; Spanish and French are complete. First
    visit uses the browser language (es/fr/en) when supported, `?lang=` wins,
    then the saved choice.
@@ -66,6 +70,26 @@ var). Verify checks the device nonce and redeems each PaymentIntent once
 (metadata `pp_redeemed_at`, 30-min same-device retry window). Prices must match
 in both function files and `PLANS`. Demo: `VITE_DEMO_MODE=true` or `?demo=1`
 (ignored once checkout is enabled). Never commit keys.
+
+## Physical kits (code ready – off until switched on)
+
+Made and shipped by PrintKK (print-on-demand, DDP, blind shipping), ordered by
+the owner by hand from the admin page. One size per kit for constant quality:
+diamond painting 30×40 cm (PrintKK "DIY Diamond Painting no Frame (3:4)"
+12"x16", ships MX/CA/US) and paint by numbers 40×50 cm ("Frameless Paint by
+Numbers Kit for Adults (Vertical|Horizontal)" 16"x20", CA/US only – paints
+can't ship to Mexico). Cross-stitch keeps only the "I want the kit" vote.
+- `src/lib/kits.js` (sizes, prices = cost × 1.6, `prepareKitImages` → print
+  file at PrintKK's recommended pixels, box lid image for PBN, low-res guard)
+  + `src/components/KitOffer.jsx` (step 4). Prices must match
+  `functions/api/kit-checkout.js`.
+- `functions/api/kit-checkout.js` (R2 upload + D1 row + Stripe Checkout with
+  shipping address), `kit-orders.js` (owner page `?key=STATS_KEY`: images,
+  address from Stripe, PrintKK product, status/tracking, mailto to customer),
+  `kit-file.js`. Table `kit_orders` in `functions/schema.sql`.
+- Switch on: R2 bucket bound as `KITS` (private, no public access), run the
+  `kit_orders` SQL in D1, build var `VITE_KITS_ENABLED=true`. Demo mode shows
+  the offer without uploading anything.
 
 ## Commands
 
@@ -117,6 +141,7 @@ exists.
 - `functions/api/` – Cloudflare Pages Functions for catalog stats (D1 binding
   `DB`); off unless `VITE_STATS_ENABLED=true`. Same switch: anonymous funnel
   counters (`src/lib/funnel.js` → `/api/funnel`, step + source ad/google/other + day,
+  incl. `kit_<type>` = "I'd buy the physical kit" votes from `KitInterest` in step 4,
   once per tab via sessionStorage) and owner report `/api/funnel-report?key=`
   (Pages secret `STATS_KEY`). Disclosed on /privacy.
 - Ad landing: visits from the Facebook/Instagram ad (`fbclid`/`utm_source`, or

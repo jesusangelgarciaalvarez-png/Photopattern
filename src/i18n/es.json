@@ -420,11 +420,15 @@
       "sections": [
         {
           "h": "Resumen",
-          "p": "PhotoPattern procesa tus fotos únicamente dentro de tu propio navegador. Tus fotos nunca se suben a nuestros servidores ni se comparten con nadie."
+          "p": "PhotoPattern procesa tus fotos únicamente dentro de tu propio navegador. Tus fotos nunca se suben a nuestros servidores ni se comparten con nadie. Si pides un kit físico, solo la imagen de ese kit se envía para fabricarlo (ver «Kits físicos»)."
         },
         {
           "h": "Fotos",
           "p": "El recorte, la eliminación del fondo, el emparejamiento de colores y la creación del PDF se ejecutan localmente en tu dispositivo. El modelo de IA para quitar el fondo se descarga desde nuestra web a tu navegador; tu imagen no se envía a ningún sitio."
+        },
+        {
+          "h": "Kits físicos",
+          "p": "Solo si pides un kit físico (y marcas la casilla de aceptación), la imagen ya preparada de tu kit se envía a nuestro servidor y a nuestro taller de impresión (PrintKK) para fabricarlo y enviarlo. Tu nombre, dirección, teléfono y correo los recoge Stripe al pagar y solo los usamos para el envío y para avisarte del rastreo. La imagen se borra automáticamente a los 60 días. Los patrones PDF siguen sin subir nunca tu foto."
         },
         {
           "h": "Datos guardados en tu dispositivo",
@@ -476,6 +480,10 @@
           "p": "Los colores de hilo y pintura se emparejan automáticamente y pueden verse distintos en pantalla, impresos y en la realidad. Las recetas de mezcla son aproximadas."
         },
         {
+          "h": "Kits físicos",
+          "p": "Los kits (diamond painting 30×40 cm y pintura por números 40×50 cm) se fabrican por encargo con tu imagen y los envía nuestro taller. El precio incluye envío e impuestos de importación. La entrega suele tardar de 2 a 4 semanas. Los colores impresos pueden variar un poco respecto a la pantalla."
+        },
+        {
           "h": "Responsabilidad",
           "p": "El servicio se ofrece «tal cual». En la medida en que lo permita la ley, nuestra responsabilidad se limita al importe que pagaste por el patrón afectado."
         },
@@ -499,6 +507,10 @@
         {
           "h": "Cambio de opinión",
           "p": "Como los patrones son productos digitales que se entregan al instante, por lo general no podemos reembolsar por cambio de opinión una vez descargado el PDF, salvo cuando la ley lo exija."
+        },
+        {
+          "h": "Kits físicos",
+          "p": "Como cada kit se fabrica con tu imagen, no aceptamos devoluciones por cambio de opinión. Si tu kit llega dañado, incompleto o no llega, escríbenos dentro de los 30 días siguientes a la entrega (o a la fecha estimada) con una foto y te mandamos uno nuevo o te devolvemos el dinero."
         },
         {
           "h": "Cómo solicitarlo",
@@ -1019,5 +1031,42 @@
     "desc": "Tu foto sigue en tu dispositivo. Inténtalo de nuevo: tu avance está guardado.",
     "retry": "Intentar de nuevo",
     "reload": "Recargar la página"
+  },
+  "kitInterest": {
+    "title": "¿Prefieres el kit completo a tu casa?",
+    "desc": {
+      "cross": "Tela, los hilos DMC exactos, aguja, bastidor y tu patrón impreso a color: todo listo para empezar.",
+      "pbn": "Lienzo impreso con tu imagen numerada, las pinturas ya mezcladas y pinceles: todo listo para empezar.",
+      "diamond": "Lienzo impreso con tu imagen, todos los diamantes separados por color y las herramientas: todo listo para empezar."
+    },
+    "cta": "Sí, lo quiero (aprox. {price})",
+    "priceMxn": "MX${n}",
+    "soon": "Muy pronto: tócalo para decirnos que lo comprarías.",
+    "thanks": "¡Gracias! Estamos preparando los kits y tu voto nos ayuda a lanzarlos antes. Mientras tanto puedes obtener el PDF de arriba."
+  },
+  "kitOffer": {
+    "title": "Recíbelo como kit completo en tu casa",
+    "printed": "Así se imprimirá · {size}",
+    "shipTo": "Enviar a",
+    "countries": {
+      "MX": "México",
+      "CA": "Canadá",
+      "US": "Estados Unidos"
+    },
+    "notHere": {
+      "diamond": "Por ahora enviamos este kit a México, Canadá y Estados Unidos.",
+      "pbn": "La pintura por números solo se envía a Canadá y Estados Unidos. En México tenemos el kit de diamantes: elige «Diamond painting» en el paso 3."
+    },
+    "priceNote": "Envío e impuestos de importación incluidos · llega en 2 a 4 semanas",
+    "lowRes": "Tu foto recortada es muy pequeña para imprimir un kit con buena calidad. Vuelve al paso 1 y recorta menos o usa una foto más grande.",
+    "consent": "Acepto que mi imagen se envíe a nuestro taller para fabricar el kit. Solo se usa para tu pedido y se borra a los 60 días.",
+    "cta": "Pedir mi kit · {price}",
+    "opening": "Abriendo el pago seguro…",
+    "error": "No pudimos iniciar el pedido. Inténtalo de nuevo en un momento.",
+    "footnote": "Pago seguro con Stripe. Te pediremos la dirección de envío en el siguiente paso.",
+    "demoDone": "Modo de prueba: aquí se abriría el pago seguro de Stripe.",
+    "paidTitle": "¡Gracias! Tu kit ya está en camino a fabricarse.",
+    "paidText": "Número de pedido: {order}. Te escribiremos por correo con el número de rastreo cuando se envíe (normalmente en 2 a 4 semanas llega a tu casa).",
+    "cancelled": "No se completó el pago del kit. Puedes intentarlo otra vez cuando quieras."
   }
 }

@@ -173,6 +173,25 @@ export default function Tool() {
       if (r.status === 'paid') { track(r.designId, 'purchase'); funnel('paid'); }
     });
   }, []);
+  // Back from paying a physical kit (Stripe only returns here after payment).
+  const [kitReturn, setKitReturn] = useState(() => {
+    try {
+      const q = new URLSearchParams(window.location.search);
+      const id = q.get('kit_order');
+      if (id && /^PP-[A-Z0-9]{6,12}$/.test(id)) return { order: id };
+      if (q.has('kit_cancel')) return { cancel: true };
+    } catch { /* ignore */ }
+    return null;
+  });
+  useEffect(() => {
+    if (!kitReturn) return;
+    if (kitReturn.order) funnel('kit_paid');
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.delete('kit_order'); u.searchParams.delete('kit_cancel');
+      window.history.replaceState(window.history.state, '', u);
+    } catch { /* ignore */ }
+  }, [kitReturn]);
   // Anonymous step counter: one "land" per visit (source read before the URL changes).
   useEffect(() => { visitSource(); funnel('land'); }, []);
   const autoRestored = useRef(false);
@@ -385,6 +404,12 @@ export default function Tool() {
           <div role="status" data-testid="checkout-status" className={`mb-4 flex items-start justify-between gap-3 rounded-2xl border p-4 text-sm ${checkout.status === 'paid' ? 'border-sage/40 bg-sage-soft/60' : 'border-line bg-paper'}`}>
             <p>{checkout.status === 'verifying' ? `⏳ ${t('unlock.verifying')}` : checkout.status === 'paid' ? `✅ ${t('unlock.paidOk')}` : checkout.status === 'cancel' ? t('unlock.cancelled') : t('unlock.verifyFailed')}</p>
             {checkout.status !== 'verifying' && <button type="button" className="text-muted" aria-label={t('unlock.cancel')} onClick={() => setCheckout(null)}>✕</button>}
+          </div>
+        )}
+        {kitReturn && (
+          <div role="status" data-testid="kit-status" className={`mb-4 flex items-start justify-between gap-3 rounded-2xl border p-4 text-sm ${kitReturn.order ? 'border-sage/40 bg-sage-soft/60' : 'border-line bg-paper'}`}>
+            <p>{kitReturn.order ? <>✅ <strong>{t('kitOffer.paidTitle')}</strong> {t('kitOffer.paidText', { order: kitReturn.order })}</> : t('kitOffer.cancelled')}</p>
+            <button type="button" className="text-muted" aria-label={t('unlock.cancel')} onClick={() => setKitReturn(null)}>✕</button>
           </div>
         )}
         {credits > 0 && checkout?.status !== 'verifying' && (

@@ -420,11 +420,15 @@
       "sections": [
         {
           "h": "Summary",
-          "p": "PhotoPattern processes your photos only inside your own browser. Your photos are never uploaded to our servers or shared with anyone."
+          "p": "PhotoPattern processes your photos only inside your own browser. Your photos are never uploaded to our servers or shared with anyone. If you order a physical kit, only that kit's image is sent to make it (see “Physical kits”)."
         },
         {
           "h": "Photos",
           "p": "Cropping, background removal, color matching and PDF creation run locally on your device. The background-removal AI model is downloaded from our website to your browser; your image is not sent anywhere."
+        },
+        {
+          "h": "Physical kits",
+          "p": "Only if you order a physical kit (and tick the consent box), the prepared image of your kit is sent to our server and to our print workshop (PrintKK) to make and ship it. Your name, address, phone and email are collected by Stripe at checkout and used only for shipping and to send you tracking. The image is deleted automatically after 60 days. PDF patterns still never upload your photo."
         },
         {
           "h": "Data stored on your device",
@@ -476,6 +480,10 @@
           "p": "Thread and paint colors are matched automatically and may look different on screen, in print and in real life. Mixing recipes are approximate."
         },
         {
+          "h": "Physical kits",
+          "p": "Kits (12×16 in / 30×40 cm diamond painting and 16×20 in / 40×50 cm paint by numbers) are made to order from your image and shipped by our workshop. The price includes shipping and import taxes. Delivery usually takes 2–4 weeks. Printed colors may differ slightly from your screen."
+        },
+        {
           "h": "Liability",
           "p": "The service is provided “as is”. To the extent permitted by law, our liability is limited to the amount you paid for the affected pattern."
         },
@@ -499,6 +507,10 @@
         {
           "h": "Change of mind",
           "p": "Because patterns are digital products delivered immediately, we generally can't refund a change of mind once the PDF has been downloaded, except where required by law."
+        },
+        {
+          "h": "Physical kits",
+          "p": "Because each kit is made from your image, we can't accept returns for a change of mind. If your kit arrives damaged, incomplete or doesn't arrive, email us within 30 days of delivery (or of the estimated date) with a photo and we'll send a new one or refund you."
         },
         {
           "h": "How to ask",
@@ -1019,5 +1031,42 @@
     "desc": "Your photo is still on your device. Try again – your progress is saved.",
     "retry": "Try again",
     "reload": "Reload the page"
+  },
+  "kitInterest": {
+    "title": "Prefer a complete kit delivered to your door?",
+    "desc": {
+      "cross": "Fabric, the exact DMC threads, needle, hoop and your pattern printed in color – everything ready to start.",
+      "pbn": "Canvas printed with your numbered picture, the paints already mixed and brushes – everything ready to start.",
+      "diamond": "Canvas printed with your picture, all the drills sorted by color and the tools – everything ready to start."
+    },
+    "cta": "Yes, I want it (about {price})",
+    "priceMxn": "MX${n}",
+    "soon": "Coming soon – tap to tell us you'd buy it.",
+    "thanks": "Thank you! We're preparing the kits and your vote helps us launch them sooner. Meanwhile you can get the PDF above."
+  },
+  "kitOffer": {
+    "title": "Get it as a complete kit delivered home",
+    "printed": "What will be printed · {size}",
+    "shipTo": "Ship to",
+    "countries": {
+      "MX": "Mexico",
+      "CA": "Canada",
+      "US": "United States"
+    },
+    "notHere": {
+      "diamond": "For now we ship this kit to Mexico, Canada and the United States.",
+      "pbn": "Paint-by-numbers kits ship to Canada and the United States only. For Mexico we have the diamond painting kit: choose “Diamond painting” in step 3."
+    },
+    "priceNote": "Shipping and import taxes included · arrives in 2–4 weeks",
+    "lowRes": "Your cropped photo is too small to print a good-quality kit. Go back to step 1 and crop less, or use a larger photo.",
+    "consent": "I agree that my image is sent to our workshop to make the kit. It is only used for my order and is deleted after 60 days.",
+    "cta": "Order my kit · {price}",
+    "opening": "Opening secure checkout…",
+    "error": "We couldn't start the order. Please try again in a moment.",
+    "footnote": "Secure payment with Stripe. We'll ask for your shipping address in the next step.",
+    "demoDone": "Test mode: Stripe's secure checkout would open here.",
+    "paidTitle": "Thank you! Your kit is on its way to production.",
+    "paidText": "Order number: {order}. We'll email you the tracking number when it ships (it usually reaches you in 2–4 weeks).",
+    "cancelled": "The kit payment wasn't completed. You can try again any time."
   }
 }
